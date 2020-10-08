@@ -6,4 +6,4 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> Article <<
-[requestAnimationFrame]()
+[requestAnimationFrame](https://github.com/hochan222/Everything-in-JavaScript/wiki/requestAnimationFrame)  
