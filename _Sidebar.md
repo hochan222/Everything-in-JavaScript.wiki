@@ -6,4 +6,12 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> Article <<
-[requestAnimationFrame](https://github.com/hochan222/Everything-in-JavaScript/wiki/requestAnimationFrame)  
+
+- - -
+### >> Javascript <<
+[closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
+
+- - -
+### >> React <<
+[requestAnimationFrame](https://github.com/hochan222/Everything-in-JavaScript/wiki/requestAnimationFrame) 
+  
