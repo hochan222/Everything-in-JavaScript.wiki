@@ -15,5 +15,5 @@ https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue
 
 #### ReactConf AU 2020
 
-[What is an XSS attack - and why should you care? — Carmen Chung](https://www.youtube.com/watch?v=pGNs9O_YEyA&list=PLMY9nrA_sDPrVDt46wA15QuAIoAcfBI-N&index=12)  
+[What is an XSS attack - and why should you care? — Carmen Chung](https://github.com/hochan222/Everything-in-JavaScript/wiki/What-is-an-XSS-attack---and-why-should-you-care%3F-%E2%80%94-Carmen-Chung)  
 
