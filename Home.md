@@ -10,3 +10,10 @@ Welcome to the Everything-in-JavaScript wiki!
 https://github.com/MonsantoCo/column-resizer#readme  
 https://github.com/nicole-mcg/react-column-resizer/blob/master/src/column-resizer.jsx  
 https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue-drag-resize.js  
+
+## >> Conference <<
+
+#### ReactConf AU 2020
+
+[What is an XSS attack - and why should you care? — Carmen Chung](https://www.youtube.com/watch?v=pGNs9O_YEyA&list=PLMY9nrA_sDPrVDt46wA15QuAIoAcfBI-N&index=12)  
+
