@@ -6,3 +6,14 @@ __What does React do to protect us?__
 
 - Auto escapes string variables in views
 - Passes a function as the event handler, rather than a string, in JSX
+
+## 시연
+
+충격... form 태그에 iframe 삽입했더니 적용된 페이지가 나옴..
+쿠키 강탈까지..
+
+__What can I do about this?__
+
+- Reconsider using dangerouslySetInnerHTML
+- Sanitise your inputs
+- use a linter that detects improper usage and warns you to sanitise
