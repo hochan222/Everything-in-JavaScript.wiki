@@ -105,3 +105,34 @@ React Final Form은 세 가지 주요 구성 요소로 구성된다.
 - <FormSpy/>
   - Provides a way to read form state from within your form without rerendering the entire form
 
+- - -
+
+About Hooks
+
+- useField()
+  - Provides all the values that <Field/> injects via render props
+- useFormState()
+  - Provides all the values that <FormSpy/> injects via render props
+- useForm()
+  - Provides the underlying Final Form from instance
+
+- - -
+
+이 라이브러리는  
+subscription을 사용하여 input 입력시 전체 field가 rerendering되는것을 방지 할 수 있다.
+
+formSpy는 useState 값을 출력할 때 전체가 rerendering되는데 그걸 막이주는 역할을 한다.
+
+- - -
+## How and when to choose a library  
+
+- Complexity of the problem
+- Extensibility
+- Examples
+- Bundle Size
+- Github Stars and NPM Downloads
+- Does it make sense to you
+
+- - -
+React Form에 대해 많이 알 수 있는 기회가 되었다. 결국에는 만든 라이브러리 소개였지만 얼마나 많은 고민과 사례들을 생각하며 만든지 알 수 있었다. 특히 subscription은 graphQL에서 영향을 많이 준것 같은데 나중에 어떻게 구현됐나 코드를 한번 봐야겠다. 흥미로웠다.
+
