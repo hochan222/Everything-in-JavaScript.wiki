@@ -4,7 +4,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> Basic <<
-[Server Side Rendering](https://github.com/hochan222/Everything-in-JavaScript/wiki/Server-Side-Rendering)  
+[SSR, CSR](https://github.com/hochan222/Everything-in-JavaScript/wiki/SSR,-CSR)  
 
 - - -
 ### >> Javascript <<
