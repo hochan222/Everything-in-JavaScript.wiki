@@ -1,5 +1,6 @@
 __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__  
 
+[__Markdown Syntax__](https://github.com/hochan222/Everything-in-JavaScript/wiki/Markdown)  
 [__React Question__](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Question)
 
 - - -
