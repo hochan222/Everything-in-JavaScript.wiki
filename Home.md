@@ -1,4 +1,8 @@
-Welcome to the Everything-in-JavaScript wiki!
+#### ✨목표  
+
+- 1 Day 5 Question  
+- 1 Day 1 Conference  
+- 1 Day 1 Medium Mail 
 
 “무엇을 아느냐”가 아니라 “어떻게 생각하느냐”가 중요하다.
 
