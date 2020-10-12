@@ -1,3 +1,10 @@
+| No. | Question |
+|:---:|:---|
+| 1 | [What is ReactJS?](#1-what-is-reactjs) |
+| 2 | [What are the major features of ReactJS?](#2-what-are-the-major-features-of-reactjs) |
+| 1 | [What is ReactJS?](#1-what-is-reactjs) |
+| 1 | [What is ReactJS?](#1-what-is-reactjs) |
+
 ### 1. What is ReactJS?
 
 #### (React란 무엇인가요?)
@@ -20,3 +27,17 @@ React 의 주요 특징은 아래와 같습니다.
   - props, useState
 - UI 구성 요소를 재사용할 수 있도록 개발할 수 있습니다.
 
+3. What is JSX?
+(JSX란 무엇인가요?)
+JSX 는 JS XML (ECMAScript로 XML 유사 구문 확장) 의 구문 표기법입니다. JSX 는 JS XML의 약자입니다.
+HTML과 같은 문법과 함께 JS를 표현할 수 있습니다. 예를 들면 아래의 h1 태그안에 text 는 render 함수에 의해 JS 함수로 반환됩니다.
+
+```html
+render() {
+  return (
+    <div>
+      <h1> Welcome to React world!!</h1>
+    </div>
+  );
+}
+```
