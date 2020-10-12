@@ -3,6 +3,10 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [__React Question__](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Question)
 
 - - -
+### >> Basic <<
+[Server Side Rendering](https://github.com/hochan222/Everything-in-JavaScript/wiki/Server-Side-Rendering)  
+
+- - -
 ### >> Javascript <<
 [execution context](https://github.com/hochan222/Everything-in-JavaScript/wiki/execution-context)  
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
