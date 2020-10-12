@@ -3,3 +3,11 @@
 ```html
 <img src="" height="200">
 ```
+
+```html
+<img src="" width="200">
+```
+
+```html
+<img src="" height="200" width="200">
+```
