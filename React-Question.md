@@ -1,6 +1,6 @@
 | Range | Topics | Date of Completion |
 |:---:|:---|:---:| 
-| 1 ~ 5 | [base](#1-what-is-reactjs) | 2020.10.12 |
+| 1 ~ 5 | [basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Basic) | 2020.10.12 |
 
 
 __참고__
