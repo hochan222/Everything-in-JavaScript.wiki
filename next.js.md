@@ -20,5 +20,5 @@ Next.js 는 React로 FrontEnd를 개발할 때 여러가지 유용한 기능을 
     - webpack configuration
     - babel configuration
 - Code Splitting
-    - 페이지 별로 쪼개서 필요한 파일만 로딩하는 기능
+    - Next.js 는 별도의 경로를 갖는 기본 설계로 개발자가 의도적으로 구현하는 프로세스를 거치지 않고도 자동 코드 분할 을 제공 한다.
 - Google Chrome 팀과 협력하여 최적화
