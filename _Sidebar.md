@@ -8,6 +8,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> Javascript <<
+[Javascirpt Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Javascript-Short-Hands)  
 [execution context](https://github.com/hochan222/Everything-in-JavaScript/wiki/execution-context)  
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
 
