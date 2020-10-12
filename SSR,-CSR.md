@@ -1,10 +1,17 @@
+<img src="https://user-images.githubusercontent.com/22424891/95702314-ed38b680-0c86-11eb-8dc3-ad27f44f5fdd.png" height="500">
+
 ### Server Side Rendering
 
 #### 장점
-- 유저가 처음으로 컨텐츠를 보는 속도가 빨라짐
-- 서버따로 클라이언트따로 작성하던 코드가 하나로 합쳐짐
-- SEO 적용도 OK
-- 웹앱의 단점 대부분 없어짐!
+- 유저가 처음으로 컨텐츠를 보는 속도가 빨라진다
+- 서버따로 클라이언트따로 작성하던 코드가 하나로 합쳐진다
+- SEO 적용 할 수 있다.
+- 웹앱의 단점 대부분 없어진다.
 
-<img src="https://user-images.githubusercontent.com/22424891/95702314-ed38b680-0c86-11eb-8dc3-ad27f44f5fdd.png" height="500">
+### Client Side Rendering
 
+#### 장점  
+- 초기 페이지로드는 약간 느리지만 그 후에는 모든 후속 페이지 로드가 매우 빠르다.
+- 서버와의 통신은 런타임 데이터를 가져 오는 경우에만 발생한다.
+- 서버를 호출 할 때마다 전체 UI를 다시로드 할 필요가 없다.
+- 클라이언트 측 프레임 워크는 특정 DOM 요소 만 다시 렌더링하여 변경된 데이터로 UI를 업데이트한다.
