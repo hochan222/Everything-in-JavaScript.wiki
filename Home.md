@@ -20,7 +20,8 @@ https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue
 
 ## >> Sites <<
 
-tech interview  
+- tech interview  
+
 https://github.com/GimunLee/tech-refrigerator  
 https://github.com/Integerous/goQuality-dev-contents  
 https://github.com/appear/reactjs-interview-questions-ko  
