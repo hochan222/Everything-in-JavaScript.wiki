@@ -3,7 +3,7 @@
 - Zeit에서 만든 React Framework 이다.
     - Netflix, Github, Twitch, Hulu, Uber, Docker등등 에서 사용.
 
-![image](https://user-images.githubusercontent.com/22424891/95711433-b752fc80-0c9d-11eb-9f28-f5ad886f27c3.png)
+<img src="https://user-images.githubusercontent.com/22424891/95711433-b752fc80-0c9d-11eb-9f28-f5ad886f27c3.png" height="200">
 
 - React는 UI를 만들기 위한 라이브러리다.
 
