@@ -29,5 +29,9 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [component](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Component)  
 
 - - -
+### >> Javascript Question <<
+[basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/javascript-basic)  
+
+- - -
 
 [__Markdown Syntax__](https://github.com/hochan222/Everything-in-JavaScript/wiki/Markdown)  
