@@ -2,8 +2,9 @@
 |:---:|:---|
 | 1 | [What is ReactJS?](#1-what-is-reactjs) |
 | 2 | [What are the major features of ReactJS?](#2-what-are-the-major-features-of-reactjs) |
-| 1 | [What is ReactJS?](#1-what-is-reactjs) |
-| 1 | [What is ReactJS?](#1-what-is-reactjs) |
+| 3 | [What is JSX?](#3-what-is-jsx) |
+| 4 | [What is the difference between Element and Component?](#4-what-is-the-difference-between-element-and-component) |
+| 5 | [How to create components in ReactJS?](#5-how-to-create-components-in-reactjs) |
 
 ### 1. What is ReactJS?
 
