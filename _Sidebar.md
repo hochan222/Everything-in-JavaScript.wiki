@@ -5,6 +5,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 - - -
 ### >> Basic <<
 [SSR, CSR](https://github.com/hochan222/Everything-in-JavaScript/wiki/SSR,-CSR)  
+[Repaint & Reflow](https://github.com/hochan222/Everything-in-JavaScript/wiki/Repaint-&-Reflow)  
 
 - - -
 ### >> Javascript <<
