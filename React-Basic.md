@@ -17,5 +17,6 @@ React 의 주요 특징은 아래와 같습니다.
 - [서버 사이드 렌더링](https://subicura.com/2016/06/20/server-side-rendering-with-react.html)을 지원합니다.
   - React는 처음부터 서버 사이드 렌더링을 고려하여 설계했다.
 - 단방향 데이터 흐름 또는 데이터 바인딩을 따릅니다.
+  - props, useState
 - UI 구성 요소를 재사용할 수 있도록 개발할 수 있습니다.
 
