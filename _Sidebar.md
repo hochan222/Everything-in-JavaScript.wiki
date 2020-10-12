@@ -13,3 +13,5 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> React Question <<
+
+[basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Basic)
