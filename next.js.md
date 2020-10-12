@@ -14,6 +14,7 @@ Next.js 는 React로 FrontEnd를 개발할 때 여러가지 유용한 기능을 
 - SSR(Server Side Rendering)
     - 깜빡인 없고 화면 렌더링 속도가 빠르다.
     - SEO를 적용하기 유리하다.
+      - dynamic meta tags
 - File System 기반 Routing
     - /about -> about.js
 - Customizing
