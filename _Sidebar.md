@@ -13,6 +13,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 
 - - -
 ### >> Typescript <<
+[Typescript Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript-ShortHands)  
 
 - - -
 ### >> React <<
