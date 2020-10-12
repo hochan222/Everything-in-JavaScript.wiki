@@ -17,3 +17,18 @@ https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue
 
 [What is an XSS attack - and why should you care? — Carmen Chung](https://github.com/hochan222/Everything-in-JavaScript/wiki/What-is-an-XSS-attack---and-why-should-you-care%3F-%E2%80%94-Carmen-Chung)  
 [Modern Forms in React — Erik Rasmussen](https://github.com/hochan222/Everything-in-JavaScript/wiki/Modern-Forms-in-React-%E2%80%94-Erik-Rasmussen)  
+
+## >> Sites <<
+
+tech interview  
+https://github.com/GimunLee/tech-refrigerator  
+https://github.com/Integerous/goQuality-dev-contents  
+https://github.com/appear/reactjs-interview-questions-ko  
+https://github.com/jwasham/coding-interview-university  
+https://github.com/WooVictory/Ready-For-Tech-Interview  
+https://github.com/yangshun/front-end-interview-handbook  
+https://github.com/kesuskim/Front-End-Checklist  
+https://github.com/WeareSoft/tech-interview  
+https://github.com/parksb/Front-End-Performance-Checklist  
+https://github.com/gyoogle/tech-interview-for-developer  
+https://github.com/JaeYeopHan/Interview_Question_for_Beginner  
