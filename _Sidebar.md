@@ -12,6 +12,9 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
 
 - - -
+### >> Typescript <<
+
+- - -
 ### >> React <<
 [requestAnimationFrame](https://github.com/hochan222/Everything-in-JavaScript/wiki/requestAnimationFrame)  
 
