@@ -1,4 +1,4 @@
 operating system
 
 [pipe](https://github.com/hochan222/Everything-in-JavaScript/wiki/pipe)  
-[](https://github.com/hochan222/Everything-in-JavaScript/wiki/Redirect('-')%EC%99%80-Pipe('%7C')%EC%9D%98-%EC%B0%A8%EC%9D%B4)  
+[Redirect(' ')와 Pipe('|')의 차이](https://github.com/hochan222/Everything-in-JavaScript/wiki/Redirect('-')%EC%99%80-Pipe('%7C')%EC%9D%98-%EC%B0%A8%EC%9D%B4)  
