@@ -116,6 +116,18 @@ int main(void) {
 - - -
 **복잡한 파이프 생성**
 
+
+```
+SYSTEM CALL: pipe();
+
+PROTOTYPE: int pipe(int fd[2]);
+  RETURNS: 성공시 0
+           -1 on error: errno = EMFILE (자유로운 식별자가 없다)
+                                EMFILE (시스템 파일 테이블이 다 찼다)
+                                EFAULT (fd 배열이 유효하지 않다)
+NOTES: fd[0]는 읽기를 위해 준비되고, fd[1]은 쓰기를 위해 준비된다.
+```
+
 popen 함수를 사용해 파이프를 생성하는 일은 간단하지만, 쉘을 실행해야 하므로 비효율적이고 주고받을 수 있는 데이터도 제한적입니다. popen 함수 대신에 pipe 함수를 사용하면 과정이 약간 복잡해지지만 파이프를 좀 더 효율적으로 생성할 수 있습니다.
 
 **파이프 만들기: pipe(2)**
@@ -328,15 +340,4 @@ int main(void) {
 
     return 0;
 }
-```
-
-```
-SYSTEM CALL: pipe();
-
-PROTOTYPE: int pipe(int fd[2]);
-  RETURNS: 성공시 0
-           -1 on error: errno = EMFILE (자유로운 식별자가 없다)
-                                EMFILE (시스템 파일 테이블이 다 찼다)
-                                EFAULT (fd 배열이 유효하지 않다)
-NOTES: fd[0]는 읽기를 위해 준비되고, fd[1]은 쓰기를 위해 준비된다.
 ```
