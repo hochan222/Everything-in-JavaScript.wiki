@@ -134,3 +134,198 @@ pipe 함수는 인자로 크기가 2인 정수형 배열을 받습니다. pipe �
 여기서는 pipe 함수로 생성한 파이프로 통신하는 과정을 살펴보겠습니다. 파이프를 생성하고나면 일반적으로 fork 함수를 호출해 자식 프로세스를 생성합니다. 자식 프로세스는 부모 프로세스가 pipe 함수로 생성한 파일 기술자들도 복사합니다. 이 파이프를 이용해 한 프로세스에서는 쓰기를 수행하고, 다른 프로세스에서는 읽기를 수행하면 통신이 되는 것입니다. 이 과정을 단계적으로 살펴보겠습니다.
 
 ⓛ pipe 함수를 호출해 파이프에 사용할 파일 기술자를 얻는다. 파이프도 파일의 일종이므로 파일(파이프)을 읽고 쓸 수 있는 파일 기술자가 필요한데, 이를 pipe 함수가 생성해주는 것이다. 아래 그림과 같이 프로세스에 fd[0]과 fd[1]이 생성된다.
+
+<img src="https://user-images.githubusercontent.com/22424891/95813116-11ad9500-0d52-11eb-9120-affa0bd53e67.png" height="200">
+
+② fork 함수를 수행해 자식 프로세스를 생성한다. 이때 pipe 함수에서 생성한 파일 기술자도 자식 프로세스로 복사된다. 아래에서 보는 것처럼 같은 파일 기술자를 부모 프로세스와 자식 프로세스가 모두 가지고 있게 되는 것이다.
+
+<img src="https://user-images.githubusercontent.com/22424891/95813125-16724900-0d52-11eb-886a-7e3d78db17f8.png" height="200">
+
+③ 파이프는 단방향 통신이므로 통신 방향을 결정한다. 예를 들어, 부모 프로세스는 쓰기를 하고 자식 프로세스는 읽기를 한다고 가정하자. 그러면 자식 프로세스는 읽기만 할 것이므로 쓰기용 파일 기술자인 fd[1]을 닫는다. 반대로 부모 프로세스는 쓰기만 할 것이므로 읽기용 파일 기술자인 fd[0]을 닫느다. 아래와 같이 부모 프로세스에서 자식 프로세스로 통신할 수 있도록 파일 기술자들이 정리되었다. 이제 부모 프로세스가 fd[1]에 쓴 내용을 자식 프로세스가 fd[0]에서 읽으면 된다.
+
+<img src="https://user-images.githubusercontent.com/22424891/95813237-651fe300-0d52-11eb-9fa1-c70c3c0b353c.png)" height="200">
+
+만약 파이프의 쓰기 부분이 닫혀 있다면 파이프에서 읽으려고 할때 0이나 EOF가 리턴됩니다. 파이프의 읽기 부분이 닫혀 있다면 파이프에 쓰려고 할 때 SIGPIPE 시그널이 발생합니다.
+
+파이프를 생성한 후 fork 함수로 자식 프로세스를 생성해 파이프로 부모-자식 프로세스를 연결하고, 부모 프로세스가 파이프에 출력한 문자열을 자식 프로세스가 파이프에서 읽어들이는 프로그램을 만들어보겠습니다.
+
+```c
+#include <sys/wait.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void) {
+    int fd[2];
+    pid_t pid;
+    char buf[257];
+    int len, status;
+
+    if(pipe(fd) == -1) { // pipe 함수를 사용해 파이프를 생성한다. pipe 함수의 인자로는 파일 기술자를 저장할 배열을 지정한다.
+        perror("pipe");
+        exit(1);
+    }
+
+    switch(pid = fork()) { // fork 함수를 사용해 자식 프로세스를 생성한다.
+        case -1:
+            perror("fork");
+            exit(1);
+            break;
+        // 자식 프로세스의 동작 부분이다. 24행에서 fd[1]을 닫는다. 이는 자식 프로세스에서
+        // 파이프를 읽기용으로 사용하겠다는 의미다. 27행에서 파이프의 입력 부분인 fd[0]에서
+        // 문자열을 읽어들인다.
+        case 0: /* child */
+            close(fd[1]);
+            write(1, "Child Process:", 15);
+            len = read(fd[0], buf, 256);
+            write(1, buf, len);
+            close(fd[0]);
+            break;
+        // 부모 프로세스의 동작 부분이다. 34행에서 fd[0]을 닫는다. 이는 파이프를
+        // 출력용으로 사용하겠다는 의미다. 37행에서 fd[1]로 문자열을 출력한다.
+        default:
+            close(fd[0]);
+            buf[0] = '\0';
+            write(fd[1], "Test Message\n", 14);
+            close(fd[1]);
+            waitpid(pid, &status, 0);
+            break;
+    }
+
+    return 0;
+}
+```
+
+이번에는 쉘에서 많이 사용하는 명령 형태인 ps -ef | grep telnet의 동작을 구현해보도록 하겠습니다.
+
+```c
+#include <sys/wait.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void) {
+    int fd[2];
+    pid_t pid;
+
+    if(pipe(fd) == -1) {  // 파이프를 생성한다.
+        perror("pipe");
+        exit(1);
+    }
+
+    // fork 함수를 사용해 자식 프로세스를 생성한다. pas 명령의 결과는
+    // 기본으로 표준 출력으로 출력되고, grep 명령은 표준 입력을 통해
+    // 입력받는다. 따라서 부모 프로세스와 자식 프로세스 간의 통신이
+    // 표준 입출력 대신 파이프를 통해 이루어지도록 만들어야 한다.
+    switch(pid = fork()) {
+        case -1:
+            perror("fork");
+            exit(1);
+            break;
+        case 0: /* child */
+            // 자식 프로세스가 해야 할 일은 부모 프로세스가 파이프로 출력하는
+            // ps -ef 명령의 결과를 받아 grep telnet 명령을 수행하는 것이다.
+            // 따라서 파이프의 출력 부분이 필요없으므로 fd[1]을 닫는다.
+            close(fd[1]); // 읽기용으로 사용
+            // fd[0]의 값이 0이 아니면, 즉 표준 입력이 아니면 fd[0]의 값을
+            // 표준 입력으로 복사 한 후 fd[0]을 닫느다. 이제 자식 프로세스에서는
+            // 표준 입력을 fd[0]이 가리키는 파이프에서 읽는다.
+            if(fd[0] != 0) {
+                dup2(fd[0], 0);
+                close(fd[0]);
+            }
+            // 자식 프로세스가 grep 명령을 exec 함수로 호출한다. 이렇게 하면 grep 명령은
+            // 표준 입력을 통해 데이터를 읽어들이려 한다. 이미 위쪽에 표준 입력으로 파이프의
+            // 입력 파일 기술자를 복사했으므로 결과적으로 파이프를 통해 데이터를 읽어들인다.
+            execlp("grep", "grep", "telnet", (char *)NULL);
+            exit(1);
+            break;
+        default:
+            // 부모 프로세스의 동작을 살펴보면 자식 프로세스와 크게 다를 것이 없음을 알 수 있다.
+            // 우선 파이프의 입력 부분이 필요 없으므로 닫느다.
+            close(fd[0]);
+            // 파이프의 출력 부분을 표준 출력으로 복사한다. 따라서 부모 프로세스에서
+            // 무언가를 출력하면, 파이프를 통해 출력된다.
+            if(fd[1] != 1) {
+                dup2(fd[1], 1);
+                close(fd[1]);
+            }
+            // exec 함수를 사용해 ps -ef 명령을 실행한다. ps -ef의 명령은 기본으로 표준 출력으로
+            // 출력하므로 결과가 파이프로 출력된다. 이 출력 결과를 자식 프로세스가 읽어 들인다.
+            execlp("ps", "ps", "-ef", (char *)NULL);
+            wait(NULL);
+            break;
+    }
+
+    return 0;
+}
+```
+
+**양방향 파이프의 활용**
+
+파이프는 기본적으로 단방향 통신을 수행한다고 했습니다. 따라서 파이프를 이용해 양방향 통신을 하려면 파이프를 두 개 생성하면 됩니다. 상수도와 하수도가 각각 별도의 파이프로 구성되어 있는 것과 같은 이치입니다. 예제를 통해 양방향 파이프를 활용하는 방법을 알아보겠습니다.
+
+다음은 파이프 두개를 생성해 부모 프로세스와 자식 프로세스 간에 양방향 통신을 수행하는 예제입니다.
+
+```c
+#include <sys/wait.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    int fd1[2], fd2[2];
+    pid_t pid;
+    char buf[257];
+    int len, status;
+
+    // 파이프를 하나 생성한다. 생성된 파일 기술자 fd1은 부모 프로세스에서
+    // 자식 프로세스로 데이터를 보낼때 사용한다.
+    if(pipe(fd1) == -1) {
+        perror("pipe");
+        exit(1);
+    }
+
+    // 또 다른 파이프를 생성한다. 파일 기술자 fd2는 자식 프로세스에서
+    // 부모 프로세스로 데이터를 보낼때 사용한다.
+    if(pipe(fd2) == -1) {
+        perror("pipe");
+        exit(1);
+    }
+
+    switch(pid = fork()) {
+        case -1:
+            perror("fork");
+            exit(1);
+            break;
+        // 자식 프로세스는 부모 프로세스에서 오는 데이터를 읽는 데 사용할
+        // fd1[0]을 남겨두고 fd1[1]을 닫느다. 또한 부모 프로세스로 데이터를 보내는데
+        // 사용할 fd2[1]을 남겨두고 fd2[0]을 닫느다.
+        case 0: /* child */
+            close(fd1[1]);
+            close(fd2[0]);
+            write(1, "Child Process:", 15);
+            len = read(fd1[0], buf, 256); // 부모프로세스로 부터 읽어온다.
+            write(1, buf, len);
+            strcpy(buf, "Good\n");
+            write(fd2[1], buf, strlen(buf)); //자식 프로세스가 부모에게
+            break;
+        // 부모 프로세스는 자식 프로세스와 반대다. 자식 프로세스에 데이터를 보내는데 사용할 fd[1]을
+        // 남겨두고, 자식 프로세스에서 오는 데이터를 읽는 데 사용할 fd2[0]을 남겨둔다.
+        default:
+            close(fd1[0]);
+            close(fd2[1]);
+            buf[0] = '\0';
+            write(fd1[1], "Hello\n", 6); // 부모프로세스가 자식 프로세스에게
+            sleep(2);
+            write(1, "Parent Process:", 15);
+            len = read(fd2[0], buf, 256); //자식프로세스로부터 읽어온다.
+            write(1, buf, len);
+            waitpid(pid, &status, 0);
+            break;
+    }
+
+    return 0;
+}
+```
