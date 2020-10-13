@@ -8,3 +8,7 @@ operating system
 #### About Shell
 
 https://mug896.github.io/bash-shell/  
+
+#### linux
+
+http://www.xevious7.com/linux/lpg_0.html
