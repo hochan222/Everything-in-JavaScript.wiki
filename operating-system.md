@@ -1,6 +1,7 @@
 operating system
 
 [pipe란?](https://github.com/hochan222/Everything-in-JavaScript/wiki/pipe)  
+[Redirection이란?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Redirection-%EC%9D%B4%EB%9E%80%3F)  
 [Redirect(' ')와 Pipe('|')의 차이](https://github.com/hochan222/Everything-in-JavaScript/wiki/Redirect('-')%EC%99%80-Pipe('%7C')%EC%9D%98-%EC%B0%A8%EC%9D%B4)  
 
 
