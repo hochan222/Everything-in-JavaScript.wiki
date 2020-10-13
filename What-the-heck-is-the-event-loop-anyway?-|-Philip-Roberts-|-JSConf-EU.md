@@ -1,2 +1,2 @@
-[What the heck is the event loop anyway? | Philip Roberts | JSConf EU](https://youtu.be/8aGhZQkoFbQ)  
+[동영상 보기](https://youtu.be/8aGhZQkoFbQ)  
 
