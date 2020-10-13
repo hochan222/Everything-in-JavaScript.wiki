@@ -329,3 +329,14 @@ int main(void) {
     return 0;
 }
 ```
+
+```
+SYSTEM CALL: pipe();
+
+PROTOTYPE: int pipe(int fd[2]);
+  RETURNS: 성공시 0
+           -1 on error: errno = EMFILE (자유로운 식별자가 없다)
+                                EMFILE (시스템 파일 테이블이 다 찼다)
+                                EFAULT (fd 배열이 유효하지 않다)
+NOTES: fd[0]는 읽기를 위해 준비되고, fd[1]은 쓰기를 위해 준비된다.
+```
