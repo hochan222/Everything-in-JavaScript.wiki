@@ -14,7 +14,7 @@ $ ps -ef > text.txt
 
 ```
 
-$ ps -ef > text.txt
+$ ps -ef | grep telnet
 
 ```
 
