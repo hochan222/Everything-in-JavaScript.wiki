@@ -2,6 +2,8 @@
 |:---:|:---|:---:| 
 | 1 ~ 5 | [basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Basic) | 2020.10.12 |
 
+[basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Basic)  
+[component](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Component)  
 
 __참고__
 
