@@ -32,7 +32,7 @@
 - Program Counter : 다음 실행할 명령어의 주소값
 - CPU Registers: accumulator, index register, stack pointers, general purpose registers.
 
-<img src="https://user-images.githubusercontent.com/22424891/95940395-2b65df80-0e19-11eb-859e-0807b97b1217.png" height="700px"/>
+<img src="https://user-images.githubusercontent.com/22424891/95940395-2b65df80-0e19-11eb-859e-0807b97b1217.png" height="500px"/>
 
 프로세스 P0와 P1이 존재할 때, P0가 CPU를 점유중(excuting)이었고 P1이 대기중(idle)이었는 상태이다가 얼마후에는 P1이 실행이 되고 P0가 대기가 되는 상태가 찾아온다.  
 
