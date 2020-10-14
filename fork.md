@@ -38,6 +38,9 @@ int main()
   }
 }
 ```
+
+<img src="https://user-images.githubusercontent.com/22424891/95941364-92849380-0e1b-11eb-9c9d-73a7c2ace683.png" height="300px"/>
+
 - - - 
 __WIFEXITED, WEXITSTATUS__
 
