@@ -38,11 +38,11 @@ int main()
   }
 }
 ```
-
-WIFEXITED : 자식 프로세스가 정상 종료한 경우 TRUE를 반환한다.
-WEXITSTATUS : 자식 프로세스의 전달 값을 반환한다.
-
 - - -
+
+WIFEXITED : 자식 프로세스가 정상 종료한 경우 TRUE를 반환한다.  
+WEXITSTATUS : 자식 프로세스의 전달 값을 반환한다.  
+
 __WIFEXITED, WEXITSTATUS__
 
 [capturing-exit-status-code-of-child-process](https://stackoverflow.com/questions/27306764/capturing-exit-status-code-of-child-process)  
