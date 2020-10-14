@@ -38,3 +38,45 @@ int main()
   }
 }
 ```
+
+WIFEXITED : 자식 프로세스가 정상 종료한 경우 TRUE를 반환한다.
+WEXITSTATUS : 자식 프로세스의 전달 값을 반환한다.
+
+- - -
+__WIFEXITED, WEXITSTATUS__
+
+[capturing-exit-status-code-of-child-process](https://stackoverflow.com/questions/27306764/capturing-exit-status-code-of-child-process)  
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+int main(void)
+{
+    pid_t p = fork();
+    if ( p == -1 ) {
+        perror("fork failed");
+        return EXIT_FAILURE;
+    }
+    else if ( p == 0 ) {
+        execl("/bin/sh", "bin/sh", "-c", "./failprog", "NULL");
+        return EXIT_FAILURE;
+    }
+
+    int status;
+    if ( waitpid(p, &status, 0) == -1 ) {
+        perror("waitpid failed");
+        return EXIT_FAILURE;
+    }
+
+    if ( WIFEXITED(status) ) {
+        const int es = WEXITSTATUS(status);
+        printf("exit status was %d\n", es);
+    }
+
+    return EXIT_SUCCESS;
+}
+```
