@@ -22,7 +22,6 @@
 
 > Process 와 Thread 를 처리하는 ContextSwitching 은 조금 다른데, PCB는 OS에 의해 스케줄링되는 Process Control Block이고, Thread 의 경우 Process 내의 TCB(Task Control Block) 라는 내부 구조를 통해 관리된다.
 
-출처: https://jins-dev.tistory.com/entry/컨텍스트-스위치Context-Switching-에-대한-정리 [Jins' Dev Inside]
 ### PCB(Process Control block) 구조
 
 <img src="https://user-images.githubusercontent.com/22424891/95938880-c8267e00-0e15-11eb-97a7-dba05704660f.png" height="400"/>
