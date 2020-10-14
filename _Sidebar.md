@@ -16,7 +16,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
 
 - - -
-### >> Typescript <<
+### >> [Typescript](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript) <<
 [Typescript Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript-ShortHands)  
 
 - - -
