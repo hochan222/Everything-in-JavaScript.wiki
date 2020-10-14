@@ -1,3 +1,5 @@
+리눅스 시스템에서는 프로세스를 생성하는 시스템 호출 fork, vfork 함수를 제공하고 있습니다. fork와 vfork는 프로세스 자신의 프로그램 이미지를 비롯하여 많은 정보를 복제한 자식 프로세스를 생성합니다.
+
 ```c
 //fork() 함수.
 //Parent Process, Child Process에 관한 예제.
@@ -40,6 +42,8 @@ int main()
 ```
 
 <img src="https://user-images.githubusercontent.com/22424891/95941364-92849380-0e1b-11eb-9c9d-73a7c2ace683.png" height="300px"/>
+
+자식 프로세스에게 pid를 0을 주는 이유는 자식 프로세스에서는 필요하면 getppid 시스템 호출로 부모 프로세스의 pid를 알아낼 수 있기 때문입니다. 하지만 부모 프로세스에서는 자식 프로세스의 pid를 알 수 있는 방법은 fork와 vfork에 의해 반환하는 pid를 기억하는 방법을 사용해야 합니다.  
 
 - - - 
 __WIFEXITED, WEXITSTATUS__
