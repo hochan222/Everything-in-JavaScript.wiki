@@ -1,4 +1,4 @@
-redirect.c
+__redirect.c__
 ```c
 #include <stdio.h>
 #include <unistd.h>
@@ -42,7 +42,7 @@ int main(int argc, char **argv)
 }
 ```
 
-pipe.c
+__pipe.c__
 ```c
 #include <stdio.h>
 #include <unistd.h>
@@ -108,7 +108,7 @@ int main(int argc, char **argv)
 }
 ```
 
-twopipes.c
+__twopipes.c__
 ```c
 #include <stdio.h>
 #include <unistd.h>
