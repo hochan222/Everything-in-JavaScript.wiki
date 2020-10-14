@@ -20,6 +20,9 @@
 
 > 참고로 Context Switching 때 해당 CPU는 아무런 일을 하지 못한다. 따라서 컨텍스트 스위칭이 잦아지면 오히려 오버헤드가 발생해 효율(성능)이 떨어진다.
 
+> Process 와 Thread 를 처리하는 ContextSwitching 은 조금 다른데, PCB는 OS에 의해 스케줄링되는 Process Control Block이고, Thread 의 경우 Process 내의 TCB(Task Control Block) 라는 내부 구조를 통해 관리된다.
+
+출처: https://jins-dev.tistory.com/entry/컨텍스트-스위치Context-Switching-에-대한-정리 [Jins' Dev Inside]
 ### PCB(Process Control block) 구조
 
 <img src="https://user-images.githubusercontent.com/22424891/95938880-c8267e00-0e15-11eb-97a7-dba05704660f.png" height="400"/>
