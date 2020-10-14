@@ -1,3 +1,6 @@
+[Implementation of multiple pipes in C](https://stackoverflow.com/questions/8389033/implementation-of-multiple-pipes-in-c)  
+[Having trouble with fork(), pipe(), dup2() and exec() in C](https://stackoverflow.com/questions/916900/having-trouble-with-fork-pipe-dup2-and-exec-in-c/)  
+
 리눅스 프로그래머를 위한 가이드 C 프로그래밍 언어로 파이프라인을 만드는 것은 간단한 쉘 예제보다는 많은 것을 포함한다. C로 간단한 파이프를 만들기 위해 pipe() 시스템 호출을 사용한다. 이것은 두 정수의 배열인 한개의 아규먼트(argument)를 가지며, 성공하면 배열은 파이프 라인을 위해 사용되는 새로운 두개의 파일 식별자를 갖는다. 파이프를 만들고 난 후, 프로세스는 전통적으로 새로운 프로세스를 낳는다. (자식은 열려진 파일 식별자를 상속받는다는 것을 기억하라)  
 
 ```
