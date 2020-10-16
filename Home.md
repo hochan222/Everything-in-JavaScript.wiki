@@ -27,6 +27,10 @@ Github: [sculove](https://github.com/sculove)
 Blog: http://sculove.github.io/blog/  
 Keyword: <code>RxJS</code>, <code>성능 최적화</code>  
 
+Github: [cjwcjswo](https://github.com/cjwcjswo)  
+Blog: https://cjwoov.tistory.com/  
+Keyword: <code>Socket</code>, <code>OS</code> 
+
 ## >> Article <<
 
 [React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
