@@ -15,7 +15,7 @@ https://github.com/MonsantoCo/column-resizer#readme
 https://github.com/nicole-mcg/react-column-resizer/blob/master/src/column-resizer.jsx  
 https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue-drag-resize.js  
 
-## >> Conference <<
+## Conference
 
 #### ReactConf AU 2020
 
