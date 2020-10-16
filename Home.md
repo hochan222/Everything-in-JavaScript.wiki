@@ -8,13 +8,6 @@
 
 [탁월한 프론트엔드 엔지니어가 되는 법](https://hyunseob.github.io/2016/02/21/how-to-become-a-great-frontend-engineer/)  
 
-## >> Article <<
-
-[React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
-https://github.com/MonsantoCo/column-resizer#readme  
-https://github.com/nicole-mcg/react-column-resizer/blob/master/src/column-resizer.jsx  
-https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue-drag-resize.js  
-
 ## Conference
 
 #### ReactConf AU 2020
@@ -24,6 +17,13 @@ https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue
 
 #### JSConf EU 2014
 [What the heck is the event loop anyway?](https://github.com/hochan222/Everything-in-JavaScript/wiki/What-the-heck-is-the-event-loop-anyway%3F-%7C-Philip-Roberts-%7C-JSConf-EU)  
+
+## >> Article <<
+
+[React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
+https://github.com/MonsantoCo/column-resizer#readme  
+https://github.com/nicole-mcg/react-column-resizer/blob/master/src/column-resizer.jsx  
+https://github.com/kirillmurashov/vue-drag-resize/blob/master/src/components/vue-drag-resize.js  
 
 ## >> Sites <<
 
