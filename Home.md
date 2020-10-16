@@ -18,6 +18,9 @@
 #### JSConf EU 2014
 [What the heck is the event loop anyway?](https://github.com/hochan222/Everything-in-JavaScript/wiki/What-the-heck-is-the-event-loop-anyway%3F-%7C-Philip-Roberts-%7C-JSConf-EU)  
 
+#### FEConf Korea 2017
+[쉽게 써봅시다. RxJS! - 손찬욱]()  
+
 ## >> Article <<
 
 [React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
