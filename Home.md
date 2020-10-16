@@ -23,8 +23,9 @@
 
 ## Mentor
 
-github: [sculove](https://github.com/sculove)  
-blog: http://sculove.github.io/blog/  
+Github: [sculove](https://github.com/sculove)  
+Blog: http://sculove.github.io/blog/  
+Keyword: <code>RxJS</code>, <code>성능 최적화</code>  
 
 ## >> Article <<
 
