@@ -21,6 +21,11 @@
 #### FEConf Korea 2017
 [쉽게 써봅시다. RxJS! - 손찬욱](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%89%BD%EA%B2%8C-%EC%8D%A8%EB%B4%85%EC%8B%9C%EB%8B%A4.-RxJS!---%EC%86%90%EC%B0%AC%EC%9A%B1)  
 
+## Mentor
+
+github: [sculove](https://github.com/sculove)  
+blog: http://sculove.github.io/blog/  
+
 ## >> Article <<
 
 [React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
