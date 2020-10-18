@@ -6,12 +6,12 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [__Operating System__](https://github.com/hochan222/Everything-in-JavaScript/wiki/operating-system)  
 
 - - -
-### >> Basic <<
+### Basic 
 [SSR, CSR](https://github.com/hochan222/Everything-in-JavaScript/wiki/SSR,-CSR)  
 [Repaint & Reflow](https://github.com/hochan222/Everything-in-JavaScript/wiki/Repaint-&-Reflow)  
 
 - - -
-### >> Javascript <<
+### Javascript 
 [Javascirpt Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Javascript-Short-Hands)  
 [execution context](https://github.com/hochan222/Everything-in-JavaScript/wiki/execution-context)  
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
@@ -21,7 +21,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [Typescript Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript-ShortHands)  
 
 - - -
-### >> React <<
+### React 
 [requestAnimationFrame](https://github.com/hochan222/Everything-in-JavaScript/wiki/requestAnimationFrame)  
 [next.js](https://github.com/hochan222/Everything-in-JavaScript/wiki/next.js)  
 
@@ -32,7 +32,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [component](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Component)  
 
 - - -
-### >> Javascript Question <<
+### Javascript Question
 [basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/javascript-basic)  
 
 - - -
