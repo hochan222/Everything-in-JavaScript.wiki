@@ -94,3 +94,35 @@ Stack은 자바스크립트 영역이다. V8엔진에서 이제 console.log("the
 
 <img src="https://user-images.githubusercontent.com/22424891/96361266-28435a00-115f-11eb-919f-4ce3a908ccab.png" height="400px" />
 
+```js
+// Synchronous
+[1, 2, 3, 4].forEach(function (i) {
+  console.log('processing sync')
+  delay();
+});
+
+// Asynchronous
+function asyncForEach(array, cb) {
+  array.forEach(function () {
+    setTimeout(cb, 0);
+  })
+}
+
+asyncForEach([1, 2, 3, 4], function (i) {
+  console.log('processing async', i);
+  delay();
+})
+```
+
+두가지 함수에 차이는 동기는 Stack영역에서만 실행된다는 것이고 비동기는 Task Queue에 쌓였다가 Stack영역이 비워지면 실행된다는것이다.  
+
+따라서, 아주 큰 배열 작업을 할 때, 동기로 처리하게 되면 다른 작업을 진행하지 못할 수 있어서 비동기로 처리하는것이 이상적이다.  
+
+렌더 또한 마찬가지인데 렌더링도 스택이 비워질 때 까지 기다렸다가 실행된다.  
+다른 점이라면 렌더는 콜백에 비해 더 높은 우선순위를 갖는다.  
+
+> 스택에 느린 작업을 넣어서 브라우저가 할일을 못하게 하지 말아라, 유동적인 UI를 만들어라.  
+
+그 예시로 스크롤 이벤트롤 등록할 때, 엄청난 이벤트들이 Callback Queue에 쌓이게 될것이다.  
+우리는 일정 초의 텀을 두고 실행하므로써 이벤트 범람을 방지 할 수 있다.  
+
