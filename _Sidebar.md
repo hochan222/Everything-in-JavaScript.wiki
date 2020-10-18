@@ -17,7 +17,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [closure](https://github.com/hochan222/Everything-in-JavaScript/wiki/closure) 
 
 - - -
-### >> [Typescript](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript) <<
+### [Typescript](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript) 
 [Typescript Short Hands](https://github.com/hochan222/Everything-in-JavaScript/wiki/Typescript-ShortHands)  
 
 - - -
@@ -26,7 +26,7 @@ __[Home](https://github.com/hochan222/Everything-in-JavaScript/wiki)__
 [next.js](https://github.com/hochan222/Everything-in-JavaScript/wiki/next.js)  
 
 - - -
-### >> [React Question](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Question) <<
+### [React Question](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Question) 
 
 [basic](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Basic)  
 [component](https://github.com/hochan222/Everything-in-JavaScript/wiki/React-Component)  
