@@ -37,4 +37,4 @@ Call Stack은 자료구조로 실행되는 순서를 기억하고 있다. 그리
 
 <img src="https://user-images.githubusercontent.com/22424891/96359469-2a50ed00-114e-11eb-95b5-6e99df1210b9.png" height="400px"/>
 
-만약 위의 경우 에러가 난다면 크롬 개발자 도구에서 스택의 꼬리를 물면서 Ooops!를 표시할 것이다.
+만약 위의 경우 에러가 난다면 크롬 개발자 도구에서 스택의 꼬리를 물면서 Oops!를 표시할 것이다.
