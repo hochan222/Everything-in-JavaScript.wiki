@@ -35,7 +35,7 @@ Keyword: <code>Socket</code>, <code>OS</code>
 
 #### Github Student Development Pack
 
-[JavaScript Fundamentals Before Learning React](https://www.educative.io/courses/javascript-fundamentals-before-learning-react)  
+[JavaScript Fundamentals Before Learning React](https://github.com/hochan222/Everything-in-JavaScript/wiki/JavaScript-Fundamentals-Before-Learning-React)  
 
 ## Article
 
