@@ -31,6 +31,12 @@ Github: [cjwcjswo](https://github.com/cjwcjswo)
 Blog: https://cjwoov.tistory.com/  
 Keyword: <code>Socket</code>, <code>OS</code> 
 
+## Study
+
+#### Github Student Development Pack
+
+[JavaScript Fundamentals Before Learning React](https://www.educative.io/courses/javascript-fundamentals-before-learning-react)  
+
 ## Article
 
 [React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
