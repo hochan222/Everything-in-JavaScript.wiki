@@ -21,16 +21,6 @@
 #### JSConf EU 2014
 [What the heck is the event loop anyway?](https://github.com/hochan222/Everything-in-JavaScript/wiki/What-the-heck-is-the-event-loop-anyway%3F-%7C-Philip-Roberts-%7C-JSConf-EU)  
 
-## Mentor
-
-Github: [sculove](https://github.com/sculove)  
-Blog: http://sculove.github.io/blog/  
-Keyword: <code>RxJS</code>, <code>성능 최적화</code>  
-
-Github: [cjwcjswo](https://github.com/cjwcjswo)  
-Blog: https://cjwoov.tistory.com/  
-Keyword: <code>Socket</code>, <code>OS</code> 
-
 ## Study
 
 #### Github Student Development Pack
@@ -40,6 +30,16 @@ Keyword: <code>Socket</code>, <code>OS</code>
 #### You Don't Know JS
 
 [Chapter 1: What Is JavaScript?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What-Is-JavaScript%3F)  
+
+## Mentor
+
+Github: [sculove](https://github.com/sculove)  
+Blog: http://sculove.github.io/blog/  
+Keyword: <code>RxJS</code>, <code>성능 최적화</code>  
+
+Github: [cjwcjswo](https://github.com/cjwcjswo)  
+Blog: https://cjwoov.tistory.com/  
+Keyword: <code>Socket</code>, <code>OS</code> 
 
 ## Article
 
