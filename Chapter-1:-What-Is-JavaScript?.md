@@ -18,4 +18,46 @@ https://tc39.es/process-document/
  
 ### Multi-paradigm languages
 
-자바스크립트는 다중 패러다임 언어이다. (클라스형 함수형 둘다있음)
+자바스크립트는 다중 패러다임 언어이다. (클라스 지향적 또는 함수형 스타일 코드를 작성 할 수 있다.)  
+
+> “we don’t break the web!” -TC39 members-
+
+TC39 구성원들이 말한 것과 같이 자바스크립트는 이전과의 호환성을 깨지 않으려고 많이 노력한다. 실제 이전 버전과의 호환성을 제일 중시한다. 이런 문법적 차이를 보완해주는 도구가 트랜스파일링 도구이며 대표적으로 바벨이있다. 바벨을 사용하여 최신 문법을 호환성있는 이전 문법의 버전으로 바꿀 수 있다.  
+https://babeljs.io/  
+
+> 개발자는 깔끔하고 새로운 구문 양식을 작성하는 데 집중해야하며, 나머지 호환성 문제는 도구에 의존하자!
+
+이전 환경에 있는 것처럼 최신 문법을 사용 할 수 있게 API 메서드에 대한 정의를 제공하는 패던을 `polyfill` 이라고 한다.  
+
+그 예로,
+
+```js
+promise
+.then()
+.catch()
+.finally()
+```
+ Promise 프로토타입인 finally 메소드는 ES2019의 요소이다. 이전 환경에 사용할 경우 오류가 나는데 다음과같이 polyfill 할 수 있다.
+
+```js
+if (!Promise.prototype.finally) { 
+  Promise.prototype.finally = function f(fn){
+    return this.then( 
+      function t(v){
+        return Promise.resolve( fn() ) 
+          .then(function t(){
+              return v; 
+          });
+      },
+      function c(e){
+        return Promise.resolve( fn() ) 
+          .then(function t(){
+            throw e; 
+          });
+        }
+     );
+  }; 
+}
+```
+
+
