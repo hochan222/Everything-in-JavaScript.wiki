@@ -1,6 +1,6 @@
 자바스크립트에 대해 더 잘 알아보쟈! 파이똥!
 
-### Language Specification
+## Language Specification
 
 JS를 관리하는 기술 운영위원회 인 TC39은 공식 사양을 관리하며 정기적으로 만나 회의를 하고 변경사항에 대하여 투표 후 표준 조직인 ECMA에 제출한다.  
 
@@ -16,11 +16,11 @@ https://tc39.es/process-document/
 
 충격적 사실 <code>console.log()</code>는 JS에 의해 정의되지 않는다. 다만, JS 표준을 준수할 뿐이다.  
  
-### Multi-paradigm languages
+## Multi-paradigm languages
 
 자바스크립트는 다중 패러다임 언어이다. (클라스 지향적 또는 함수형 스타일 코드를 작성 할 수 있다.)  
 
-### 폴리필과 트랜스파일링 도구
+## 폴리필과 트랜스파일링 도구
 
 > “we don’t break the web!” -TC39 members-
 
@@ -63,7 +63,7 @@ if (!Promise.prototype.finally) {
 ```
 공식 폴리필인 ES-Shim의 polyfill-s/shims을 사용하자.  
 
-### JS: is it an interpreted script or a compiled program?
+## JS: is it an interpreted script or a compiled program?
 
 역사적으로 스크립팅, interpreted 언어는 한줄 단위로 실행이 되어왔다. 모든 컴파일링 언어는 구문 분석 과정이 존재한다.  
 
@@ -79,11 +79,11 @@ __자바스크립트의 전체 흐름이다.__
 
 확실한 것은 JS가 컴파일되기 때문에 코드가 실행되기 전에 정적 오류(예 : 잘못된 구문)에 대한 알림을 받는다.  
 
-### Web Assembly (WASM)
+## Web Assembly (WASM)
 
 WASM은 프로그램을 한 번 컴파일하고 다양한 시스템 환경에서 실행할 수 있는 일종의 VM으로 발전하고 있다. 따라서 WASM은 웹 전용이 아니며 WASM도 JS가 아니다. 아이러니하게도 WASM은 JS 엔진에서 실행되지만, WASM은 정적 타이핑 정보에 크게 의존하기 때문에 JS 언어는 WASM 프로그램을 소싱하는 데 가장 적합하지 않은 언어 중 하나이다. TypeScript도 WASM으로 트랜스 파일링하기에는 적합하지 않다.  
 
-### Strict mode
+## Strict mode
 
 Strict mode는 단순한 제한으로 생각해서는 안되며, JS 엔진이 코드를 최적화하고 효율적으로 실행할 수 있도록 최선의 작업 방법을 안내하는 가이드로 간주해야한다. 또한 린터와 함께 팀 공동 작업에서 실수를 방지한다. Strict mode는 컴파일 모드의 에러를 감지한다. 
 
