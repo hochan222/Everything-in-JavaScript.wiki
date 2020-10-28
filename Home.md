@@ -37,6 +37,10 @@ Keyword: <code>Socket</code>, <code>OS</code>
 
 [JavaScript Fundamentals Before Learning React](https://github.com/hochan222/Everything-in-JavaScript/wiki/JavaScript-Fundamentals-Before-Learning-React)  
 
+#### You Don't Know JS
+
+[Chapter 1: What Is JavaScript?]()
+
 ## Article
 
 [React Application에서 drag&drop과 resize](https://medium.com/querypie/react-application%EC%97%90%EC%84%9C-drag%EC%99%80-resize-fd6a61c80d89)  
