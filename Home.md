@@ -39,7 +39,7 @@ Keyword: <code>Socket</code>, <code>OS</code>
 
 #### You Don't Know JS
 
-[Chapter 1: What Is JavaScript?]()
+[Chapter 1: What Is JavaScript?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What-Is-JavaScript%3F)  
 
 ## Article
 
