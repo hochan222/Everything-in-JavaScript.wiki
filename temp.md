@@ -15,6 +15,7 @@ may also be called symbolic machine code.
 ## Environment
 
 [Intel vs AT&T](https://hardner.tistory.com/22)
+[APPLY Systemcall](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)
 
 ```
 x86_64 macos, intel, .s
@@ -150,11 +151,20 @@ movl $0, $ebx
 데이터 고속 처리를 위해 중앙처리장치(CPU)에 들어있는 소규모 데이터 기억 장치이다. 메모리에 접근하려고 한다면, 프로세스는 물리적으로 떨어져 있는 메모리에 접근하기 위해서 bus를 이용해서 메모리에 있는 데이터를 가져온다. 반면 register는 프로세스 그 자신이 가지고 있는 메모리 영역이다.
 어셈블리에서 레지스터는 CPU가 사용하는 변수이다. 컴퓨터의 bit가 클수록 처리 속도가 빠르다.
 
+<img src="https://user-images.githubusercontent.com/22424891/97751236-52b8ee00-1b35-11eb-82e4-3fae2fae51f2.png" height="100px" />
+
 - 범용 레지스터 (64bit - 32bit - 16bit - up 8bit - down 8bit)
     - rax (- eax - ax - ah - al)
     - rbx (- ebx - bx - bh - bl)
     - rcx (- ecx - cx - ch - cl)
     - rdx (- edx - dx - dh - dl)
+
+AX (기본 누산기)는 I/o 및 대부분의 산술 연산에 사용된다. 예를 들어, 곱셈 연산에서 피연산자의 크기에 따라 하나의 피연산자가 eax 또는 AX 또는 AL 레지스터에 저장된다.
+BX (기본 레지스터)는 인덱싱 된 주소 지정에 사용된다.
+CX (카운트 레지스터)는 반복 작업의 사이클 수를 저장한다 (ECX 및 CX 레지스터처럼).
+DX (데이터 레지스터)는 큰 값과 관련된 곱셈 및 나눗셈 작업을 수행하기 위해 AX 및 DX 레지스터뿐만 아니라 I/o 작업에 사용된다.
+
+<img src="https://user-images.githubusercontent.com/22424891/97751528-d07cf980-1b35-11eb-98db-9d529afbe4b7.png" height="100px" />
 
 - 인덱스 레지스터
     - rsi (src index)
@@ -184,6 +194,51 @@ movl $0, $ebx
     - syscall 코드는 시스템 마다 다르며 맥은 https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master 해당 문서를 참고하십시오.
     - syscall 후 에러 발생 시 이는 __error 함수를 이용해 처리해야합니다.
     - __error 함수는 sys/errno.h 에 선언되어 있습니다.
+
+## 프로그래밍
+
+### section
+
+어셈블리의 언어는 세 부분으로 나눌 수 있다.
+- Data section
+	- 프로그램의 데이터 항목이 저장되는 메모리 영역을 선언하는 데 사용
+	- 상수 값과 파일 이름 저장
+	- 프로그램 전체에서 정적으로 유지
+- Bss section
+	- 나중에 프로그램에서 선언 될 데이터에 대한 버퍼를 포함하는 정적 메모리 섹션
+	- 변수 선언에 사용
+	- 버퍼 메모리는 0으로 채워진다.
+- Text section
+	- 코드 저장에 사용
+- Stack
+	- 프로그램의 함수 및 프로 시저에 전달 된 데이터 값을 포함하는 세그먼트
+
+### 주석
+
+; 로 사용한다.
+
+> [label] mnemonic [operands] [; comment]
+
+```
+add eax, ebx ; add ebx to eax
+```
+
+### 레지스터를 초기화 하는 방법
+
+```
+mov ax, 0	; ax에 0값을 넣는 명령아
+sub ax, ax	; ax-ax 자기 자신을 뻄
+xor ax, ax	; 서로 같은값을 갖을 경우 0이 되는 방식
+```
+
+이런 방식의 차이는 컴파일 할 때 크기가 다르다. mov는 3 ~ 4정도의 크기를 가지는 반면에 sub나 xor는 1 ~ 2 크기를 갖는다.
+
+### 증감
+
+```
+inc rax		; rax 1증가
+dec rax		; rax 1감소
+```
 
 - - -
 
