@@ -99,3 +99,101 @@ typeof function hello(){}; // "function"
 
 ## Declaring and Using Variables
 
+var에 비해 let 은 “block scoping”을 갖고 있다. 다만, 흔히 우리는 var을 배척을 해야한다는 생각을 갖으려하는데 이 책에서는 무조건적으로 var을 배척하기보다는 쓰는 상황에 맞게 잘 쓰는 것이 중요하다고 말한다.  
+
+const는 나중에 다른 값을 다시 할당 할 수 없다. 주의할점은 const로 선언한 변수는 변경할 수 없는게아니고 재할당 할 수 없다는 점이다. 따라서, object와 함께 const를 사용하는 것은 좋지 못하다. 변수를 재할당 할 수 없는데도 변경 할 수 있기 때문이다.  
+
+```js
+const actors = [
+    "Morgan Freeman", "Jennifer Aniston"
+];
+
+actors[2] = "Tom Cruise";   // OK :(
+actors = [];                // Error!
+```
+따라서, primitive value에만 const를 사용을 지향하자.
+
+var / let / const말고는 function이 있다.
+
+```js
+function hello(myName) { 
+    console.log(`Hello, ${ myName }.`);
+}
+
+hello("Kyle");
+// Hello, Kyle.
+```
+hello 및 myName은 일반적으로 var-declared와 같이 동작한다.  
+
+variable을 선언하는 또 다른 문법은 catch다.  
+err은 let으로 선언 된 것처럼 catch 절 내부에만 존재하는 블록 범위 변수이다.  
+
+```js
+try { 
+    Error();
+}
+catch (err) {
+    console.log(err); 
+}
+```
+
+## Functions
+
+다음은 함수 선언문(function declaration)이며 컴파일 단계에서 정의된다.  
+
+```js
+function myfunction(props) { 
+// ..
+    return functionStuff; 
+}
+```
+
+다음은 함수 표현식(function expresstion)이며 런타임일 때 해당 statement가 있을 때까지 식별자와 관련되어지지 않는다.  
+
+```js
+var myfunction = function(props) { 
+// ..
+    return functionStuff; 
+}
+```
+
+함수는 value이므로 object와 array안에 들어 갈 수 있다.
+
+```js
+var whatToSay = { greeting() {
+    console.log("Hello!"); },
+question() {
+    console.log("What's your name?");
+}, answer() {
+    console.log("My name is Kyle."); }
+}; 
+
+whatToSay.greeting();
+// Hello!
+```
+ 
+## Comparisons
+
+===는 강제 변환을 허용하지 않는다. 사실 ===에도 NaN과 -0에 대해 거짓된 진실이 있다. 
+
+```js
+Nan === Nan     // false
+0 === -0;       // true
+```
+
+NaN의 경우 Number.isNaN()를 사용하자. -0에 대해서는 Object.is()를 사용하자.  
+Object.is()는 "quadruple-equals", ==== 정말 엄격한 검사이다.  
+
+만약 비교 범위가 primitive value의 범위를 넘어가면 굉장히 복잡해진다.  
+
+```js
+[ 1, 2, 3 ]===[ 1, 2, 3 ];      //false 
+{ a: 42 } === { a: 42 } // false 
+(x => x * 2)===(x => x * 2)     //false
+```
+
+object의 content-aware comparison는 "structural equality"이다.  
+자바스크립트에서 ===를 "structural equality"로 정의하지 않고, "identity equality"로 정의한다.  
+
+자바스크립트에서 모든 객체 값은 참조로 유지된다. 비교 또한 "reference (identity) equality"로 비교된다.  
+
