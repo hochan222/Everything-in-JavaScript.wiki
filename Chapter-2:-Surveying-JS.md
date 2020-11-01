@@ -197,3 +197,20 @@ object의 content-aware comparison는 "structural equality"이다.
 
 자바스크립트에서 모든 객체 값은 참조로 유지된다. 비교 또한 "reference (identity) equality"로 비교된다.  
 
+```js
+var x = [ 1, 2, 3 ];
+// assignment is by reference-copy, so 
+// y references the *same* array as x, 
+// not another copy of it.
+
+var y = x;
+y === x;     // true 
+y===[1,2,3]; //false 
+x===[1,2,3]; //false
+```
+
+## Coercive Comparisons
+
+==는 비교 전에 숫자가 아닌 값이 숫자로 먼저 변경된다음에 비교된다. 비교하는 두 값이 모두 문자열이 아닌 이상 일반적으로 숫자 비교를 한다.  
+
+# How We Organize in JS
