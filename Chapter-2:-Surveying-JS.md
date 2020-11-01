@@ -53,6 +53,7 @@ typeof { "a": 1 };         // "object"
 typeof [1,2,3];            // "object"
 typeof function hello(){}; // "function"
 ```
+> 정보: 찾아보니 typeof null; 이 "object"인 이유는 하위 호환을 위해 어쩔 수 없이 "object"로 했다고 한다.
 
 한 값 유형에서 다른 값 유형으로 변환하는것을 'coercion' 이라고 한다.  
 또한, 기본 값과 오브젝트 값은 할당되거나 전달 될 때 다르게 작동한다.  
