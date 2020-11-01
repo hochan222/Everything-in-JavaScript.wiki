@@ -58,5 +58,44 @@ typeof function hello(){}; // "function"
 한 값 유형에서 다른 값 유형으로 변환하는것을 'coercion' 이라고 한다.  
 또한, 기본 값과 오브젝트 값은 할당되거나 전달 될 때 다르게 작동한다.  
 
+[The history of “typeof null”](https://2ality.com/2013/10/typeof-null.html)  
+자바스크립트 엔진의 typeof의 c 코드이다.  
+
+```c
+    JS_PUBLIC_API(JSType)
+    JS_TypeOfValue(JSContext *cx, jsval v)
+    {
+        JSType type = JSTYPE_VOID;
+        JSObject *obj;
+        JSObjectOps *ops;
+        JSClass *clasp;
+
+        CHECK_REQUEST(cx);
+        if (JSVAL_IS_VOID(v)) {  // (1)
+            type = JSTYPE_VOID;
+        } else if (JSVAL_IS_OBJECT(v)) {  // (2)
+            obj = JSVAL_TO_OBJECT(v);
+            if (obj &&
+                (ops = obj->map->ops,
+                 ops == &js_ObjectOps
+                 ? (clasp = OBJ_GET_CLASS(cx, obj),
+                    clasp->call || clasp == &js_FunctionClass) // (3,4)
+                 : ops->call != 0)) {  // (3)
+                type = JSTYPE_FUNCTION;
+            } else {
+                type = JSTYPE_OBJECT;
+            }
+        } else if (JSVAL_IS_NUMBER(v)) {
+            type = JSTYPE_NUMBER;
+        } else if (JSVAL_IS_STRING(v)) {
+            type = JSTYPE_STRING;
+        } else if (JSVAL_IS_BOOLEAN(v)) {
+            type = JSTYPE_BOOLEAN;
+        }
+        return type;
+    }
+```
+ㅋㅋㅋㅋ NULL 검사가 없다. 자바스크립트는 역사적으로 굉장히 빠른 시간에 급하게 만들어졌으므로 처음 만들때 빼먹었나보다. 나중에는 호환성때문에 고치지도 못하는것같다.. 앞 단원에서 그렇게 보수적이었으니 그럴만도 하다.
+
 ## Declaring and Using Variables
 
