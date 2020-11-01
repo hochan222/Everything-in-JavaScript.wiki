@@ -32,4 +32,30 @@ console.log(sample); // null
 
 __Arrays And Objects__  
 
+primitive 외에도 JS의 다른 value 유형으로 object가 있다.  
+Object는 다양한 값의 정렬되지 않은 키 컬렉션이다.
+
+> Arrays are a special type of object that’s comprised of an ordered and numerically indexed list of data
+
+또한, 배열은 순서가 지정되고 숫자로 색인이 지정된 데이터 목록으로 구성된 특수한 유형의 객체이다.  
+
+## Value Type Determination
+
+typeof 연산자는 기본 유형인 경우 primitive 유형을, 그렇지 않은 경우 "객체"를 알려준다.
+
+```js
+typeof 42;                 // "number"
+typeof "abc";              // "string"
+typeof true;               // "boolean"
+typeof undefined;          // "undefined"
+typeof null;               // "object" << ??? bug??
+typeof { "a": 1 };         // "object"
+typeof [1,2,3];            // "object"
+typeof function hello(){}; // "function"
+```
+
+한 값 유형에서 다른 값 유형으로 변환하는것을 'coercion' 이라고 한다.  
+또한, 기본 값과 오브젝트 값은 할당되거나 전달 될 때 다르게 작동한다.  
+
+## Declaring and Using Variables
 
