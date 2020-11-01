@@ -214,3 +214,68 @@ x===[1,2,3]; //false
 ==는 비교 전에 숫자가 아닌 값이 숫자로 먼저 변경된다음에 비교된다. 비교하는 두 값이 모두 문자열이 아닌 이상 일반적으로 숫자 비교를 한다.  
 
 # How We Organize in JS
+
+## Classes
+
+“object-oriented”, “class-oriented”,  “classes”...  
+
+## Class Inheritance
+
+```js
+class Publication { 
+  constructor(title,author,pubDate) {
+    this.title = title; 
+    this.author = author; 
+    this.pubDate = pubDate;
+  }
+  
+  print() {
+    console.log(`
+       Title: ${ this.title } 
+       By: ${ this.author } 
+       ${ this.pubDate }
+    `); 
+  }
+}
+
+class Book extends Publication { 
+  constructor(bookDetails) {
+    super(
+      bookDetails.title, 
+      bookDetails.author, 
+      bookDetails.publishedOn
+    );
+    this.publisher = bookDetails.publisher; 
+    this.ISBN = bookDetails.ISBN;
+  }
+  
+  print() { 
+    super.print();
+    console.log(`
+      Publisher: ${ this.publisher }
+      ISBN: ${ this.ISBN } 
+    `);
+  }
+}
+
+class BlogPost extends Publication { 
+  constructor(title,author,pubDate,URL) {
+    super(title,author,pubDate);
+    this.URL = URL; 
+  }
+  print() { 
+    super.print();
+    console.log(this.URL); 
+  }
+}
+```
+
+상속 된 메서드와 재정의 된 메서드가 같은 이름을 가질 수 있고 공존 할 수 있는 것을 다형성이라고 한다.
+
+# Modules
+
+## Classic Modules
+
+1. Class form은 this로 객체 인스턴스에 접근하여 메서드와 데이터를 저장하는 반면에 Modules는 식별자 변수로 접근한다. 
+2. 클래스를 사용하면 인스턴스의 "API"가 클래스 정의에 내포되어 있으며 모든 데이터와 메서드가 공개되는 반면에 모든 데이터 또는 기타 참조되지 않은 메서드는 팩토리 함수 내에서 비공개로 유지 할 수 있다.
+3. Factory function form 에는 AMD (Asynchronous Module Definition), UMD (Universal Module Definition), and CommonJS (classic Node.js-style modules)가 있다.
