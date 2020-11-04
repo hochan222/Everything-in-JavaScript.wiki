@@ -71,5 +71,40 @@ getSomeData("https://some.url/wherever");
 
 > 오...! execution context 드디어.. 들어본 단어가 이론에 등장했따...
 
-Scope는 함수를 정의하는 순간 정적이고 고정된 변수들을 포함하는데 함수의 execution context는 동적이며 그것이 어떻게 불리느냐에 따라에 달라진다.
+Scope는 함수를 정의하는 순간 정적이고 고정된 변수들을 포함하는데 함수의 execution context는 동적이며 그것이 어떻게 불리느냐에 따라에 달라진다. (함수가 호출 될 때마다 달라진다.)  
+execution context는 함수가 실행되는 동안 사용 할 수 있는 객체의 속성이다.  
 
+```js
+function classroom(teacher) { 
+  return function study() {
+    console.log(
+      `${ teacher } says to study ${ this.topic }`
+    ); 
+  };
+}
+var assignment = classroom("Kyle");
+```
+
+놀랍게도 위 코드는 오류가 아니다. this가 execution context에 의존하기 때문이다.
+
+한편 <code>assignment();</code>는 undefined가 나오는데 이는 우선, "strict" 모드로 설정하지 않았고, 그럴 경우 전역 객체의(window)context로 가르키게 돼서 전역 컨텍스트에는 topic 변수가 없기 때문에 undefined가 나온다.
+
+```js
+var otherHomework = { 
+  topic: "Math"
+};
+assignment.call(otherHomework);
+```
+우리는 call 메소드로 this의 참조를 함수 호출에 대해 설정 할 수 있다. (오오,, call이 이런 의미였다닝...!)  
+
+## Prototypes
+
+## Object Linkage
+
+<img src="https://user-images.githubusercontent.com/22424891/98157035-1530d800-1f1c-11eb-942b-9b356a3a3c39.png" height="400px" />
+
+<img src="https://user-images.githubusercontent.com/22424891/98157214-5cb76400-1f1c-11eb-8817-f767e8fef347.png" height="400px" />
+
+## this Revisited
+
+<img src="https://user-images.githubusercontent.com/22424891/98157378-9f793c00-1f1c-11eb-864b-697b329e60e6.png" height="400px" />
