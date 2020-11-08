@@ -32,6 +32,7 @@
 [Chapter 1: What Is JavaScript?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What-Is-JavaScript%3F)  
 [Chapter 2: Surveying JS](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-Surveying-JS)  
 [Chapter 3: Digging to the Roots of JS](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-Digging-to-the-Roots-of-JS)  
+[Chapter 4: The Bigger Picture](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-The-Bigger-Picture)  
 
 ## Mentor
 
