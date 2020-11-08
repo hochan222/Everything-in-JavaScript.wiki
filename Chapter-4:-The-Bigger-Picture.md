@@ -81,3 +81,9 @@ $(document).ready(function(){
     btn2.build($body);
 } );
 ```
+
+이런 behavior delegation가 class 상속보다 더 강력하다고 생각합니다.  
+
+## Pillar 3: Types and Coercion
+
+TypeScript/Flow의 정적언어를 사용한다고 해서 흔히 간과하는 단원이지만 이것들을 제대로 알지 못하면 항상 불완전하게 JS에 대해 흔들릴 수 있다. (뒷부분  Types & Grammar에서 다루자)
