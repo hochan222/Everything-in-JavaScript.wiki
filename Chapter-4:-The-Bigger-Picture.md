@@ -13,6 +13,8 @@ let이나 const를 정의할 때 발생하는 TDZ(Temporal Dead Zone)를 알아�
 
 [TDZ을 모른 채 자바스크립트 변수를 사용하지 말라](https://ui.toast.com/weekly-pick/ko_20191014)  
 
+<img src="https://user-images.githubusercontent.com/22424891/98492011-ee570680-2279-11eb-972c-a4b15b466d03.png" height="300px" />
+
 ## Pillar 2: Prototypes
 
 JS는 class 안에서 구조를 먼저 정의하지 않더라도 객체를 직접적이고 명시적으로 생성할 수 있는 몇 안되는 언어입니다.  
