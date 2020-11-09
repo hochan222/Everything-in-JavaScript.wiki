@@ -16,6 +16,14 @@ scheduleMeeting("17:30",30);  // false
 scheduleMeeting("18:00",15);  // false
 ```
 
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
+
 ## Practicing Closure
 
 ```js
@@ -36,5 +44,20 @@ start3(0);  // []
 start4(6);  // [4,5,6]
 ```
 
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
+
 ## Practicing Prototypes
 
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
