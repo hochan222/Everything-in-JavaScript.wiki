@@ -48,6 +48,31 @@ start4(6);  // [4,5,6]
 <summary> <b> :page_facing_up: 답지 </b>  </summary>
 <div markdown="1">
 
+```js
+function range(start,end) { 
+  start = Number(start) || 0;
+
+  if (end === undefined) {
+    return function getEnd(end) {
+      return getRange(start,end); 
+    };
+  } else {
+    end = Number(end) || 0;
+    return getRange(start,end); 
+  }
+ 
+  function getRange(start,end) { 
+    var ret = [];
+
+    for (let i = start; i <= end; i++) { 
+      ret.push(i);
+    }
+    return ret; 
+  }
+}
+
+```
+
 </div>
 </details>
 <br>
