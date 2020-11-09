@@ -34,6 +34,8 @@
 [Chapter 3: Digging to the Roots of JS](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-Digging-to-the-Roots-of-JS)  
 [Chapter 4: The Bigger Picture](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-The-Bigger-Picture)  
 [Appendix A: Exploring Further](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-A:-Exploring-Further)  
+[Appendix B: Practice, Practice, Practice!
+](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice,-Practice,-Practice!)  
 
 ## Mentor
 
