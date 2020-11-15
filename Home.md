@@ -29,6 +29,7 @@
 
 #### You Don't Know JS (2020ver)
 
+#### You Don’t Know JS Yet: Get Started. 
 [Chapter 1: What Is JavaScript?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What-Is-JavaScript%3F)  
 [Chapter 2: Surveying JS](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-Surveying-JS)  
 [Chapter 3: Digging to the Roots of JS](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-Digging-to-the-Roots-of-JS)  
@@ -36,6 +37,18 @@
 [Appendix A: Exploring Further](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-A:-Exploring-Further)  
 [Appendix B: Practice, Practice, Practice!
 ](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice,-Practice,-Practice!)  
+
+#### You Don’t Know JS Yet: Get Started.  
+[Chapter1:What’stheScope?]()  
+[Chapter2:IllustratingLexicalScope]()  
+[_Chapter3:TheScopeChain_]()  
+[_Chapter4:AroundtheGlobalScope_]()  
+[_Chapter 5: The (Not So) Secret Lifecycle of Variables_]()  
+[_Chapter6:LimitingScopeExposure_]()  
+[_Chapter7:UsingClosures_]()  
+[_Chapter8:TheModulePattern_]()  
+[_AppendixA:ExploringFurther_]()  
+[_AppendixB:Practice_]()  
 
 ## Mentor
 
