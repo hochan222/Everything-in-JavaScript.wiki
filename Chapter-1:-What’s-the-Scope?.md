@@ -20,7 +20,7 @@ JS가 컴파일되는지 안되는지가 왜 중요할까?
 1. __Tokenizing/Lexing__
   - 문자열을 token이라고 불리는 의미있는 덩어리로 나누는 작업이다. (var a = 2;)는 (var, a, =, 2, ;)로 나뉜다. 공백은 token에서 의미있던 없건 간에 처리되지 않는다. (Tokenizing과 Lexing의 차이는 보통 미묘하고 학문적이지만, stateless와 stateful에 있다.)
 2. __Parsing__
-  - 
+  - token의 stream (array)을 가져와서 프로그램의 문법적 구조로 나타내주는 트리를만듬
 3. __Code Generation__
 
 [Looking for a clear definition of what a “tokenizer”, “parser” and “lexers” are and how they are related to each other and used?
