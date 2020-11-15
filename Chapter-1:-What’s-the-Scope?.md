@@ -18,5 +18,13 @@ JS가 컴파일되는지 안되는지가 왜 중요할까?
 고전적인 컴파일러 이론에서 프로그램은 다음과 같은 세 가지 기본 단계에서 컴파일러에 의해 처리된다.  
 
 1. __Tokenizing/Lexing__
+  - 문자열을 token이라고 불리는 의미있는 덩어리로 나누는 작업이다. (var a = 2;)는 (var, a, =, 2, ;)로 나뉜다. 공백은 token에서 의미있던 없건 간에 처리되지 않는다. (Tokenizing과 Lexing의 차이는 보통 미묘하고 학문적이지만, stateless와 stateful에 있다.)
 2. __Parsing__
+  - 
 3. __Code Generation__
+
+[Looking for a clear definition of what a “tokenizer”, “parser” and “lexers” are and how they are related to each other and used?
+](https://stackoverflow.com/questions/380455/looking-for-a-clear-definition-of-what-a-tokenizer-parser-and-lexers-are)  
+> A tokenizer breaks a stream of text into tokens, usually by looking for whitespace (tabs, spaces, new lines).  
+>A lexer is basically a tokenizer, but it usually attaches extra context to the tokens -- this token is a number, that token is a string literal, this other token is an equality operator.  
+>A parser takes the stream of tokens from the lexer and turns it into an abstract syntax tree representing the (usually) program represented by the original text.  
