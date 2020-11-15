@@ -1,1 +1,22 @@
-Chapter 1: What’s the Scope?
+JS Engine은 프로그램이 시작하기 전에 어떻게 동작할까..?
+
+## Compiled vs. Interpreted
+
+Code compilation은 우리의 코드를 컴퓨터가 이해할 수 있는 instruction 목록으로 변환하는 일련의 단계이다.  
+
+Interpretation은 프로그램을 기계가 이해할 수있는 명령어로 변환한다는 점에서 컴파일과 유사한 작업을 수행하지만, 처리 모델이 다르다. 한 번에 컴파일되는 프로그램과는 달리 소스 코드는 한 줄 씩 변환된다. 각 행 또는 명령문은 소스 코드의 다음 행 처리를 즉시 진행하기 전에 실행된다.  
+
+<img src="https://user-images.githubusercontent.com/22424891/99183379-a0149c80-277e-11eb-9f87-c14c466a3c0e.png" height="300px" />
+
+현대의 JS 엔진은 실제로 JS 프로그램을 처리 할 때 compilation과 interpretation의 다양한 변형을 사용합니다.  
+
+## Compiling Code
+
+JS가 컴파일되는지 안되는지가 왜 중요할까?  
+=> Scope는 주로 컴파일 중에 결정되므로 compilation과 interpretation이 어떻게 관련되는지 이해하는 것이 중요하다.  
+
+고전적인 컴파일러 이론에서 프로그램은 다음과 같은 세 가지 기본 단계에서 컴파일러에 의해 처리된다.  
+
+1. Tokenizing/Lexing
+2. Parsing
+3. Code Generation
