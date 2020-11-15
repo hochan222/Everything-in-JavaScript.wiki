@@ -52,3 +52,74 @@ greeting = ."Hi";
 
 ## Early Errors
 
+```javascript
+console.log("Howdy");
+
+saySomething("Hello","Hi");
+// Uncaught SyntaxError: Duplicate parameter name not
+// allowed in this context
+
+function saySomething(greeting,greeting) { 
+    "use strict";
+    console.log(greeting);
+}
+```
+
+"use strict"가 함수 saySomething 내에 없을 때에는 구문 오류가 아니지만, 있으면 초기 오류로 중복 파라미터 오류가 나야한다. 변수가 복제 됐다는 사실과 "use strict"의 정보는 함수 밑에 나오는데 어떻게 알 수 있을까? (인터프리터라면!) 코드가 실행되기전에 구문 분석이 완전히 된다.  
+
+## Hoisting
+
+```javascript
+function saySomething() { 
+  var greeting = "Hello"; 
+  {
+    greeting = "Howdy"; // error comes from here 
+    let greeting = "Hi";
+
+    console.log(greeting);
+    } 
+}
+
+saySomething();
+// ReferenceError: Cannot access 'greeting' before
+// initialization
+```
+
+greeting에 에러가나는데 이는 Hello가 아닌 hi에 속한다. 오류가 발생한줄 다음 부분에 선언으로 인해 오류가 발생함을 아는 방법은 이전 단계에서 처리한 경우 밖에 없다. 위 원인은 TDZ와 관련있다.  
+
+컴파일은 이진표현으로 변환하는 것을 뜻한다. 위 예시로 확실해졌다. 구문분석은 확실히 일어난다. 구문 분석 후 컴파일되고 AST로 파싱된다. JS를 컴파일 언어로 규정짓는 것은 바이너리 파일파일 유무보다 이런 일련의 과정에 있다.  
+
+## Cheating: Runtime Scope Modifications
+
+프로그램이 컴파일 될 때 범위가 설정된다.  
+그러나 "use strict"가 아닐 때는 런타임중에 수정 할 수 있는 두가지 트릭이 있다.  
+이 두 가지는 모두 사용되서는 안되지만 인식하고 있어야 한다.  
+
+1. eval(..) 함수는 프로그램 런타임 동안 즉시 컴파일하고 실행할 코드 문자열을 받는다. 함수나 var 선언이 있을 경우 현재 범위를 수정한다. (최적화된 Scope를 수정, 성능저하 등 좋지 못하다)  
+
+```javascript 
+function badIdea() {
+  eval("var oops = 'Ugh!';"); 
+  console.log(oops);
+}
+
+badIdea();   // Ugh!
+```
+
+2. with 키워드로 객체를 local 범위로 동적 변환한다. 또한, 컴파일 시간이 아닌 런타임에 범위로 바뀌고, 속성은 새 범위의 블록에서 식별자로 처리된다.  
+
+```javascript
+
+var badIdea = { oops: "Ugh!" };
+
+with (badIdea) { 
+  console.log(oops); // Ugh!
+}
+
+```
+
+결론, "use strict"를 사용하자.
+
+## Lexical Scope
+
+
