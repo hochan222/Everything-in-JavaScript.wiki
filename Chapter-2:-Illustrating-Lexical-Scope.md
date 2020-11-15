@@ -52,24 +52,24 @@ console.log(nextStudent);
 
 컴파일 과정에서 Scope Manager와 Compiler는 끊임없이 상호 작용하면서 코드를 생성한다.  
 
-__Compiler__ : 안녕하세요, __Scope Manager (Global)__, students이라는 식별자에 대한 공식 선언을 찾았습니다. 들어 본 적이 있습니까?
-__(Global) Scope Manager__ : 아니요, 들어 본 적이 없어서 방금 만들었습니다.
-__Compiler__ : 안녕하세요, __Scope Manager__, getStudent-Name이라는 식별자에 대한 공식 선언을 찾았습니다. 들어 본 적이 있습니까?
-__(Global) Scope Manager__ : 아니요,하지만 방금 만들었습니다.
-__Compiler__ : Hey, ))Scope Manager__, getStudentName이 함수를 가리 키므로 새 범위 버킷이 필요합니다.
-__(Function) Scope Manager__ : 알겠습니다. 여기 범위 버킷이 있습니다.
-__Compiler__ : 안녕하세요, __Scope Manager (Function)__, studen-tID에 대한 공식 매개 변수 선언을 찾았습니다. 들어 본 적이 있습니까?
+__Compiler__ : 안녕하세요, __Scope Manager (Global)__, students이라는 식별자에 대한 공식 선언을 찾았습니다. 들어 본 적이 있습니까?  
+__(Global) Scope Manager__ : 아니요, 들어 본 적이 없어서 방금 만들었습니다.  
+__Compiler__ : 안녕하세요, __Scope Manager__, getStudent-Name이라는 식별자에 대한 공식 선언을 찾았습니다. 들어 본 적이 있습니까?  
+__(Global) Scope Manager__ : 아니요,하지만 방금 만들었습니다.  
+__Compiler__ : Hey, ))Scope Manager__, getStudentName이 함수를 가리 키므로 새 범위 버킷이 필요합니다.  
+__(Function) Scope Manager__ : 알겠습니다. 여기 범위 버킷이 있습니다.  
+__Compiler__ : 안녕하세요, __Scope Manager (Function)__, studen-tID에 대한 공식 매개 변수 선언을 찾았습니다. 들어 본 적이 있습니까?  
 ...
 
 그리고 런타임 과정에서는 Scope Manager와 Engine이 대화한다.
 
 
-__(Global) Scope Manager__ : 네, 여기 변수가 있습니다. 
-__Engine__ : Scope Manager, 목표물을 찾았습니다. students 참조를 찾았습니다, 들어 본 적이 있습니까? 
-__(Global) Scope Manager__ : 예, 공식적으로 이 범위에 대해 선언되었으므로 여기에 있습니다.
-__Engine__ : 감사합니다. 저는 students들을 초기화하고 있습니다. 정의되어 사용할 준비가되었습니다.
-__Engine__ : 안녕하세요, __Scope Manager__ (Global), nextStudent의 대상 참조를 찾았습니다. 들어 본 적이 있습니까?
-__(Global) Scope Manager__ : 예,이 범위에 대해 공식적으로 선언되었으므로 여기에 있습니다.
-__Engine__ : 감사합니다. nextStudent를 undefined로 초기화하고 있으므로 사용할 준비가되었습니다.
+__(Global) Scope Manager__ : 네, 여기 변수가 있습니다.   
+__Engine__ : Scope Manager, 목표물을 찾았습니다. students 참조를 찾았습니다, 들어 본 적이 있습니까?   
+__(Global) Scope Manager__ : 예, 공식적으로 이 범위에 대해 선언되었으므로 여기에 있습니다.  
+__Engine__ : 감사합니다. 저는 students들을 초기화하고 있습니다. 정의되어 사용할 준비가되었습니다.  
+__Engine__ : 안녕하세요, __Scope Manager__ (Global), nextStudent의 대상 참조를 찾았습니다. 들어 본 적이 있습니까?  
+__(Global) Scope Manager__ : 예,이 범위에 대해 공식적으로 선언되었으므로 여기에 있습니다.  
+__Engine__ : 감사합니다. nextStudent를 undefined로 초기화하고 있으므로 사용할 준비가되었습니다.  
 ...
 
