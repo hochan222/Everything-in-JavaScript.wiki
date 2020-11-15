@@ -41,7 +41,7 @@
 #### You Don’t Know JS Yet: Scope & Closures.   
 [Chapter 1: What’s the Scope?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What%E2%80%99s-the-Scope%3F)  
 [Chapter 2: Illustrating Lexical Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-Illustrating-Lexical-Scope)  
-[_Chapter 3: The Scope Chain_]()  
+[_Chapter 3: The Scope Chain_](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-The-Scope-Chain)  
 [_Chapter 4: Aroundthe Global Scope_]()  
 [_Chapter 5: The (Not So) Secret Lifecycle of Variables_]()  
 [_Chapter 6: Limiting Scope Exposure_]()  
