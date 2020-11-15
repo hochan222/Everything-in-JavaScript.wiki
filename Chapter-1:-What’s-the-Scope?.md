@@ -18,10 +18,11 @@ JS가 컴파일되는지 안되는지가 왜 중요할까?
 고전적인 컴파일러 이론에서 프로그램은 다음과 같은 세 가지 기본 단계에서 컴파일러에 의해 처리된다.  
 
 1. __Tokenizing/Lexing__
-  - 문자열을 token이라고 불리는 의미있는 덩어리로 나누는 작업이다. (var a = 2;)는 (var, a, =, 2, ;)로 나뉜다. 공백은 token에서 의미있던 없건 간에 처리되지 않는다. (Tokenizing과 Lexing의 차이는 보통 미묘하고 학문적이지만, stateless와 stateful에 있다.)
+  - 문자열을 token이라고 불리는 의미있는 덩어리로 나누는 작업이다. (예를 들어, `var a = 2;`는 `var, a, =, 2, ;`로 나뉜다. 공백은 token에서 의미있던 없건 간에 처리되지 않는다. (Tokenizing과 Lexing의 차이는 보통 미묘하고 학문적이지만, stateless와 stateful에 있다.)
 2. __Parsing__
-  - token의 stream (array)을 가져와서 프로그램의 문법적 구조로 나타내주는 트리를만듬
+  - token의 stream (array)을 가져와서 프로그램의 문법적 구조로 나타내주는 트리를 만드는데 이것을 AST(추상 구문 트리)라고 한다. (`var a = 2;` 에서 가장 상위 node는 VariableDeclaration (설명: var)으로 시작하고 그 하위 node는 Identifier (설명: a) 그 하위는 NumericLiteral(설명 2)를 갖는 AssignmentExpression(설명 =) 가있다.)
 3. __Code Generation__
+  - AST를 가져와서 실행 가능한 코드로 만들어 준다. JS 엔진은 `var a = 2`에 대해 AST를 사용하고 이를 기계의 instructions로 변환하여 실제 변수를 생성하여 저장한다.(메모리 예약 포함)
 
 [Looking for a clear definition of what a “tokenizer”, “parser” and “lexers” are and how they are related to each other and used?
 ](https://stackoverflow.com/questions/380455/looking-for-a-clear-definition-of-what-a-tokenizer-parser-and-lexers-are)  
