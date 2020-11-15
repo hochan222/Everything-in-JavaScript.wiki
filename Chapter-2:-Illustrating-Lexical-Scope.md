@@ -50,7 +50,7 @@ console.log(nextStudent);
 1. ```var student```를 만나면 컴파일러는 해당 특정 범위 버킷에 대해 students라는 변수가 이미 존재하는지 확인하기 위해 범위 관리자에게 요청한다. 존재 한다면 컴파일러는 이 선언을 무시하고 계속 진행한다. 그렇지 않으면 컴파일러는 (실행시) 스코프 관리자에게 해당 스코프 버킷에 학생이라는 새 변수를 생성하도록 요청하는 코드를 생성한다.
 2. 그런 다음 컴파일러는 엔진이 나중에 실행할 코드를 생성하여 ```student = []``` 할당을 처리한다.
 
-컴파일 과정에서 Scope Manager와 Compiler는 끊임없이 상호 작용하면서 코드를 생성한다.  
+컴파일 과정에서 __Scope Manager__와 __Compiler__는 끊임없이 상호 작용하면서 코드를 생성한다.  
 
 __Compiler__ : 안녕하세요, __Scope Manager (Global)__, students이라는 식별자에 대한 공식 선언을 찾았습니다. 들어 본 적이 있습니까?  
 __(Global) Scope Manager__ : 아니요, 들어 본 적이 없어서 방금 만들었습니다.  
@@ -61,7 +61,7 @@ __(Function) Scope Manager__ : 알겠습니다. 여기 범위 버킷이 있습�
 __Compiler__ : 안녕하세요, __Scope Manager (Function)__, studen-tID에 대한 공식 매개 변수 선언을 찾았습니다. 들어 본 적이 있습니까?  
 ...
 
-그리고 런타임 과정에서는 Scope Manager와 Engine이 대화한다.
+그리고 런타임 과정에서는 __Scope Manager__와 __Engine__이 대화한다.
 
 
 __(Global) Scope Manager__ : 네, 여기 변수가 있습니다.   
@@ -72,4 +72,31 @@ __Engine__ : 안녕하세요, __Scope Manager__ (Global), nextStudent의 대상 
 __(Global) Scope Manager__ : 예,이 범위에 대해 공식적으로 선언되었으므로 여기에 있습니다.  
 __Engine__ : 감사합니다. nextStudent를 undefined로 초기화하고 있으므로 사용할 준비가되었습니다.  
 ...
+
+따라서, 요약하자면 첫 번째 명령문은
+
+1. 컴파일러는 범위 변수의 선언을 설정한다.
+2. Engine이 실행되는 동안 명령문의 할당 부분을 처리하기 위해 Engine은 Scope Manager에 변수를 조회하도록 요청하고 정의되지 않은 상태로 초기화하여 준비하여 배열 값을 할당한다.
+
+## Nested Scope
+
+lexical scope의 주요 측면 중 하나는 현재 범위에서 식별자 참조를 찾을 수 없을 때마다 중첩의 다음 외부 범위를 참조한다는 것이다. 해당 프로세스는 답변을 찾거나 더 이상 문의 할 범위가 없을 때까지 반복된다.
+
+## Undefined Mess
+
+선언이 안된 변수는 "Reference Error: " 에러를 출력하지만, 선언이되고 아무것도 할당이 안됐을 때는 "undefined" 가 출력된다. 두 개념을 혼동하지 말자.  
+하지만, typeof 연산자는 두 상태에 대해 모두 undefined를 출력한다.
+
+```javascript
+var studentName;
+typeof studentName; // "undefined"
+
+typeof doesntExist; // "undefined"
+```
+이 때문에 세심하게 신경을 쓰자.  
+
+## Global... What!?
+
+변수가 target이고 strict-mode가 적용되지 않으면 혼란스럽고 놀라운 레거시 동작이 시작됩니다.  
+전역 범위의 범위 관리자가 해당 대상 할당을 수행하기 위해 실수로 전역 변수를 생성한다.  
 
