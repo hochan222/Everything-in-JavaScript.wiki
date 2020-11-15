@@ -100,3 +100,13 @@ typeof doesntExist; // "undefined"
 변수가 target이고 strict-mode가 적용되지 않으면 혼란스럽고 놀라운 레거시 동작이 시작됩니다.  
 전역 범위의 범위 관리자가 해당 대상 할당을 수행하기 위해 실수로 전역 변수를 생성한다.  
 
+```javascript
+function getStudentName() {
+  // assignment to an undeclared variable :( 
+  nextStudent = "Suzy";
+}
+
+getStudentName();
+console.log(nextStudent);
+// "Suzy" -- oops, an accidental-global variable!
+```
