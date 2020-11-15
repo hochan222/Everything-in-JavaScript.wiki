@@ -122,4 +122,10 @@ with (badIdea) {
 
 ## Lexical Scope
 
+lexical scope의 핵심 아이디어는 전적으로 함수, 블록 및 변수 선언의 배치에 의해 제어된다는 것이다.  
+함수 내부에서 block scope를 갖도록 변수를 정의하면(let이나 const), 가장 가까운 {}와 범위가 연결된다.  
+변수에 대한 참조는 사용 할 수 있는 lexical scope 내에서 와야하며 가능 할 때까지 계속 중첩을 제거하며 전역에 도달하고 다른 범위에 갈 수 없을 때까지 이 과정이 반복된다.  
 
+compilation은 실제로 스코프 및 변수에 대한 메모리 예약 측면에서 아무 작업도 수행하지 않는다. 대신 compilation은 런타임에 필요한 lexical scopes의 모든 정보(lexical environments)를 완성한다.  
+
+  
