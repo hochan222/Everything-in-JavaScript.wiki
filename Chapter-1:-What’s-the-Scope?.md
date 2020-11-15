@@ -17,6 +17,6 @@ JS가 컴파일되는지 안되는지가 왜 중요할까?
 
 고전적인 컴파일러 이론에서 프로그램은 다음과 같은 세 가지 기본 단계에서 컴파일러에 의해 처리된다.  
 
-1. Tokenizing/Lexing
-2. Parsing
-3. Code Generation
+1. __Tokenizing/Lexing__
+2. __Parsing__
+3. __Code Generation__
