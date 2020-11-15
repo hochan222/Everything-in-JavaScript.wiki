@@ -39,16 +39,16 @@
 ](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice,-Practice,-Practice!)  
 
 #### You Don’t Know JS Yet: Get Started.  
-[Chapter1:What’stheScope?]()  
-[Chapter2:IllustratingLexicalScope]()  
-[_Chapter3:TheScopeChain_]()  
-[_Chapter4:AroundtheGlobalScope_]()  
+[Chapter 1: What’s the Scope?]()  
+[Chapter 2: Illustrating Lexical Scope]()  
+[_Chapter 3: The Scope Chain_]()  
+[_Chapter 4: Aroundthe Global Scope_]()  
 [_Chapter 5: The (Not So) Secret Lifecycle of Variables_]()  
-[_Chapter6:LimitingScopeExposure_]()  
-[_Chapter7:UsingClosures_]()  
-[_Chapter8:TheModulePattern_]()  
-[_AppendixA:ExploringFurther_]()  
-[_AppendixB:Practice_]()  
+[_Chapter 6: Limiting Scope Exposure_]()  
+[_Chapter 7: Using Closures_]()  
+[_Chapter 8: The Module Pattern_]()  
+[_Appendix A: Exploring Further_]()  
+[_Appendix B: Practice_]()  
 
 ## Mentor
 
