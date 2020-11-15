@@ -38,8 +38,8 @@
 [Appendix B: Practice, Practice, Practice!
 ](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice,-Practice,-Practice!)  
 
-#### You Don’t Know JS Yet: Get Started.  
-[Chapter 1: What’s the Scope?]()  
+#### You Don’t Know JS Yet: Scope & Closures.   
+[Chapter 1: What’s the Scope?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What%E2%80%99s-the-Scope%3F)  
 [Chapter 2: Illustrating Lexical Scope]()  
 [_Chapter 3: The Scope Chain_]()  
 [_Chapter 4: Aroundthe Global Scope_]()  
