@@ -65,5 +65,8 @@ var moduleTwo = (function two(){
 
 > Node도 전역으로 여러가지를 제공하지만 require(), __dirname, module, URL(등등)들은 기술적으로 global scope에 있지 않는다.  
 
-## Where Exactly is this Global Scope?
+# Where Exactly is this Global Scope?
 
+global scope는 항상 최상단 scope(파일의 가장 바깥쪽 부분) 일까..? JS environment에 따라 다르게 처리할 수 도 있다.  
+
+## Browser “Window”
