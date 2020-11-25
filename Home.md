@@ -42,7 +42,7 @@
 [Chapter 1: What’s the Scope?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What%E2%80%99s-the-Scope%3F)  
 [Chapter 2: Illustrating Lexical Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-Illustrating-Lexical-Scope)  
 [Chapter 3: The Scope Chain](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-The-Scope-Chain)  
-[Chapter 4: Aroundthe Global Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Aroundthe-Global-Scope)  
+[Chapter 4: Around the Global Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Aroundthe-Global-Scope)  
 [Chapter 5: The (Not So) Secret Lifecycle of Variables](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-5:-The-(Not-So)-Secret-Lifecycle-of-Variables)  
 [_Chapter 6: Limiting Scope Exposure_]()  
 [_Chapter 7: Using Closures_]()  
