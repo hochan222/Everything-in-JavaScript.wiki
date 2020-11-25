@@ -1,1 +1,1 @@
-Chapter 5: The (Not So) Secret Lifecycle of Variables
+## When Can I Use a Variable?
