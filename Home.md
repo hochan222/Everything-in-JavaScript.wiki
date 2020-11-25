@@ -43,7 +43,7 @@
 [Chapter 2: Illustrating Lexical Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-Illustrating-Lexical-Scope)  
 [Chapter 3: The Scope Chain](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-The-Scope-Chain)  
 [Chapter 4: Aroundthe Global Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Aroundthe-Global-Scope)  
-[_Chapter 5: The (Not So) Secret Lifecycle of Variables_]()  
+[Chapter 5: The (Not So) Secret Lifecycle of Variables](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-5:-The-(Not-So)-Secret-Lifecycle-of-Variables)  
 [_Chapter 6: Limiting Scope Exposure_]()  
 [_Chapter 7: Using Closures_]()  
 [_Chapter 8: The Module Pattern_]()  
