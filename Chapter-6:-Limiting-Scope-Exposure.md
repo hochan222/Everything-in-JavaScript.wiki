@@ -12,10 +12,139 @@ POLP가 시스템 수준 구성 요소 설계에 대한것이라면, POLE Exposu
 
 왜 프로그램에서 전역 변수 선언을 하면 안될까? 이유에 대해 생각할 필요가 있다. 다음 세가지 문제가 있다.  
 
-- Naming Collisions
+- __Naming Collisions__
   - 식별자가 전역으로 선언 될 경우 겹칠 가능성이있고 버그의 가능성을 증가시킬 수 있다.
-- Unexpected Behavior
+- __Unexpected Behavior__
   - 다른 개발자가 의도하지 않은 방향으로 사용할 수 있으므로 예상치 못한 동작이 일어날 수 있다.
-- Unintended Dependency
+- __Unintended Dependency__
   - 지금 당장은 문제가 없지만 나중에 다른 개발자들이 리팩토링할 때 함부로 건드릴 수 가 없다. 코드 복잡도가 커진다.
+
+변수/함수 범위 지정에 적용되는 POLE은 기본적으로 필요한 최소값만 노출하고 나머지는 가능한 한 비공개로 유지한다.  
+
+```js
+function diff(x,y) { 
+
+  if (x > y) {
+    let tmp = x; 
+    x = y;
+    y = tmp;
+  }
+
+  return y - x; 
+}
+
+diff(3,7);      // 4
+diff(7,5);      // 2
+```
+
+POLE 원칙에 따르면 가장 가능한 범위 내부에 숨겨져야 한다. 그래서 tmp는 if문 scope안에서 let으로 선언 됐다.  
+
+## Hiding in Plain (Function) Scope
+
+```js
+var cache = {};
+
+function factorial(x) { 
+  if (x < 2) 
+    return 1; 
+
+  if (!(x in cache)) {
+    cache[x] = x * factorial(x - 1); 
+  }
+
+  return cache[x]; 
+}
+
+factorial(6);
+// 720
+
+cache;
+// {
+// "2": 2,
+// "3": 6,
+// "4": 24,
+// "5": 120,
+//     "6": 720
+// }
+
+factorial(7);
+// 5040
+```
+
+팩토리얼 함수이다. dp사용을 위해 cache를 전역으로 설정했다. 아래 코드로 우리는 함수 scope로 제한하는 것이 왜 필요한지를 알 수 있다.  
+
+```js
+// outer/global scope
+
+function hideTheCache() {
+  // "middle scope", where we hide `cache` 
+  var cache = {};
+
+  return factorial;
+    
+  // **********************
+
+  function factorial(x) { 
+    // inner scope
+    if (x < 2) return 1; 
+    if (!(x in cache)) {
+      cache[x] = x * factorial(x - 1); 
+    }
+    return cache[x]; 
+  }
+}
+
+var factorial = hideTheCache();
+
+factorial(6);
+// 720
+
+factorial(7);
+// 5040
+```
+
+변수를 숨기기 위한 목적으로만 사용되는 함수는 새 함수를 정의하는 대신 함수 표현식을 사용하는 것이 더 나은 해결책 일 수 있다.  
+
+```js
+var factorial = (function hideTheCache() { 
+  var cache = {};
+
+  function factorial(x) { 
+    if (x < 2) return 1; 
+    if (!(x in cache)) {
+      cache[x] = x * factorial(x - 1); 
+    }
+    return cache[x]; 
+  }
+
+  return factorial; 
+})();
+
+factorial(6);
+// 720
+
+factorial(7);
+// 5040
+```
+
+와... 생각도 못했다. 깔끔하네...
+
+## Invoking Function Expressions Immediately
+
+__즉시 실행 함수 표현(IIFE, Immediately Invoked Function Expression)__
+
+```js
+// outer scope
+
+(function(){
+// inner hidden scope
+})();
+
+// more outer scope
+```
+
+단, 화살표, 비화살표 함수에 따라 this 바인딩 변경등 return, this, break, continue가 있는 경우 원하는 동작이 이뤄지지 않을 수 있으니 이 경우 조심하거나 쓰지 않는것을 추천한다.  
+
+## Scoping with Blocks
+
 
