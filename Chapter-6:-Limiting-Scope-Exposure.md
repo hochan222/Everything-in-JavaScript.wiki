@@ -205,3 +205,90 @@ POLE 원칙의 이점은 기본적으로 범위 노출을 최소화하려는 마
 
 ## var and let
 
+```js
+function diff(x,y) { 
+  if (x > y) {
+    var tmp = x;  // `tmp` is function-scoped
+    x = y;
+    y = tmp;
+  }
+
+  return y - x; 
+}
+```
+
+var는 나타나는 위치에 관계없이 가장 가까운 둘러싸는 함수 범위에 연결된다. var가 블록 내부에 나타나는 경우에도 마찬가지이다. 따라서, 위 예제의 tmp는 함수 범위이다.  
+
+우리는 let을 사용하지않고 var을 사용하므로써 시각적으로 var을 사용한 변수가 함수 범위임을 간접적으로 알릴 수 있다. 따라서, 가장 현명한 방법은 let과 var을 둘 다 적절히 사용해서 가독성을 높이는 것이다.  
+
+var와 let을 모두 사용하라는 이 책의 권고는 분명히 논란의 여지가 있으며 대다수와 모순된다. "var is broken, let fix it"및 "never use var, let is the replacement"와 같은 주장을 듣는 것이 훨씬 더 일반적이다. 하지만, 이건 책의 의견도 일리가 있긴하다. 저런 측면이면 var와 let을 섞어 쓰는것도 나쁘지 않다고 생각한다.  
+
+## Where To let?
+
+> 정보: ES6 이전에는 허용하지 않았으므로 실제로 블록 범위를 지정할 수 없었다.
+
+```js
+function diff(x, y) { 
+  if (x > y) {
+    // `tmp` is still function-scoped, but 
+    // the placement here semantically
+    // signals block-scoping
+    var tmp = x;
+    x = y;
+    y = tmp; 
+  }
+
+  return y - x; 
+}
+```
+tmp가 명시적으로 if문안에서만 쓰이므로 let으로 정의해주는 편이 좋다.  
+
+또한, 반드시 let을 사용해야하는 곳이 더 있는데
+
+```js
+for (var i = 0; i < 5; i++) { 
+  // do something
+}
+```
+
+for문에서 i를 선언할 때 항상 let을 사용해야한다. 루프가 정의 된 위치에 관계없이 i는 기본적으로 항상 루프 내에서만 사용해야한다. 이 경우 POLE은 var 대신 let으로 선언해야 한다.  
+
+```js
+for (let i = 0; i < 5; i++) { 
+  // do something
+}
+```
+
+var를 let으로 바꿀 때 문제점이 되는 경우는 다음과같은 한가지 경우 뿐이다.
+
+```js
+for (var i = 0; i < 5; i++) { 
+  if (checkValue(i)) {
+    break; 
+  }
+}
+
+if (i < 5) {
+  console.log("The loop stopped early!");
+}
+```
+
+하지만 딱 봐도 코드 구조가 안좋아 보인다. 따라서 이런 경우는 따로 변수를 두어서 해결하자. _밑에 코드 참조_
+
+```js
+var lastI;
+
+for (let i = 0; i < 5; i++) { 
+  lastI = i;
+  if (checkValue(i)) { 
+    break;
+  } 
+}
+
+if (lastI < 5) {
+  console.log("The loop stopped early!");
+}
+```
+
+## What’s the Catch?
+
