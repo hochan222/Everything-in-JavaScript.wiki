@@ -44,7 +44,7 @@
 [Chapter 3: The Scope Chain](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-The-Scope-Chain)  
 [Chapter 4: Around the Global Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Aroundthe-Global-Scope)  
 [Chapter 5: The (Not So) Secret Lifecycle of Variables](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-5:-The-(Not-So)-Secret-Lifecycle-of-Variables)  
-[_Chapter 6: Limiting Scope Exposure_]()  
+[Chapter 6: Limiting Scope Exposure](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-7:-Using-Closures)  
 [_Chapter 7: Using Closures_]()  
 [_Chapter 8: The Module Pattern_]()  
 [_Appendix A: Exploring Further_]()  
