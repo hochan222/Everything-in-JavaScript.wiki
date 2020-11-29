@@ -292,3 +292,118 @@ if (lastI < 5) {
 
 ## What’s the Catch?
 
+지금까지 var 및 매개변수는 function scope이고 let과 const는 block scope라고 했다. 단, 한 경우에 예외가있는데 catch문에서 이다.  
+
+ES3(1999 년)에 try..catch가 도입 된 이후로 catch 절은 추가 블록 범위 선언 기능을 사용했다.  
+
+```js
+try { 
+    doesntExist();
+}
+catch (err) {
+    console.log(err);
+    // ReferenceError: 'doesntExist' is not defined
+    // ^^^^ message printed from the caught exception
+
+    let onlyHere = true;
+    var outerVariable = true; 
+}
+
+console.log(outerVariable); // true
+
+console.log(err);
+// ReferenceError: 'err' is not defined
+// ^^^^ this is another thrown (uncaught) exception
+```
+
+catch 절에 의해 선언된 err 변수는 해당 블록에 대한 블록 범위이다. catch절 블록은 let을 통해 다른 블록 범위 선언을 보유 할 수 있다. 그러나 이 블록 내부의 var 선언은 여전히 ​​외부 함수/전역 범위에 연결된다.  
+
+## Function Declarations in Blocks (FiB)
+
+블록 안에 직접 나타나는 함수 선언을 FiB라고 한다.  
+
+```js
+if (false) { 
+  function ask() {
+    console.log("Does this run?"); 
+  }
+} 
+
+ask();
+```
+
+위 프로그램의 동작은 다음 세가지 중에 하나로 예측 할 수 있다.
+
+1. ask() 호출은 ReferenceError 예외와 함께 실패한다. if문 block안에서 선언 됐기 때문이다.  
+2. ask() 호출이 TypeError 예외와 함께 실패한다. ask 식별자가 존재하지만 정의되지 않았기 때문에(if 문이 실행이 되지 않기 때문이다.) 호출 가능한 함수가 아니다.
+3. ask () 호출이 올바르게 실행되어 "Does it run?"이 출력된다.
+
+혼란스러운 부분은 JS 환경에 따라 다 다르게 동작한다. 이것은 기존의 레거시 행동이 예측 가능한 결과를 배반하는 몇 안되는 미친 동작 중 하나이다.  
+
+> 참고: 크롬에서는 2번이 나온다!
+
+JS 사양에 따르면 블록 내부의 함수 선언은 블록 범위이므로 답은 (1)이어야 한다.  
+그러나 대부분의 브라우저 기반 JS 엔진 (Chrome에서 제공되지만 Node에서도 사용되는 v8 포함)은 (2)처럼 동작한다. 즉, 식별자는 if 블록 외부에 있지만 함수 값은 자동으로 초기화되지 않는다.  
+
+따라서, 다음 코드가 가능하다.  
+
+```js
+if (typeof Array.isArray != "undefined") { 
+  function isArray(a) {
+    return Array.isArray(a); 
+  }
+} else {
+  function isArray(a) {
+    return Object.prototype.toString.call(a)
+  } 
+}
+```
+
+성능이 약간 떨어질 수 있지만 전반적으로 더 나은 접근 방식의 코드는 다음과 같다.
+
+```js
+function isArray(a) {
+  if (typeof Array.isArray != "undefined") {
+    return Array.isArray(a); 
+  }
+  else {
+    return Object.prototype.toString.call(a)
+            == "[object Array]";
+  } 
+}
+```
+
+다음 코드를 보자.
+
+```js
+if (true) { 
+  function ask() {
+    console.log("Am I called?"); 
+  }
+}
+
+if (true) { 
+  function ask() {
+    console.log("Or what about me?"); 
+  }
+}
+
+for (let i = 0; i < 5; i++) { 
+  function ask() {
+    console.log("Or is it one of these?"); 
+  }
+}
+
+ask();
+
+function ask() {
+  console.log("Wait, maybe, it's this one?");
+}
+```
+
+다음 코드의 동작은 어떻게 되는가? 가장 하단의 ask가 호이스팅 돼서 "Wait, maybe, it's this one?"이 출력될 것 같지만 "Or is it one of these?"이 출력된다. ㅋㅋㅋㅋㅋㅋ  
+확실하다. FiB는 피하자. 이점보다 결점이 많다.  
+
+__절대로 블록 안에서 함수를 선언하지말자.__  
+
+## Blocked Over
