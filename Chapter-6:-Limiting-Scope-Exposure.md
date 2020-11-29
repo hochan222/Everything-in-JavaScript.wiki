@@ -147,4 +147,61 @@ __즉시 실행 함수 표현(IIFE, Immediately Invoked Function Expression)__
 
 ## Scoping with Blocks
 
+모든 {..} 중괄호 쌍이 block을 생성하는 것은 아니다. let과 const가 있어야 block이 생성된다.  
+
+- 객체 리터럴은 {..} 중괄호 쌍을 사용하여 키-값 목록을 구분하지만 이러한 객체 값은 block이 아니다.
+- 클래스는 본문에 {..} 중괄호를 사용하지만 이것은 block이나 scope가 아니다.
+- 함수는 본문 주위에 {..}를 사용하지만 기술적으로는 block이 아니다. 함수 본문에 대한 단일 문이다. 그러나 function scope이다.
+- switch 문의 {..} 중괄호 쌍은 block/scope를 정의하지 않는다.
+
+명시 적 독립형 {..} 블록은 항상 유효한 JS 구문 이었지만 ES6의 let/const 이전에는 범위가 될 수 없었다.  
+
+블록 범위 지정을 지원하는 대부분의 언어에서 명시 적 블록 범위는 하나 또는 몇 개의 변수에 대해 좁은 범위 조각을 만드는 데 매우 일반적인 패턴이다. 따라서 POLE 원칙에 따라 JS에서도 더 널리 퍼진이 패턴을 수용해야한다. (명시적) 블록 범위 지정을 사용하여 식별자 노출을 가능한 최소한으로 줄이자.  
+
+```js
+if (somethingHappened) {
+  // this is a block, but not a scope
+
+  {
+    // this is both a block and an
+    // explicit scope
+    let msg = somethingHappened.message(); 
+    notifyOthers(msg);
+  }
+
+  // ..
+
+  recoverFromSomething();
+}
+```
+
+__명시적 블록 범위가 있는 또 다른 예:__
+
+```js
+function getNextMonthStart(dateStr) { 
+  var nextMonth, year;
+  {
+    let curMonth;
+    [ , year, curMonth ] = dateStr.match( 
+            /(\d{4})-(\d{2})-\d{2}/
+        ) || [];
+    nextMonth = (Number(curMonth) % 12) + 1;
+  }
+
+  if (nextMonth == 1) { 
+    year++;
+  }
+
+  return `${ year }-${ 
+            String(nextMonth).padStart(2,"0")
+       }-01`;
+}
+
+getNextMonthStart("2019-12-25"); // 2020-01-01
+```
+
+위에 curMonth는 다음 부분밖에 사용하지 않았기때문에 명시적으로 범위를 좁혀주었다.  
+POLE 원칙의 이점은 기본적으로 범위 노출을 최소화하려는 마음가짐을 습관으로 채택 할 때 가장 잘 달성된다. 프로그램이 확장됨에 따라 이 원칙의 이점은 많이질 것이다.  
+
+## var and let
 
