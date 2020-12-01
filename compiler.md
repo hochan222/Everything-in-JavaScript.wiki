@@ -3,7 +3,8 @@
 `전처리기`, `컴파일러`, `링커` 각각은 무엇이고 어떠한 흐름과 규칙으로 동작하는지 알아보자!!
 ​
 컴파일 과정 흐름도
-![흐름도](img/comfile.png)
+[흐름도](https://user-images.githubusercontent.com/22424891/100708353-79499d80-33ef-11eb-997c-9a485d77100b.png)
+[흐름도2](https://user-images.githubusercontent.com/22424891/100708366-823a6f00-33ef-11eb-8d3a-c6a79a572ca2.png)
 ​
 ##### 컴파일/ 링크 개념 설명
 ​
