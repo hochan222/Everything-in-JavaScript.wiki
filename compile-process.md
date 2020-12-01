@@ -42,11 +42,10 @@
 > [정적라이브러리는 꼭 lib{Name}.확장자 로 명명해야하나요? ](https://stackoverrun.com/ko/q/1649677)
 ​
 ---
-### Makefile 뽀사보자
-메이크파일 개어렵당!!
+### Makefile 뽀개기
 ​
-[메이크파일 메뉴얼](http://korea.gnu.org/manual/4check/make-3.77/ko/make_9.html)
-[메이크파일 모든옵션 테이블](http://korea.gnu.org/manual/4check/make-3.77/ko/make_9.html#SEC88)
+[메이크파일 메뉴얼](http://korea.gnu.org/manual/4check/make-3.77/ko/make_9.html)  
+[메이크파일 모든옵션 테이블](http://korea.gnu.org/manual/4check/make-3.77/ko/make_9.html#SEC88)  
 [메이크파일 재귀적 사용](http://korea.gnu.org/manual/4check/make-3.77/ko/make_5.html#SEC49)  
 ​[Makefile](https://wiki.kldp.org/KoreanDoc/html/GNU-Make/GNU-Make.html#toc4)  
 
