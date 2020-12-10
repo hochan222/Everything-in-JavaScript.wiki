@@ -157,3 +157,5 @@ function manageStudentGrades(studentRecords) {
 studentRecords = null; 로써 클로저에서 없애준다.  
 
 요약: 클로저를 통해 내부 변수를 참조하는 동안에는 내부 변수가 차지하는 메모리를 GC가 회수하지 않는다. 따라서 클로저 사용이 끝나면 참조를 제거하는 것이 좋다.
+
+
