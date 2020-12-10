@@ -45,7 +45,7 @@
 [Chapter 4: Around the Global Scope](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Aroundthe-Global-Scope)  
 [Chapter 5: The (Not So) Secret Lifecycle of Variables](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-5:-The-(Not-So)-Secret-Lifecycle-of-Variables)  
 [Chapter 6: Limiting Scope Exposure](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-6:-Limiting-Scope-Exposure)  
-[_Chapter 7: Using Closures_]()  
+[Chapter 7: Using Closures](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-7:-Using-Closures)  
 [_Chapter 8: The Module Pattern_]()  
 [_Appendix A: Exploring Further_]()  
 [_Appendix B: Practice_]()  
