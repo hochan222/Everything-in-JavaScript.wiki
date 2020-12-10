@@ -1,3 +1,110 @@
+## See the Closure
+
+클로저는 함수에만 있다. 객체와 클래스는 클로저를 갖을 수 없습니다.
+
+## Pointed Closure
+
+=> 화살표함수는 범위를 생성합니다. 
+```js
+var student = students.find( 
+  student =>
+    // function scope: ORANGE(4)
+    student.id == studentID
+);
+```
+이렇게 => 화살표 함수 내에서도 studentID 를 참조할 수 있으므로 클로저가 유지 될 수 있음을 알아야합니다.  
+
+## Adding Up Closures
+
+클로저는 컴파일 타임에 처리되는 어휘 범위를 기반으로하지만 클로저는 함수 인스턴스의 런타임 특성으로 관찰됩니다.  
+
+## Live Link, Not a Snapshot
+
+클로저는 실제로 전체 변수 자체에 대한 액세스를 유지하는 라이브 링크입니다. 닫힌 변수도 업데이트(재 할당) 할 수 있습니다.  
+
+<img src="https://user-images.githubusercontent.com/22424891/101724832-c82fbb00-3af2-11eb-8122-85c152d1ef1a.png" height="300px" />
+
+클로저는 변수가 아닌 값을 지향합니다.
+
+```js
+var keeps = [];
+
+for (var i = 0; i < 3; i++) { 
+  keeps[i] = function keepI(){
+    // closure over `i`
+  return i; 
+  };
+}
+
+keeps[0](); // 3 -- WHY!?
+keeps[1](); // 3
+keeps[2](); // 3
+```
+이 세개의 클로저는 각각 다른 함수를 갖지만 같은 변수를 공유합니다.  
+함수마다 다른 변수를 만들면 예상 동작이 됩니다.  
+
+```js
+var keeps = [];
+
+for (var i = 0; i < 3; i++) {
+  // new `j` created each iteration, which gets 
+  // a copy of the value of `i` at this moment 
+  let j = i;
+
+  // the `i` here isn't being closed over, so 
+  // it's fine to immediately use its current 
+  // value in each loop iteration
+  keeps[i] = function keepEachJ(){
+    // close over `j`, not `i`!
+    return j; 
+  };
+}
+
+keeps[0](); // 0
+keeps[1](); // 1
+keeps[2](); // 2
+```
+
+## What If I Can’t See It?
+
+```js
+
+function lookupStudent(studentID) { 
+  return function nobody(){
+    var msg = "Nobody's here yet.";
+    console.log(msg); 
+  };
+}
+
+var student = lookupStudent(112);
+
+student();
+// Nobody's here yet.
+```
+GC는 studentID가 더이상 호출되지 않으므로 정리하려 할것입니다.  
+
+```js
+function greetStudent(studentName) { 
+  return function greeting(){
+    console.log(
+    `Hello, ${ studentName }!`
+    ); 
+  };
+}
+
+greetStudent("Kyle");
+```
+
+여기서 반환 된 함수는 버려집니다. 따라서 기술적으로 JS 엔진이 잠깐 동안 클로저를 생성하더라도 이 프로그램에서는 의미있는 방식으로 관찰되지 않았습니다. 남아있을 수 있습니다...  
+
+## Observable Definition
+
+클로저는 함수에서 접근할 수 없는 동안에 바깥 범위에서 변수를 사용하는 것입니다.
+
+- 함수에 포함되어야 합니다.
+- 밖의 Scope에서 적어도 하나의 변수가 참조되어야 합니다.
+- 범위 밖 체인에서 다른 분기에서 호출되어야 합니다.
+
 ## The Closure Lifecycle and Garbage Collection (GC)
 
 클로저는 본질적으로 함수 인스턴스에 연결되어 있기 때문에 변수에 대한 클로저는 해당 함수에 대한 참조가 있는 한 지속됩니다. 최종 함수 참조가 삭제되면 해당 변수에 대한 마지막 클로저가 사라지고 변수 자체가 GC됩니다.  
