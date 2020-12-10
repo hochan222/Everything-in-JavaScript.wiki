@@ -1,1 +1,1 @@
-Chapter 7: Using Closures
+## The Closure Lifecycle and Garbage Collection (GC)
