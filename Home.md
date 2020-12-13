@@ -1,3 +1,5 @@
+[History](https://github.com/hochan222/Everything-in-JavaScript/wiki/history)  
+
 #### ✨목표  
 
 - 1 Day 5 Question  
