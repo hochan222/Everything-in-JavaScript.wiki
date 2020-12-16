@@ -99,11 +99,203 @@ whatsTheDealHere(3);
 따라서, 우리는 조심할 필요가 있다. 파라미터를 지역 변수로 섀도잉 하지말자.  
 
 ### Function Name Scope
-함수 표현식의 이름 식별자는 외부 및 내부 기본 함수 범위 사이에 중첩 된 범위를 포함하는 암시적 범위에 있다.  
+
+앞에서 함수 표현식의 이름 식별자는 외부 및 내부 기본 함수 범위 사이에 중첩 된 범위를 포함하는 암시적 범위에 있다고 다뤘다.
+  
 ```js
 var askQuestion = function ofTheTeacher(){
     // why is this not a duplicate declaration error? 
     let ofTheTeacher = "Confused, yet?";
 };
 ```
-let은 재선언을 허용하지 않는다. 이로써 둘은 다른 범위에 있는것을 알 수 있다. 따라서 
+let은 재선언을 허용하지 않는다. 이로써 둘은 다른 범위에 있는것을 알 수 있다. 따라서, 섀도잉을 일으킬 수 있는 함수 식별자는 쓰지말자.  
+
+## Anonymous vs. Named Functions
+
+### Explicit or Inferred Names?
+
+프로그램에 모든 함수는 목적을 가지고 있다. 목적이 없으면 함수 밖으로 꺼내라. 그것은 메모리 차지만 하고 있을 뿐이다.  
+
+익명 함수는 스택추적에 나타나지 않아 디버깅에 도움이 안된다. 아래를 비교해 보아라.  
+
+```js
+btn.addEventListener("click",function(){ 
+    setTimeout(function(){
+        ["a",42].map(function(v){ 
+            console.log(v.toUpperCase());
+        }); 
+    },100);
+});
+
+// Uncaught TypeError: v.toUpperCase is not a function
+// at myProgram.js:4
+// at Array.map (<anonymous>)
+// at myProgram.js:3
+```
+
+```js
+btn.addEventListener("click",function onClick(){ 
+    setTimeout(function waitAMoment(){
+        ["a",42].map(function allUpper(v){ 
+            console.log(v.toUpperCase());
+        }); 
+    },100);
+});
+
+// Uncaught TypeError: v.toUpperCase is not a function
+// at allUpper (myProgram.js:4)
+// at Array.map (<anonymous>)
+// at waitAMoment (myProgram.js:3)
+```
+
+함수에 이름을 사용해야 디버깅이 쉽다. 또한 <anonymous>는 js 엔진에서 Array.map의 구현이 있음을 보여준다.  
+
+이름 있는 함수와 이름 없는 함수가 있다.
+```js
+function thisIsNamed() { // ..
+}
+
+makeRequest({
+    data: 42,
+    cb /* also not a name */: function(){ 
+        // ..
+    } 
+});
+```
+
+아래 경우는 어떤 경우인가?
+
+```js
+var notNamed = function(){ 
+    // ..
+};
+
+var config = {
+    cb: function(){
+    // ..
+    }
+};
+
+notNamed.name;
+// notNamed
+
+config.cb.name;
+// cb
+```
+
+우리는 이것들을 추론 이름(inferred name)이라 부른다. 이번 단원에서는 논의에 포함되어있지 않지만 
+ 이름 함수와 비슷하다.  
+
+### Missing Names?
+
+모든 경우에 익명보다 이름있는 함수가 좋아 보인다. 우리 생각보다 이름 있는 함수는 의도하지 않는한 대부분이 익명 함수임을 알 수 있다. 다음 경우를 보자.
+
+```js
+function ajax(url,cb) { 
+    console.log(cb.name);
+}
+
+ajax("some.url",function(){ 
+    // ..
+});
+// ""
+```
+보통 콜백으로 들어오는 함수는 이름이 없다.  
+
+콜백 함수 말고도 다음 경우에도 해당된다.  
+
+```js
+var config = {};
+config.cb = function(){ 
+    // ..
+}; 
+config.cb.name;
+// ""
+
+var [ noName ] = [ function(){} ]; 
+noName.name
+// ""
+```
+함수식의 이름 할당도 대부분 실패한다.  
+
+## Who am I?
+
+이름이 없으면 재귀, 재할당이 불가능하다.  
+
+```js
+
+// broken
+runOperation(function(num){
+    if (num <= 1) return 1;
+    return num * oopsNoNameToCall(num - 1);
+});
+
+// also broken
+btn.addEventListener("click",function(){ 
+    console.log("should only respond to one click!"); 
+    btn.removeEventListener("click",oopsNoNameHere);
+});
+```
+
+### Names are Descriptors
+
+또한 이름은 함수의 목적이 무언인지 설명하는 지표이기도 하다.  
+
+```js
+
+[ 1, 2, 3, 4, 5 ].filter(function(v){ return v % 2 == 1;
+});
+// [ 1, 3, 5 ]
+
+[ 1, 2, 3, 4, 5 ].filter(function keepOnlyOdds(v){ return v % 2 == 1;
+});
+// [ 1, 3, 5 ]
+```
+
+### Arrow Functions
+
+화살표 함수는 추론 된 이름을 제공하는 방식으로 사용 되더라도 항상 익명이다. 화살표 함수는 var self = this나 bind(this)의 문제를 해결하기 위해 설계되었다. 하지만, 우리는 다음의 문법적 강제를 통해 문제를 해결하지만 익명 함수의 단점도 갖는다는 것을 항상 인지해야한다.  
+
+### IIFE Variations
+
+모든 함수에는 이름이 필요하다. 이는 IIFE도 다르지 않다.  
+
+```js
+(function(){
+    // don't do this!
+})();
+
+(function doThisInstead(){ 
+    // ..
+})();
+```
+
+우리가 function 선언 구문으로 JS parser가 해석하는걸 피하기위해 (...)()을 쓰는데, IIFE를 정의하는 방법은 (...)()만 있는건 아니다.  
+
+```js
+!function thisIsAnIIFE(){ 
+    // ..
+}();
+
++function soIsThisOne(){ 
+    // ..
+}();
+
+~function andThisOneToo(){ 
+    // ..
+}();
+```
+
+우리는 !, +, ∼ 와 몇가지 단항 연산자를 배치해 표현식으로 바꿀 수 있다. void를 함수 앞에 붙이는 경우와 비슷하다.  
+
+```js
+void function yepItsAnIIFE() { 
+    // ..
+}();
+```
+void의 이점은 함수의 시작 부분에 이 iife가 어떤 값도 반환하지 않을 것임을 명확하게 전달한다는 것이다.
+
+오... (function...)(); 말구 void function(); 을 써야겠군...
+
+## Hoisting: Functions and Variables
+
