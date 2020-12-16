@@ -25,11 +25,11 @@
 
 ## Study
 
-#### Github Student Development Pack
+### Github Student Development Pack
 
 [JavaScript Fundamentals Before Learning React](https://github.com/hochan222/Everything-in-JavaScript/wiki/JavaScript-Fundamentals-Before-Learning-React)  
 
-#### You Don't Know JS (2020ver)
+### You Don't Know JS (2020ver)
 
 #### You Don’t Know JS Yet: Get Started. 
 [Chapter 1: What Is JavaScript?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-What-Is-JavaScript%3F)  
