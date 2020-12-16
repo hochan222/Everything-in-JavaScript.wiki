@@ -335,3 +335,11 @@ function getStudents() {
 
 ### Variable Hoisting
 
+```js
+pleaseDontDoThis = "bad idea";
+// much later
+var pleaseDontDoThis;
+```
+위의 예시만 보더라도 Variable Hoisting이 얼마나 안좋은 문법인지 알 수 있다.  
+함수 호이스팅에서는 좋았지만, 일반적으로 변수에서 추론하기에는 어려워 보인다.  
+
