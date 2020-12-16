@@ -100,6 +100,26 @@ console.log(factorize(4327));
 console.log(factorize(4327));
 ```
 
+```sh
+true
+false
+{}
+[ 11 ]
+{ '11': true }
+{ '11': true }
+{ '3': true, '11': true }
+{ '3': true, '11': true }
+{ '2': true, '3': true, '11': true }
+[ 3, 2, 2 ]
+{ '2': true, '3': true, '11': true }
+[ 4327 ]
+{ '2': true, '3': true, '11': true, '4327': true }
+[ 4327 ]
+{ '2': true, '3': true, '11': true, '4327': true }
+[ 4327 ]
+{ '2': true, '3': true, '11': true, '4327': true }
+[ 4327 ]
+```
 </div>
 </details>
 <br>
