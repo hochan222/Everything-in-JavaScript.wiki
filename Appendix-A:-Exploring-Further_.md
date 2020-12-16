@@ -299,3 +299,39 @@ void의 이점은 함수의 시작 부분에 이 iife가 어떤 값도 반환하
 
 ## Hoisting: Functions and Variables
 
+### Function Hoisting
+
+앞 내용에서 아래 프로그램은 호이스팅 덕분에 작동 하는 것을 알 수 있었다.  
+
+```js
+getStudents();
+// ..
+
+function getStudents() { 
+    // ..
+}
+```
+
+함수 선언은 컴파일 중에 표시된다. getStudents는 전체 범위에 대해 선언 된 식별자이고, getStudents 식별자는 다시 범위의 시작 부분에서 함수 참조로 초기화된다.  
+
+```js
+getStudents();
+
+// *************
+function getStudents() {
+    var whatever = doSomething();
+    
+    // other stuff
+    return whatever;
+
+   // *************
+    function doSomething() { 
+        // ..
+    } 
+}
+```
+
+함수 호이스팅은 또한 가독성을 높여준다.  
+
+### Variable Hoisting
+
