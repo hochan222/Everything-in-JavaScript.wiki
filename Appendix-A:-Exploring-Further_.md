@@ -99,4 +99,11 @@ whatsTheDealHere(3);
 따라서, 우리는 조심할 필요가 있다. 파라미터를 지역 변수로 섀도잉 하지말자.  
 
 ### Function Name Scope
-
+함수 표현식의 이름 식별자는 외부 및 내부 기본 함수 범위 사이에 중첩 된 범위를 포함하는 암시적 범위에 있다.  
+```js
+var askQuestion = function ofTheTeacher(){
+    // why is this not a duplicate declaration error? 
+    let ofTheTeacher = "Confused, yet?";
+};
+```
+let은 재선언을 허용하지 않는다. 이로써 둘은 다른 범위에 있는것을 알 수 있다. 따라서 
