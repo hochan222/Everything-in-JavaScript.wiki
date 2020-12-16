@@ -1,5 +1,7 @@
 ## Closure (PART 1)
 
+다음 프로그램은 비효율적이다. 클로저와 메모이제이션을 이용하여 효율적인 프로그램으로 만드시오.
+
 ```js
 isPrime(11); // true
 isPrime(12); // false
