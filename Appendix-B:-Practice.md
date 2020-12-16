@@ -69,7 +69,7 @@ function isPrime(v) {
 var factorize = (function (v) {
     var cache = {};
     
-    var fib = function (v) { 
+    var fac = function (v) { 
         console.log(cache)
         if (cache[v.toString()])
             return [v];
@@ -87,7 +87,7 @@ var factorize = (function (v) {
         return [v]; 
     }
     
-    return (fib);
+    return (fac);
 })();
 
 console.log(isPrime(11));
