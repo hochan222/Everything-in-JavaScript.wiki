@@ -79,8 +79,8 @@ var factorize = (function (v) {
                 i--; 
             }
             return [ 
-                ...factorize(i),
-                ...factorize(v / i) 
+                ...fac(i),
+                ...fac(v / i) 
             ];
         }
         cache[v.toString()] = true;
