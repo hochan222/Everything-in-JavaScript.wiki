@@ -58,7 +58,7 @@
 [Chapter 7: Using Closures](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-7:-Using-Closures)  
 [Chapter 8: The Module Pattern](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-8:-The-Module-Pattern)  
 [Appendix A: Exploring Further](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-A:-Exploring-Further_)  
-[_Appendix B: Practice_]()  
+[Appendix B: Practice](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice)    
 
 ## Mentor
 
