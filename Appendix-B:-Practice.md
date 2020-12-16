@@ -100,7 +100,8 @@ console.log(factorize(4327));
 console.log(factorize(4327));
 ```
 
-```sh
+**Output**  
+```
 true
 false
 {}
