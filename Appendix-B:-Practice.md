@@ -43,3 +43,11 @@ function factorize(v) {
     return [v]; 
 }
 ```
+
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
