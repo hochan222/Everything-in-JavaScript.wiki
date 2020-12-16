@@ -25,6 +25,14 @@
 
 ## Study
 
+### Basic
+
+[Operating System]()
+[Computer Achitecture]()
+[HTTP The Definitive Guide]()
+
+> Thanks to Kraken Addicts
+
 ### Github Student Development Pack
 
 [JavaScript Fundamentals Before Learning React](https://github.com/hochan222/Everything-in-JavaScript/wiki/JavaScript-Fundamentals-Before-Learning-React)  
