@@ -2,7 +2,7 @@
 
 Github: https://github.com/FEClient/Operating-System
 
-1. [운영체제 개요](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EA%B0%9C%EC%9A%94)  
+[운영체제 개요](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EA%B0%9C%EC%9A%94)  
 
 - - -
 [compile process](https://github.com/hochan222/Everything-in-JavaScript/wiki/compile-process)  
