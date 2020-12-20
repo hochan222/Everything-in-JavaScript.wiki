@@ -124,3 +124,23 @@ false
 </div>
 </details>
 <br>
+
+## Closure (PART 2)
+
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
+
+## Closure (PART 3)
+
+<details>
+<summary> <b> :page_facing_up: 답지 </b>  </summary>
+<div markdown="1">
+
+</div>
+</details>
+<br>
