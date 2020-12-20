@@ -343,3 +343,63 @@ var pleaseDontDoThis;
 위의 예시만 보더라도 Variable Hoisting이 얼마나 안좋은 문법인지 알 수 있다.  
 함수 호이스팅에서는 좋았지만, 일반적으로 변수에서 추론하기에는 어려워 보인다.  
 
+## The Case for var
+
+### const-antly Confused
+
+const는 변경 할 수없는 값을 만드는 척한다. 하지만, 실제로는 재할당을 방지하는 것이다.  
+
+```js
+const studentIDs = [ 14, 73, 112 ];
+
+studentIDs.push(6); // whoa, wait... what!?
+```
+
+재할당 문제나 상수일때만 const를 사용하자.  
+다시 할당되지 않는 let (또는 var)은 컴파일러 보증이 없더라도 이미 "상수"로 동작한다. 이것들로 이미 충분하다.  
+
+### var and let
+
+let과 var을 적절히 사용하자.  함수의 시작, 중간 또는 끝에 관계없이 항상 모든 기능의 최상위 범위에서 var를 사용하자. let은 지역화된 범위를 var은 함수 전체범위를 나타내는데 사용하자.  
+
+## What’s the Deal with TDZ?
+
+### Where It All Started
+
+```js
+{
+    // what should print here?
+    console.log(studentName);
+
+    // later
+    const studentName = "Frank"; 
+    // ..
+}
+```
+
+초기 ES6 개발 작업 중에 TC39는 const(및 let)의 동작을 var처럼 호이스팅 되게 만들까 생각을 했다. 그러나 위 코드에서 그럴경우 const는 상수 값인데 로직상 불편하거나 cool하지 못함을 알 수 있다. 또한, undefined 로 자동 초기화 하지 않는 이유도 상수값인데 두가지 상태를 갖는다는 것 자체가 이상하기 때문이다. 따라서 그들은 선언 시간과 할당시간을 정의하게 됐고 TDZ가 만들어졌다.  
+
+## Are Synchronous Callbacks Still Closures?
+
+- 클로저는 함수가 다른 범위에서 전달되고 호출되는 경우에도 외부 변수를 기억하는 함수 인스턴스이다.
+
+## Classic Module Variations
+
+### Asynchronous Module Defintion (AMD)
+
+```js
+define([ "./Student" ],function StudentList(Student){ 
+    var elems = [];
+
+    return { 
+        renderList() {
+            // ..
+        }
+    }
+});
+```
+
+### Universal Modules (UMD)
+
+
+
