@@ -127,9 +127,59 @@ false
 
 ## Closure (PART 2)
 
+다음 프로그램을 작성해주세요! 클로저를 이용해서.
+
+```js
+function toggle(/* .. */) { 
+    // ..
+}
+
+var hello = toggle("hello");
+var onOff = toggle("on","off");
+var speed = toggle("slow","medium","fast");
+
+hello(); // "hello"
+hello(); // "hello"
+
+onOff(); // "on"
+onOff(); // "off"
+onOff(); // "on"
+
+speed(); // "slow"
+speed(); // "medium"
+speed(); // "fast"
+speed(); // "slow"
+```
+
 <details>
 <summary> <b> :page_facing_up: 답지 </b>  </summary>
 <div markdown="1">
+
+```js
+function toggle(...argv) { 
+    let index = 0;
+    let mod = argv.length;
+    return function toggleLogic() {
+        console.log(argv[index++%mod]);
+    };
+}
+
+var hello = toggle("hello");
+var onOff = toggle("on","off");
+var speed = toggle("slow","medium","fast");
+
+hello(); 
+hello(); 
+
+onOff(); 
+onOff(); 
+onOff(); 
+
+speed(); 
+speed(); 
+speed(); 
+speed(); 
+```
 
 </div>
 </details>
