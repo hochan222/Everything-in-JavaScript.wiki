@@ -293,6 +293,7 @@ function formatTotal(display) {
 <summary> <b> :page_facing_up: 답지 </b>  </summary>
 <div markdown="1">
 
+```js
 function formatTotal(display) {
     if (Number.isFinite(display)) {
         // constrain display to max 11 chars
