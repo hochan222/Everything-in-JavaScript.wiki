@@ -383,6 +383,8 @@ let과 var을 적절히 사용하자.  함수의 시작, 중간 또는 끝에 �
 
 - 클로저는 함수가 다른 범위에서 전달되고 호출되는 경우에도 외부 변수를 기억하는 함수 인스턴스이다.
 
+[closure](http://jibbering.com/faq/faq_notes/closures.html)
+
 ## Classic Module Variations
 
 ### Asynchronous Module Defintion (AMD)
