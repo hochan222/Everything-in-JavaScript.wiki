@@ -187,6 +187,108 @@ speed();
 
 ## Closure (PART 3)
 
+기본 계산기를 만들어보자. 소수입력은 지원되지 않는다. +, -, /, %, *, = 을 지원한다.  
+음수는 나올 수 있다. 10진수 계산 가능해야한다. 계산기 동작을 따라해야한다.  
+
+```js
+function calculator() { // ..
+}
+
+var calc = calculator();
+```
+
+```js
+calc("4");  // 4 
+calc("+");  // + 
+calc("7");  // 7
+calc("3");  // 3 
+calc("-");  // - 
+calc("2");  // 2 
+calc("=");  // 75 
+calc("*");  // * 
+calc("4");  // 4 
+calc("=");  // 300 
+calc("5");  // 5 
+calc("-");  // - 
+calc("5");  // 5 
+calc("=");  // 0
+```
+
+처음부터 다짜면 힘드니까 도움이되는 함수를 주겠다.  
+
+```js
+function useCalc(calc,keys) { 
+    return [...keys].reduce(
+        function showDisplay(display,key){ 
+            var ret = String( calc(key) ); 
+            return (
+                display + 
+                (
+                  (ret != "" && key == "=") ?
+                      "=" :
+                      ""
+                  )+
+                  ret 
+            );
+        },
+        ""
+    ); 
+}
+
+useCalc(calc,"4+3=");    // 4+3=7
+useCalc(calc,"+9=");     // +9=16
+useCalc(calc,"*8=");     // *5=128
+useCalc(calc,"7*2*3=");  // 7*2*3=42
+useCalc(calc,"1/0=");    // 1/0=ERR
+useCalc(calc,"+3=");     // +3=ERR
+useCalc(calc,"51=");     // 51
+```
+
+계산기 표준 출력 형식이 필요하다. 아래와 같은 함수를 사용하면된다. 동작은 크게 신경 쓰지말자. 음수 e처리 11자리 처리등에 관한것이다.
+
+```js
+function formatTotal(display) {
+    if (Number.isFinite(display)) {
+        // constrain display to max 11 chars
+        let maxDigits = 11;
+        // reserve space for "e+" notation? 
+        if (Math.abs(display) > 99999999999) {
+            maxDigits -= 6; 
+        }
+        // reserve space for "-"?
+        if (display < 0) { 
+             maxDigits--;
+        }
+
+        // whole number?
+        if (Number.isInteger(display)) { 
+            display = display
+                .toPrecision(maxDigits) 
+                .replace(/\.0+$/,"");
+        }
+        // decimal
+        else {
+            // reserve space for "." 
+            maxDigits--;
+            // reserve space for leading "0"? 
+            if (
+                Math.abs(display) >= 0 &&
+                Math.abs(display) < 1 
+            ){
+                maxDigits--; 
+            }
+            display = display 
+                .toPrecision(maxDigits) 
+                .replace(/0+$/,"");
+            } 
+        }
+        else {
+            display = "ERR";
+        }
+    return display; 
+}
+```
+
 <details>
 <summary> <b> :page_facing_up: 답지 </b>  </summary>
 <div markdown="1">
