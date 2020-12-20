@@ -432,6 +432,7 @@ console.log(useCalc(calc,"7*2*3="));  // 7*2*3=42
 console.log(useCalc(calc,"1/0="));    // 1/0=ERR
 console.log(useCalc(calc,"+3="));     // +3=ERR
 console.log(useCalc(calc,"51="));     // 51
+```
 
 </div>
 </details>
