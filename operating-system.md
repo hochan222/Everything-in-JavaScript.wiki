@@ -15,7 +15,8 @@ Github: https://github.com/FEClient/Operating-System
 [컴퓨터 시스템 동작원리2](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%BB%B4%ED%93%A8%ED%84%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EB%8F%99%EC%9E%91%EC%9B%90%EB%A6%AC-2)  
 [Process 1](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process1)  
 [Process 2](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process2)  
-[Process 3](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process3)  
+[Process Management 1]()  
+[Process Management 2]()   
 
 - - -
 [compile process](https://github.com/hochan222/Everything-in-JavaScript/wiki/compile-process)  
