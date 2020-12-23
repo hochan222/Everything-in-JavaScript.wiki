@@ -48,7 +48,7 @@
 ## Process Control Block (PCB)
 
 - 운영체제가 각 프로세스를 관리하기 위해 프로세스당 유지하는 정보
-  - <img src="https://user-images.githubusercontent.com/22424891/102963920-ae986580-452d-11eb-9088-b6a74b356ff6.pn" height="300px" />
+  - <img src="https://user-images.githubusercontent.com/22424891/102963920-ae986580-452d-11eb-9088-b6a74b356ff6.png" height="300px" />
 
 ## Context Switch
 
