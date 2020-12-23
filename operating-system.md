@@ -2,15 +2,16 @@
 
 Github: https://github.com/FEClient/Operating-System
 
-### 정리
-
-[운영체제 개요](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EA%B0%9C%EC%9A%94)  
-
 ### 스터디교재
 
 - 주교재: 운영체제와 정보기술의 원리 (남색표지)
 - 부교재: Operating System Concepts 10판 (공룡책)
-- 참고강의: [KOCW 운영체제](http://www.kocw.net/home/search/kemView.do?kemId=1046323)  
+- 참고강의: [KOCW 운영체제](http://www.kocw.net/home/search/kemView.do?kemId=1046323) 
+
+### 정리
+
+[운영체제 개요](https://github.com/hochan222/Everything-in-JavaScript/wiki/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EA%B0%9C%EC%9A%94)  
+[컴퓨터 시스템 동작원리1]() 
 
 - - -
 [compile process](https://github.com/hochan222/Everything-in-JavaScript/wiki/compile-process)  
