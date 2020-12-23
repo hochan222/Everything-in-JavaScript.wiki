@@ -17,6 +17,8 @@ Github: https://github.com/FEClient/Operating-System
 [Process 2](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process2)  
 [Process Management 1](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process-Management-1)  
 [Process Management 2](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process-Management-2)   
+[CPU Scheduling 1](https://github.com/hochan222/Everything-in-JavaScript/wiki/CPU-Scheduling-1)  
+
 
 - - -
 [compile process](https://github.com/hochan222/Everything-in-JavaScript/wiki/compile-process)  
