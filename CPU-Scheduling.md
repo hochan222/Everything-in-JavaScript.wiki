@@ -80,5 +80,42 @@
   - Perfomance
   - q large => FCFS
   - q small => context switch 오버헤드
+- Multilevel Queue
+  - <img src="https://user-images.githubusercontent.com/22424891/103125044-2bae1100-46cd-11eb-80de-288f7fc04a2e.png" height="300px" />
+  - forground (interactive, RR)
+  - background (batch - no human interaction, FCFS)
+- Multilevel Feedback Queue
+  - 프로세스가 다른 큐로 이동 가능
+  - 에이징을 이와 같은 방식으로 구현할 수 있다.
+  - <img src="https://user-images.githubusercontent.com/22424891/103125207-b8f16580-46cd-11eb-8bbb-50f597ad9fc6.png" height="300px" />
+- Multiple -Processor Scheduling
+  - CPU가 여러개인 경우 스케줄링은 더욱 복잡해짐
+  - Homogeneous processor인 경우
+    - Queue에 한줄로 세워서 각 프로세서가 알아서 꺼내가게 할 수 있다.
+  - Load sharing
+    - 일부 프로세서에 job이 몰리지 않도록 부하를 적절히 공유하는 메커니즘
+    - 별개의 큐를 두는 방법 vs 공동 큐를 사용하는 방법
+  - symmetric Multiprocessing (SMP)
+    - 각 프로세서가 각자 알아서 스케줄링 결정
+  - Asymmetric multiprocessing
+    - 하나의 프로세서가 시스템 데이터의 접근과 공유를 책임지고 나머지 프로세서는 거기에 따름
+- Real-Time Scheduling
+  - Hard real-time Scheduling
+    - 반드시 정해진 시간안에 끝내도록 스케줄링 돼야함
+  - Soft real-time Scheduling
+    - 일반 프로세스에 비해 높은 priority를 갖게함
+- Thread Scheduling
+  - Local Scheduling
+    - User level thread의 경우 사용자 수준의 thread library에 의해 어떤 thread를 스케줄할지 결정
+    - 운영체제는 thread의 존재를 모름
+  - Global Scheduling
+    - Kernel level thread의 경우 일반 프로세스와 마찬 가지로 커널의 단기 스케줄러가 어떤 thread를 스케줄할지 결정
 
+## Algorithm Evaluation
+
+- Queueing models
+- Implementation(구현) & Measurement(성능 측정)
+  - 실제 시스템에 알고리즘을 구현하여 실제 작업에 대해서 성능을 측정 비교
+- Simulation(모의 실험)
+  - 알고리즘을 모의 프로그램으로 작성후 trace를 입력으로 하여 결과 비교
 
