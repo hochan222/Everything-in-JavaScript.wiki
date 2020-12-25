@@ -1,4 +1,5 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140404144354492628?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140404151340260748?vmode=f)  
 
 ## Race Condition
 
@@ -33,3 +34,5 @@
 ## Synchromization Hardware
 
 - Test_and_set(a)
+
+## Semaphores
