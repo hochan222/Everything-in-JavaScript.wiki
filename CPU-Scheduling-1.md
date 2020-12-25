@@ -1,4 +1,5 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140328151311578473?vmode=f)   
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140401134252676046?vmode=f) 
 
 ## CPU and I/O Bursts in Program Execution
 
