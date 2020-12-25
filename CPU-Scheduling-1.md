@@ -1,4 +1,4 @@
-[바로가기](https://core.ewha.ac.kr/publicview/C0101020140328151311578473?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140328151311578473?vmode=f)   
 
 ## CPU and I/O Bursts in Program Execution
 
@@ -36,4 +36,48 @@
 
 > 1, 4에서의 스케줄링은 nonpreemptive(=강제로 뺴앗지 않고 자진 반납)  
 > 다른건 강제로 뺏음 preemptive  
+
+## Scheduling Criteria
+
+- CPU utilization (이용료)
+  - keep the CPU as busy as possible
+- Throughput (처리량)
+  - of processes that complete their execution per time unit
+- Turnaround time (소요시간, 반환시간)
+  - amount of time to execute a particular process
+- Waiting time (대기시간)
+  - amount of time a process has been waiting in the ready queue
+- Response time (응답 시간) (최초 CPU얻기까지 시간)
+  - amount of time it takes from when a request was submitted until the first response is produced, not output
+
+## Scheduling algorithm
+
+- FCFS (First-Come First-Served)
+  - nonpreemptive
+  - Convoy effect
+- SJF (Shortest-Job-First)
+  - 주어진 프로세스들에 대해 minimum average waiting time 보장
+  - Nonpreemptive
+    - 일단 CPU를 잡으면 이번 CPU burst가 완료될 때까지 CPU를 선점당하지 않음
+  - Preemptive
+    - 현재 수행중인 프로세스의 남은 burst time보다 더 짧은 CPU burst time을 가지는 새로운 프로세스가 도착하면 CPU를 빼앗김
+    - 이 방법을 Shortest-Remaining-Time-First(SRTF)이라고도 부른다.
+  - 문제
+    - long process starvation (시간 긴거는 아에 못 쓸수 있음)
+    - CPU burst time을 미리 알 수 없음
+    - 과거의 CPU burst time을 이용해서 추정
+- Priority Scheduling
+  - Preemptive
+  - Nonpreemptive
+  - 문제
+    - starvation 특정 프로세스 차별
+  - => aging 오래 기달리게되면 우선순위를 높여주자.
+- Round Robin (RR)
+  - 각 프로세스는 동일한 크기와 할당 시간을 가짐.
+  - 할당 시간이 지나면 프로세스는 선점당하고 ready queue의 제일 뒤에 가서 다시 줄을 선다
+  - n개의 프로세스가 ready queue에 있고 할당 시간이 q time unit인 경우 각 프로세스는 최대 q time unit 단위로 CPU 시간의 1/n을 얻는다.
+  - Perfomance
+  - q large => FCFS
+  - q small => context switch 오버헤드
+
 
