@@ -1,5 +1,7 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140404144354492628?vmode=f)  
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140404151340260748?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140408134626290222?vmode=f)  
+
 
 ## Race Condition
 
@@ -57,7 +59,20 @@
 
 - Deadlock
   - 둘 이상의 프로세스가 서로 상대방에 의해 충족될 수 있는 event를 무한히 기다리는 현상
-  - <img src="https://user-images.githubusercontent.com/22424891/103144706-6d909300-4771-11eb-96d8-80b44c4eddb8.png" height="300px" />
+  - <img src="https://user-images.githubusercontent.com/22424891/103144706-6d909300-4771-11eb-96d8-80b44c4eddb8.png" height="200px" />
 - Starvation
   - indefinite blocking 프로세스가 suspend된 이유에 해당하는 세마포어 큐에서 빠져나갈 수 없는 현상
 
+## Classical Problems of Synchronization
+
+- Bounded-Buffer Problem (Producer-Consumer Problem)
+- Readers and Writers Problem
+- Dining-Philosophers Problem
+
+### Bounded-Buffer Problem (Producer-Consumer Problem)
+
+<img src="https://user-images.githubusercontent.com/22424891/103144782-88afd280-4772-11eb-853c-9d6506f049da.png" height="300px" />
+
+### Readers and Writers Problem
+
+### Dining-Philosophers Problem
