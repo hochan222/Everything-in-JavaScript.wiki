@@ -1,7 +1,9 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140404144354492628?vmode=f)  
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140404151340260748?vmode=f)  
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140408134626290222?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140411143154161543?vmode=f)  
 
+#### 프로세스 동기화(Concurrency Control) 및 Deadlock
 
 ## Race Condition
 
@@ -73,6 +75,45 @@
 
 <img src="https://user-images.githubusercontent.com/22424891/103144782-88afd280-4772-11eb-853c-9d6506f049da.png" height="300px" />
 
+<img src="https://user-images.githubusercontent.com/22424891/103144812-420ea800-4773-11eb-919f-d46e583a209a.png" height="300px" />
+
 ### Readers and Writers Problem
 
+- 한 process가 DB에 write중일 때 다른 process가 접근하면 안됨
+- read는 동시에 여럿이 해도됨
+- solution
+  - Writer가 DB에 접근 허가를 아직 얻지 못한 상태에서는 모든 대기중인 Reader들을 다 DB에 접근하게 해준다
+  - Writer는 대기중인 Reader가 하나도 없을 때 DB접근이 허용된다
+  - 일단 Writer가 DB에 접근 중이면 Reader들은 접근이 금지된다.
+  - Writer가 DB에서 빠져나가야만 Reader의 접근이 허용된다.
+
+<img src="https://user-images.githubusercontent.com/22424891/103144869-01fbf500-4774-11eb-89a5-ffa181a293e5.png" height="300px" />
+
+Reader가 계속 들어오면 Starvation 발생가능.. Writer가 계속 못함..
+
 ### Dining-Philosophers Problem
+
+<img src="https://user-images.githubusercontent.com/22424891/103144927-d4637b80-4774-11eb-8ee1-37760befa7b7.png" height="300p" />
+
+- Deadlock 가능성이있다.
+- 모든 철학자가 동시에 배가 고파져 왼쪽 젓가락을 집어버린 경우
+
+- 해결방안
+  - 4명의 철학자만이 테이블에 동시에 앉을 수 있도록한다
+  - 젓가락을 두 개 모두 집을 수 있을 때에만 젓가락을 집을 수 있게 한다
+  - 비대칭
+    - 짝수(홀수) 철학자는 왼쪽(오른쪽) 젓가락부터 집도록
+
+<img src="https://user-images.githubusercontent.com/22424891/103144997-425c7280-4776-11eb-814d-20e14c1edaa6.png" height="300px" />
+
+## Monitor
+
+<img src="https://user-images.githubusercontent.com/22424891/103145024-c44c9b80-4776-11eb-90ab-49072dcbe979.png" height="300px" />
+
+- 모니터 내에서는 한번에 하나의 프로세스만이 활동가능
+- 프로그래머가 동기화 제약 조건을 명시적으로 코딩할 필요없음
+- 프로세스가 모니터 안에서 기다릴 수 있도록 하기 위해
+
+<img src="https://user-images.githubusercontent.com/22424891/103145045-01b12900-4777-11eb-9754-2c2ee55d1e30.png" height="300px" />
+
+<img src="https://user-images.githubusercontent.com/22424891/103145175-04ad1900-4779-11eb-8bbf-f7b19d81a693.png" height="300px" />
