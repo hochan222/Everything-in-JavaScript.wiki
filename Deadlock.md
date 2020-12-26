@@ -1,4 +1,6 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140411151510275738?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140415131030840772?vmode=f)  
+
 
 <img src="https://user-images.githubusercontent.com/22424891/103145190-3aea9880-4779-11eb-8604-4bea07bd37e7.png" height="300px" />
 
@@ -35,12 +37,14 @@
   - 자원 요청에 대한 부가적인 정보를 이용해서 deadlock의 가능성이 없는 경우에만 자원을 할당
   - 시스템 state가 원래 state로 돌아올 수 있는 경우에만 자원 할당
   - Banker's Algorithm
+  - 프로세스의 최대 요청으로 고려해서 계산.
   - <img src="https://user-images.githubusercontent.com/22424891/103145381-f06b1b00-477c-11eb-952f-3e892fe0a420.png" height="300px" />
 - Deadlock Detection and recovery
   - Deadlock 발생은 허용하되 그에 대한 detection 루틴을 두어 deadlock 발견 시 recover
 - Deadlock Ignorance (현대 운영체제 대부분 채택, 사람에게 맡김)
   - Deadlock을 시스템이 책임지지 않음
   - UNIX를 포함한 대부분의 OS가 채택
+  - Deadlock이 매우 드물게 발생하므로 deadlock에 대한 조치 자체가 더 큰 overhead일 수 있음
 
 
 
