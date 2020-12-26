@@ -177,6 +177,11 @@
 
 - 프로그램은 의미 단위인 여러개의 segment로 구성
 - Protection
-- valid bit
-- Read / Write / Execution 권한 bit
+  - valid bit
+  - Read / Write / Execution 권한 bit
 - Sharing
+
+> 실제 써보면 segment 개수는 page 개수에비해 몇개 안된다. 따라서 낭비가 적다.  
+
+## Segmentation with Paging
+
