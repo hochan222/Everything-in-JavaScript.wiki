@@ -36,3 +36,28 @@
 - Test_and_set(a)
 
 ## Semaphores
+
+- integer variable
+- 아래의 두가지 atomic 연산에 의해서만 접근 가능
+- <img src="https://user-images.githubusercontent.com/22424891/103144606-bfd0b480-476f-11eb-97ea-5ab5807cb582.png" height="300px" />
+- p 연산은 세마포어 변수를 획득하는 과정이고, v 연산은 다 사용하고나서 반납하는 과정이다.
+
+> busy-wait vs block / wake up
+
+### Two type of semaphores
+
+- Counting semaphore
+  - 도메인이 0 이상인 임의의 정수값
+  - 주로 resource counting에 사용
+- Binary semaphore(=mutex)
+  - 0 또는 1 값만 가질 수 있는 semaphore
+  - 주로 mutual exclusion (lock/unlock)에 사용
+
+## Deadlock and Starvation
+
+- Deadlock
+  - 둘 이상의 프로세스가 서로 상대방에 의해 충족될 수 있는 event를 무한히 기다리는 현상
+  - <img src="https://user-images.githubusercontent.com/22424891/103144706-6d909300-4771-11eb-96d8-80b44c4eddb8.png" height="300px" />
+- Starvation
+  - indefinite blocking 프로세스가 suspend된 이유에 해당하는 세마포어 큐에서 빠져나갈 수 없는 현상
+
