@@ -1,4 +1,7 @@
 [바로가기](https://core.ewha.ac.kr/publicview/C0101020140425151219100144?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140429132440045277?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140502151452123728?vmode=f)  
+[바로가기](https://core.ewha.ac.kr/publicview/C0101020140509142939477563?vmode=f)  
 
 ## Logical vs Physical Address
 
@@ -141,3 +144,39 @@
   - Process의 virtual memory를 동일한 사이즈의 page 단위로 나눔
   - Virtual memory의 내용이 page 단위로 noncontiguous하게 저장됨
   - 일부는 backing storage에, 일부는 physical memory에 저장
+  - <img src="https://user-images.githubusercontent.com/22424891/103149988-781f4c80-47b2-11eb-940c-6e312a44dd42.png" height="300px" />
+  - <img src="https://user-images.githubusercontent.com/22424891/103150059-77d38100-47b3-11eb-988c-f11afc4b016e.png" height="300px" />
+  - 프로세스마다 TLB는 하나씩 있음 따라서 다른 프로세스 사용할 땐 flush 시켜야댐
+ 
+## Two-Level Page Table
+
+- 현대의 컴퓨터는 address space가 매우 큰 프로그램 지원
+  - 32 bit address 사용시 2^32B(4G)의 주소 공간
+    - page size가 4k시 1m개의 page table entry 필요
+
+<img src="https://user-images.githubusercontent.com/22424891/103150175-dc431000-47b4-11eb-98b5-3d6bf3d5f32d.png" height="300px" />
+
+<img src="https://user-images.githubusercontent.com/22424891/103150105-0f38d400-47b4-11eb-8c34-c191fc655b4f.png" height="300px" />
+
+## Multilevel Paging and Perfomance
+
+- Address space가 더 커지면 다단계 페이지 테이블 필요.
+- 각 단계의 페이지 테이블이 메모리에 존재하므로 logical address의 physical address 변환에 더 많은 메모리 접근 필요
+- TLB를 통해 메모리 접근 시간을 줄일 수 있음
+- 4단계 페이지 테이블을 사용하는 경우
+  - 메모리 접근 시간이 100ns, TLB 접근 시간이 20ns이고
+  - TLB hit ratio가 98%인 경우
+  - effective memory access time = 128 nanoseconds
+  - 결과적으로 주소 변환을 위해 28ns만 소요
+
+## Valid(v) / Invalid(i) Bit in a Page Table
+
+<img src="https://user-images.githubusercontent.com/22424891/103151287-fb936a80-47bf-11eb-8872-7b88a342cc04.png" height="300px" /> 
+
+## Segmentation
+
+- 프로그램은 의미 단위인 여러개의 segment로 구성
+- Protection
+- valid bit
+- Read / Write / Execution 권한 bit
+- Sharing
