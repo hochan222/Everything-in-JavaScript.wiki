@@ -20,6 +20,7 @@ Github: https://github.com/FEClient/Operating-System
 [CPU Scheduling](https://github.com/hochan222/Everything-in-JavaScript/wiki/CPU-Scheduling)  
 [Process Synchronization](https://github.com/hochan222/Everything-in-JavaScript/wiki/Process-Synchronization)  
 [Dead lock](https://github.com/hochan222/Everything-in-JavaScript/wiki/Deadlock)  
+[Memory Management](https://github.com/hochan222/Everything-in-JavaScript/wiki/Memory-Management)  
 
 - - -
 [compile process](https://github.com/hochan222/Everything-in-JavaScript/wiki/compile-process)  
