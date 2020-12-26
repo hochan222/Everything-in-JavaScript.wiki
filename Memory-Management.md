@@ -95,3 +95,49 @@
 
 ## Allocation of Physical Memory
 
+- 메모리는 일반적으로 두 영역으로 나뉘어 사용
+  - OS 상주 영역
+    - interrupt vector와 함께 낮은 주소 영역 사용
+  - 사용자 프로세스 영역
+    - 높은 주소 영역 사용
+- 사용자 프로세스 영역의 할당 방법
+  - Contiguous allocation
+    - 각각의 프로세스가 메모리의 연속적인 공간에 적재되도록 하는것 
+    - 고정 분할 방식, 가변 분할 방식
+  - Noncontiguous allocation
+    - 하나의 프로세스가 메모리의 여러 영역에 분산되어 올라갈 수 있음
+    - Paging
+    - Segmentation
+    - Paged Segmentation
+
+## Contiguous Allocation
+
+<img src="https://user-images.githubusercontent.com/22424891/103149832-b61b7100-47b0-11eb-93a3-ebd5971cd1e9.png" height="300px" />
+
+- Dynamic Storage-Allocation Problem
+  - 가변 분할 방식에서 size n 인 요청을 만족하는 가장 적절한 hole을 찾는 문제
+
+- First-fit
+  - Size가 n 이상인 것 중 최초로 찾아지는 hole에 할당
+- Best-fit
+  - Size가 n 이상인 가장 작은 hole을 찾아서 할당
+  - Hole들의 리스트가 크기순으로 정렬되지 않은 경우 모든 hole의 리스트를 탐색 해야함
+  - 많은 수의 아주 작은 hole들이 생성됨
+- Worst-fit
+  - 가장 큰 hole에 할당
+  - 역시 모든 리스트를 탐색해야 함
+  - 상대적으로 아주 큰 hole들이 생성됨
+
+> First-fit과 best-fit이 worst-fit보다 속도와 공간 이용률 측면에서 효과적인 것으로 알려짐. (실험적인 결과)  
+
+- Compaction
+  - external fragmentation 문제를 해결하는 한가지 방법
+  - 사용 중인 메모리 영역을 한군데로 몰고 hole들을 다른 한 곳으로 몰아 큰 block을 만드는 것
+  - 매우 비용이 많이 드는 방법임
+  - 최소한의 메모리 이동으로 compaction하는 방법(매우 복잡한 문제)
+  - Compaction은 프로세스의 주소가 실행 시간에 동적으로 재배치 가능한 경우에만 실행될 수 있다. 
+
+- Paging
+  - Process의 virtual memory를 동일한 사이즈의 page 단위로 나눔
+  - Virtual memory의 내용이 page 단위로 noncontiguous하게 저장됨
+  - 일부는 backing storage에, 일부는 physical memory에 저장
