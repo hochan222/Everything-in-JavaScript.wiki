@@ -137,3 +137,20 @@ trap(page fault)이 발생할 때만 CPU 점유권이 운영체제에게 넘어�
   - Thrashing을 방지함
   - Multiprogramming degree를 결정함
 
+## PFF (Page-Fault Frequency) Scheme
+
+<img src="https://user-images.githubusercontent.com/22424891/103260960-08dc6f00-49e3-11eb-956a-d36d312a5a1d.png" hegiht="300px" />
+
+## Page Size의 결정
+
+- Page size를 감소시키면
+  - 페이지 수 증가
+  - 페이지 테이블 크기 증가
+  - Internal fragmentation 감소
+  - Disk transfer의 효율성 감소
+  - 필요한 정보만 메모리에 올라와 메모리 이용이 효율적
+    - Locality의 활용 측면에서는 좋지 않음
+
+- Trend
+  - Larger page size
+
