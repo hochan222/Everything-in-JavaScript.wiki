@@ -84,3 +84,56 @@
 이미 메모리에 있는 경우는 운영체제는 가장 최근, 자주 참조된것을 모르기 때문에 불가능하다.  
 trap(page fault)이 발생할 때만 CPU 점유권이 운영체제에게 넘어온다.  
 
+<img src="https://user-images.githubusercontent.com/22424891/103260094-ab92ee80-49df-11eb-891a-edf312217cd6.png)
+" height="300px" />
+
+## Clock Algorithm
+
+- NRU (Not Recently Used)
+
+## Page Frame의 Allocation
+
+- Allocation Problem: 각 process에 얼마만큼의 page frame을 할당해 줄 것 인가?
+- Allocation의 필요성
+  - 메모리 참조 명령어 수행시 명령어, 데이터 등 여러 페이지 동시 참조
+    - 명령어 수행을 위해 최소한 할당되어야 하는 frame의 수가 있음
+  - Loop를 구성하는 page들을 한꺼번에 allocate 되는 것이 유리함
+    - 최소한의 allocation이 없으면 매 loop 마다 page fault
+- Allocation Scheme
+  - Equal allocation: 모든 프로세스에 똑같은 갯수 할당
+  - Proportional allocation: 프로세스 크기에 비례하여 할당
+  - Priority allocation: 프로세스의 priority에 따라 다르게 할당
+
+## Global vs Local Replacement
+
+- Global replacement
+  - replace 시 다른 process에 할당된 frame을 빼앗아 올 수 이싿
+- Local replacement
+  - 자신에게 할당된 frame 내에서만 replacement
+
+## Trashing
+
+- 프로세스의 원활한 수행에 필요한 최소한의 page frame 수를 할당 받지 못한 경우 발생
+- Page fault rate이 매우 높아짐
+- CPU utilization이 낮아짐
+- OS는 MPD(Multiprogramming degree)를 높여야 한다고 판단
+- 또 다른 프로세스가 시스템에 추가됨
+- 프로세스 당 할당된 frame의 수가 더욱 감소
+- 프로세스는 page의 swap in / swap out으로 매우 바쁨
+- 대부분의 시간에 CPU는 한가함
+- low throughtput
+
+<img src="https://user-images.githubusercontent.com/22424891/103260526-52c45580-49e1-11eb-9662-2892ae655be2.png" height="300px" />
+
+## Working-Set Model
+
+- Locality of reference
+  - 프로세스는 특정 시간 동안 일정 자소만을 집중적으로 참조한다
+  - 집중적으로 참조되는 해당 page들의 집합을 locality set이라 함
+
+- Working-set Model
+  - Locality에 기반하여 프로세스가 일정 시간 동안 원활하게 수행되기 위해 한꺼번에 메모리에 올라와 있어야 하는 page들의 집합을 Working Set이라 정의함
+  - Working Set 모델에서는 process의 working set 전체가 메모리에 올라와 있어야 수행되고 그렇지 않을 경우 모든 frame을 반납한 후 swap out
+  - Thrashing을 방지함
+  - Multiprogramming degree를 결정함
+
