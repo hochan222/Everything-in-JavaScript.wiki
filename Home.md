@@ -63,6 +63,9 @@
 [Appendix A: Exploring Further](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-A:-Exploring-Further_)  
 [Appendix B: Practice](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice)    
 
+#### You Don’t Know JS Yet: this & Object Prototypes - 1st Edition
+[Chapter 1: this Or That?]()  
+
 ## Mentor
 
 Github: [sculove](https://github.com/sculove)  
