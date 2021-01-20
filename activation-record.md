@@ -33,7 +33,7 @@
   - Stack내의 데이터는 컴파일 타임에서 그 주소를 알 수 없다. 그래서 함수의 실행 경로에 따라 Call Stack 모양이 변하게 되고, 또한, 오늘날의 대부분의 OS들은 Stack Buffer Overflow 방어를 하기위해 [Random Stack](https://wisecat.tistory.com/1091)을 사용한다.
   - 위와 같은 이유로 ESP값은 그 위치가 고정되지 않고 컴파일러에게 큰 부담을 준다. 이때 우리는 고정된 기준점이 필요한데 그게 Frame Pointer이다.
 
-#### Function Prolog
+### Function Prolog
 
 - Stack Frame을 사용하는 경우 함수는 항상 Frame Pointer를 셋업하는 코드 구문으로 시작하게 된다. 일반적인 구문은 아래와 같다.
 
@@ -45,11 +45,28 @@ SUB  ESP, n    ; 할당된 지역변수를 위한 공간을 ESP의 위치를 옮
 
 <img src="https://user-images.githubusercontent.com/22424891/105212168-70c04880-5b90-11eb-8d60-565e6d10c9f6.png" height="300px" />
 
+<img src="https://user-images.githubusercontent.com/22424891/105213131-aade1a00-5b91-11eb-9ba6-107be0138d4d.png" height="300px" />
+
+1. 맨밑에 SFP(Stack Frame Pointer)는 main 함수를 위한 Pointer이다.
+2. 맨밑에 연한 EBP의 위치가 call myfunc함수를 부르면서 위로 옮기게 된다.
+3. 중간에 만들어진 SFP는 myfunc함수를 위한 Pointer이다.
+4. Stack Frame이 마지막으로 만들어진 곳에 EBP가 위치하게 된다.
+5. 그 후 POP EBP등을 통해 맨 마지막 SFP가 호출된 곳의 EBP의 위치로 이동하게 된다.
+
+### Function Epliog
+Stack Frame을 사용하는 경우 함수의 끝부분에는 Frame Pointer를 원래대로 복원하는 코드가 오게된다.
+
+```
+MOV ESP, EBP  ; EBP값 즉, 고정된 EBP값을 ESP에 줌으로써 지역 변수를 위해주었던 공간을 없앤다.
+POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불러온다.
+
+
 ## History
 
 ```# Activation Record```
 - https://wiki.c2.com/?ActivationRecord
 - https://www.cs.princeton.edu/courses/archive/spring03/cs320/notes/7-1.pdf
+- https://securely.tistory.com/entry/NO13-Stack-Frame%EA%B3%BC-%EB%B3%80%EC%88%98-%EA%B3%B5%EA%B0%84-%ED%99%95%EB%B3%B4%EC%97%90-%EB%8C%80%ED%95%B4
 
 ```# caller vs callee```
 - http://cr3denza.blogspot.com/2015/03/caller-callee.html
