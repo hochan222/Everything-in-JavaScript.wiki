@@ -59,6 +59,7 @@ Stack Frame을 사용하는 경우 함수의 끝부분에는 Frame Pointer를 �
 ```
 MOV ESP, EBP  ; EBP값 즉, 고정된 EBP값을 ESP에 줌으로써 지역 변수를 위해주었던 공간을 없앤다.
 POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불러온다.
+```
 
 <img src="https://user-images.githubusercontent.com/22424891/105213990-c4cc2c80-5b92-11eb-9a41-de7e3b701820.png" height="300px" />
 
