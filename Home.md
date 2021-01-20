@@ -64,7 +64,7 @@
 [Appendix B: Practice](https://github.com/hochan222/Everything-in-JavaScript/wiki/Appendix-B:-Practice)    
 
 #### You Don’t Know JS Yet: this & Object Prototypes - 1st Edition
-[Chapter 1: this Or That?]()  
+[Chapter 1: this Or That?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-this-Or-That%3F)  
 
 ## Mentor
 
