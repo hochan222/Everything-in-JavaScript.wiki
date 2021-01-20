@@ -5,3 +5,8 @@
 자바스크립트의 용어로 변환하자. Call Stack은 Execute Stack이고, Activation Record는 Execution Context다.
 
 ## Execute Stack
+
+## History
+
+```# Execution context```
+- [Execution context](https://blog.bitsrc.io/understanding-execution-context-and-execution-stack-in-javascript-1c9ea8642dd0)
