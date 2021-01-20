@@ -68,7 +68,7 @@
 
 #### 참고
 [this](https://github.com/hochan222/Everything-in-JavaScript/wiki/this)  
-[activation record](https://github.com/hochan222/Everything-in-JavaScript/wiki/activation-record)  
+[Activation Record && Call Stack](https://github.com/hochan222/Everything-in-JavaScript/wiki/activation-record)  
 
 ## Mentor
 
