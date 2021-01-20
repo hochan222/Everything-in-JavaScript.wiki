@@ -65,8 +65,6 @@ POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불
 
 ## Call Stack
 
-자 드디어.. 본론을 말하기위한 준비를 갖췄다.. CS 지식 이렇게 중요하다..ㅠ
-
 Call Stack은 임시 메모리를 차지하는 Stack Frame을 만든다. 즉, Call Stack의 각 단계가 Stack Frame이다. Call Stack이 단일이기 떄문에 함수 실행이 위에서 아래로 한번에 하나씩 수행된다. 즉, 호출 스택은 동기적이다.
 
 위에서 언급했지만 한번 더 적어본다. Call Stack은 무엇인가? 가장 기본적인 수준에서 호출 스택은 LIFO 원칙을 사용하여 함수 호출을 임시로 저장하고 관리하는 데이터 구조이다.  
@@ -99,7 +97,7 @@ StackOverflow를 일으켜보자.
 
 <img src="https://user-images.githubusercontent.com/22424891/105216340-c1867000-5b95-11eb-9ab1-0008b67506d6.png" height="200px" />
 
-### Summary
+### 중간 Summary
 
 - Call Stack
   - 단일 스레드이다. (한번에 한가지만 가능)
@@ -107,9 +105,50 @@ StackOverflow를 일으켜보자.
   - Call Stack은 임시 메모리를 차지하는 Stack Frame을 만든다.
   - LIFO 구조를 갖는다.
 
-## SavedFrame
+## 그래서 this에 대한 정보가 Activation Record에 기록된다는데 어떻게 기록되는데?
 
-> SavedFrame인스턴스는 스택 프레임의 단일 연결 목록입니다. 과거 실행 시점의 JavaScript 호출 스택을 나타냅니다.
+자 드디어.. 본론을 말하기위한 준비를 갖췄다.. CS 지식 이렇게 중요하다..ㅠ
+
+- [v8 stack frame](https://v8docs.nodesource.com/node-0.8/dd/d1e/classv8_1_1_stack_frame.html)  
+
+Stack Frame 구현을 위한 함수로 Stack Frame에 어떤게 들어가는지 세부 정보가 안나와있다.
+
+위에서 알아본 Activation Record의 개념들로 미뤄 봤을때 다음과 같이 동작할 것이다.
+
+```js
+function foo() { var a = 1; }
+function bar() { var b = 2; foo(); }
+bar();
+
+start of the stack
+---------------------------
+bar local frame
+  * a couple of OS pointers
+  * local variable b (2)
+  * place for returned value
+  * pointer to next frame
+---------------------------
+foo local frame
+  * a couple of OS pointers
+  * local variable a (1)
+  * place for returned value
+```
+
+- [v8 stack trace](https://v8.dev/docs/stack-trace-api#appendix%3A-stack-trace-format)
+
+찾았다.. 각각의 stack frame은 다음과 같은 정보를 갖고있다.
+
+- Whether the call is a construct call.
+- The type of the ```this``` value (Type).
+- The name of the function called (functionName).
+- The name of the property of this or one of its prototypes that holds the function (methodName).
+- The current location within the source (location)
+
+> The Type value is the name of the function stored in the constructor field of this. In V8, all constructor calls set this property to the constructor function so unless this field has been actively changed after the object was created it, it holds the name of the function it was created by. If it is unavailable the [[Class]] property of the object is used.
+
+두번째 요소는 this의 생성자 필드의 함수 이름이 저장된다. V8에서 모든 생성자들은 생성자 함수에 이 값을 넣는다. 그래서 객체 생성뒤에 이 값이 변할 수 있고, 자신을 생성하게한 함수의 이름을 갖는다. 왠만하면 이 값은 유지된다. 객체가 [[Class]] 속성일 때는 사용 불가능하다.
+
+이제 this의 동작이 이해가 된다. object 내부에 있을때는 object를 가르키는데 일반 함수 안에서는 전역객체를 가르키는 이유가 애초에 객체 생성의 유무로 재할당을 하기 때문이다.  
 
 - - -
 
@@ -129,3 +168,10 @@ StackOverflow를 일으켜보자.
 
 ```# SavedFrame```
 - https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/SavedFrame
+  - > SavedFrame인스턴스는 스택 프레임의 단일 연결 목록입니다. 과거 실행 시점의 JavaScript 호출 스택을 나타냅니다.
+
+```# Stack Size```
+- https://glebbahmutov.com/blog/javascript-stack-size/
+
+```# Stack Frame JS```
+- https://github.com/stacktracejs/stackframe
