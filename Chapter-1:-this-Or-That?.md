@@ -196,7 +196,7 @@ foo(); //undefined
 
 우선 ```this```는 런타임 바인딩이고, 함수 선언 위치와는 관련없지만 함수 호출 방식과는 관련이 있다.  
 
-함수가 호출되면 실행 컨텍스트(execution context)로 알려져 있는 activation record가 만들어진다. 이 레코드에는 함수가 호출 된 위치 (호출 스택), 함수가 호출 된 방법, 전달 된 매개 변수 등에 대한 정보가 포함된다. 레코드 요소 중 함수 실행 중 사용될 this 참조에 관한 요소도 있다.
+함수가 호출되면 실행 컨텍스트(execution context)로 알려져 있는 [activation record](https://github.com/hochan222/Everything-in-JavaScript/wiki/activation-record)가 만들어진다. 이 레코드에는 함수가 호출 된 위치 (호출 스택), 함수가 호출 된 방법, 전달 된 매개 변수 등에 대한 정보가 포함된다. 레코드 요소 중 함수 실행 중 사용될 this 참조에 관한 요소도 있다.
 
 다음 장에서는 함수의 call-site를 통해 어떻게 ```this```가 바인딩하는지 방법을 결정할 것이다.  
 
