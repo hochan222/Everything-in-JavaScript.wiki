@@ -22,7 +22,7 @@
 
 - - -
 
-1. 호출자의 Activation Record에 대한 포인터(DynamicChain)
+## 호출자의 Activation Record에 대한 포인터(DynamicChain)
 
 - __About Activation Record(== Frame Pointer)__
   - 함수의 Stack Frame 시작위치를 가리키는 레지스터이다.
@@ -68,6 +68,7 @@ POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불
 - https://wiki.c2.com/?ActivationRecord
 - https://www.cs.princeton.edu/courses/archive/spring03/cs320/notes/7-1.pdf
 - https://securely.tistory.com/entry/NO13-Stack-Frame%EA%B3%BC-%EB%B3%80%EC%88%98-%EA%B3%B5%EA%B0%84-%ED%99%95%EB%B3%B4%EC%97%90-%EB%8C%80%ED%95%B4
+- https://en.wikipedia.org/wiki/Call_stack
 
 ```# caller vs callee```
 - http://cr3denza.blogspot.com/2015/03/caller-callee.html
