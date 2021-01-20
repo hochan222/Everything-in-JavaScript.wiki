@@ -1,6 +1,56 @@
-activation record
+## Activation Record
 
-- https://www.cs.princeton.edu/courses/archive/spring03/cs320/notes/7-1.pdf
-  - > activation record === 함수의 stack frame
+함수 호출의 특정 인스턴스에 대한 중요한 상태 정보를 포함하는 데이터 구조(Data Structure)이다. 전적으로 메모리에 존재하거나 부분적으로 레지스터에 저장될 수 있다.
+
+일반적으로 Activation Record는 다음이 포함된다.
+
+- 호출자의 Activation Record에 대한 포인터(DynamicChain)
+- 중첩된 Lexical Scoping 을 허용하는 언어 에서 둘러싸는 범위의 ActivationRecord 에 대한 포인터(Referencing Environment, Static Chain)
+  - 이러한 대부분의 언어에서는 일반적으로 호출 체인의 어딘가에 둘러싸는 함수가 호출되어야 하기 때문이다.
+- 지역 변수 (레지스터에 자주 캐시된다.)
+- 함수에 대한 실제 매개 변수 (이것도 레지스터에 자주 캐시된다.)
+- 함수의 최종 반환 값을 위한 공간
+
+대부분의 프로그래밍 언어에서 Activation Record는 엄격한 LIFO(LastInFirstOut) 규율을 유지 하므로 스택에 저장된다. 이러한 이유에서 Activation Record는 일반적으로 Stack Frame이라고도 한다. 일반적으로 C에서는 이러한 목적으로 스택을 항상 사용하므로 Stack Frame이 정확한 용어인데 다른 언어에서는 스택을 사용하지 않기도 하기 때문에 Activation Record란 말이 생겼다. (더 정확한 용어)
+
+다음과 같은 기능이 없으면 잘 작동한다. (LIFO 위반 경우)
+
+- First Class Lexical Closures (클로저는 참조 환경보다 오래 지속될 수 있다.)
+- Continuations, excluding UpwardContinuations
+- [CoRoutines](](https://wiki.c2.com/?CoRoutine)), BlocksInSmalltalk, and a few other control structures that are found in various languages.
+  - 코루틴은 호출 사이의 제어 상태를 저장하는 함수 또는 프로시저이다. 일반적인 예로 어휘분석기가 있다.
+
+- - -
+
+1. 호출자의 Activation Record에 대한 포인터(DynamicChain)
+
+- __About Activation Record(== Frame Pointer)__
+  - 함수의 Stack Frame 시작위치를 가리키는 레지스터이다.
+  - IA32에서는 주로 EBP를 이러한 용도로 사용한다.
+  - Stack Frame을 오픈할때 설정 되며, Stack Frame이 닫힐때까지 변하지 않는다.
+
+- __Why?__
+  - Stack내의 데이터는 컴파일 타임에서 그 주소를 알 수 없다. 그래서 함수의 실행 경로에 따라 Call Stack 모양이 변하게 되고, 또한, 오늘날의 대부분의 OS들은 Stack Buffer Overflow 방어를 하기위해 [Random Stack](https://wisecat.tistory.com/1091)을 사용한다.
+  - 위와 같은 이유로 ESP값은 그 위치가 고정되지 않고 컴파일러에게 큰 부담을 준다. 이때 우리는 고정된 기준점이 필요한데 그게 Frame Pointer이다.
+
+#### Function Prolog
+
+- Stack Frame을 사용하는 경우 함수는 항상 Frame Pointer를 셋업하는 코드 구문으로 시작하게 된다. 일반적인 구문은 아래와 같다.
+
+```
+PUSH EBP       ; caller의 Stack Frame Pointer를 백업한다.
+MOV  EBP, ESP  ; ESP 값을 EBP에 복사함으로써 Stack Frame Pointer를 셋업한다.
+SUB  ESP, n    ; 할당된 지역변수를 위한 공간을 ESP의 위치를 옮기면서 확보한다.
+```
+
+<img src="https://user-images.githubusercontent.com/22424891/105212168-70c04880-5b90-11eb-8d60-565e6d10c9f6.png" height="300px" />
+
+## History
+
+```# Activation Record```
 - https://wiki.c2.com/?ActivationRecord
+- https://www.cs.princeton.edu/courses/archive/spring03/cs320/notes/7-1.pdf
+
+```# caller vs callee```
+- http://cr3denza.blogspot.com/2015/03/caller-callee.html
 
