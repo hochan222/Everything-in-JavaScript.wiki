@@ -107,6 +107,10 @@ StackOverflow를 일으켜보자.
   - Call Stack은 임시 메모리를 차지하는 Stack Frame을 만든다.
   - LIFO 구조를 갖는다.
 
+## SavedFrame
+
+> SavedFrame인스턴스는 스택 프레임의 단일 연결 목록입니다. 과거 실행 시점의 JavaScript 호출 스택을 나타냅니다.
+
 - - -
 
 ## History
@@ -123,3 +127,5 @@ StackOverflow를 일으켜보자.
 ```# caller vs callee```
 - http://cr3denza.blogspot.com/2015/03/caller-callee.html
 
+```# SavedFrame```
+- https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/SavedFrame
