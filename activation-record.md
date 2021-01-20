@@ -63,7 +63,7 @@ POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불
 
 <img src="https://user-images.githubusercontent.com/22424891/105213990-c4cc2c80-5b92-11eb-9a41-de7e3b701820.png" height="200px" />
 
-## call stack
+## Call Stack
 
 자 드디어.. 본론을 말하기위한 준비를 갖췄다.. CS 지식 이렇게 중요하다..ㅠ
 
