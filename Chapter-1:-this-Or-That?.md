@@ -1,6 +1,8 @@
 흐,,자바스크립트에서 두렵고 두려운 this 키워드다.  
 우리 모두 이번 기회에 두려움을 날려버려보자.  
 
+[this 정리](https://github.com/hochan222/Everything-in-JavaScript/wiki/this)  
+
 ## Why ```this```?
 
 ```this```는 자바스크립트 개발자에게 많은 혼란스러움을 준다. 그럼에도 불구하고 ```this```는 왜 가치있을까?  
