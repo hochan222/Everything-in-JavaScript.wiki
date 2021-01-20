@@ -43,9 +43,9 @@ MOV  EBP, ESP  ; ESP 값을 EBP에 복사함으로써 Stack Frame Pointer를 셋
 SUB  ESP, n    ; 할당된 지역변수를 위한 공간을 ESP의 위치를 옮기면서 확보한다.
 ```
 
-<img src="https://user-images.githubusercontent.com/22424891/105212168-70c04880-5b90-11eb-8d60-565e6d10c9f6.png" height="300px" />
-
-<img src="https://user-images.githubusercontent.com/22424891/105213131-aade1a00-5b91-11eb-9ba6-107be0138d4d.png" height="300px" />
+<img src="https://user-images.githubusercontent.com/22424891/105212168-70c04880-5b90-11eb-8d60-565e6d10c9f6.png" height="200px" />
+<br>
+<img src="https://user-images.githubusercontent.com/22424891/105213131-aade1a00-5b91-11eb-9ba6-107be0138d4d.png" height="200px" />
 
 1. 맨밑에 SFP(Stack Frame Pointer)는 main 함수를 위한 Pointer이다.
 2. 맨밑에 연한 EBP의 위치가 call myfunc함수를 부르면서 위로 옮기게 된다.
@@ -61,7 +61,7 @@ MOV ESP, EBP  ; EBP값 즉, 고정된 EBP값을 ESP에 줌으로써 지역 변�
 POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불러온다.
 ```
 
-<img src="https://user-images.githubusercontent.com/22424891/105213990-c4cc2c80-5b92-11eb-9a41-de7e3b701820.png" height="300px" />
+<img src="https://user-images.githubusercontent.com/22424891/105213990-c4cc2c80-5b92-11eb-9a41-de7e3b701820.png" height="200px" />
 
 ## History
 
