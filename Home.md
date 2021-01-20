@@ -66,6 +66,10 @@
 #### You Don’t Know JS Yet: this & Object Prototypes - 1st Edition
 [Chapter 1: this Or That?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-this-Or-That%3F)  
 
+#### 참고
+[this]()  
+[activation record](https://github.com/hochan222/Everything-in-JavaScript/wiki/activation-record)  
+
 ## Mentor
 
 Github: [sculove](https://github.com/sculove)  
