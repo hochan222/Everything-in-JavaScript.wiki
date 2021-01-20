@@ -150,6 +150,10 @@ foo local frame
 
 이제 this의 동작이 이해가 된다. 함수 내부에 this가 있을때 object 내부에 있을때는 object를 가르키는데 일반 함수 안에서는 전역객체를 가르키는 이유가 애초에 object 생성의 유무로 재할당을 하기 때문이었다.  
 
+아직 우리의 여정은 끝이나지 않았다. 자바스크립트에서 Call Stack을 Execute Stack, Stack Frame을 Context라고 부른다.
+
+다음 글로 이동하자. [Execute Stack](https://github.com/hochan222/Everything-in-JavaScript/wiki/execute-Stack)  
+
 - - -
 
 ## History
