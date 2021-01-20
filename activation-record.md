@@ -63,6 +63,52 @@ POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불
 
 <img src="https://user-images.githubusercontent.com/22424891/105213990-c4cc2c80-5b92-11eb-9a41-de7e3b701820.png" height="200px" />
 
+## call stack
+
+자 드디어.. 본론을 말하기위한 준비를 갖췄다.. CS 지식 이렇게 중요하다..ㅠ
+
+Call Stack은 임시 메모리를 차지하는 Stack Frame을 만든다. Call Stack이 단일이기 떄문에 함수 실행이 위에서 아래로 한번에 하나씩 수행된다. 즉, 호출 스택은 동기적이다.
+
+위에서 언급했지만 한번 더 적어본다. Call Stack은 무엇인가? 가장 기본적인 수준에서 호출 스택은 LIFO 원칙을 사용하여 함수 호출을 임시로 저장하고 관리하는 데이터 구조이다.  
+
+다음 코드를 보면 이해하기 쉬울 것이다.  
+
+```js
+function firstFunction(){
+  throw new Error('Stack Trace Error');
+}
+
+function secondFunction(){
+  firstFunction();
+}
+
+function thirdFunction(){
+  secondFunction();
+}
+
+thirdFunction();
+```
+
+<img src="https://user-images.githubusercontent.com/22424891/105215739-01008c80-5b95-11eb-9a8c-30d50b317758.png" height="200px" />
+
+### Manage function invocation (call)
+
+- call stack은 각 스택 프레임의 위치 기록을 유지한다. 실행할 다음 함수를 알고있고, 이것이 JavaScript에서 코드 실행을 동기적으로 만들어 준다.
+
+StackOverflow를 일으켜보자.
+
+<img src="https://user-images.githubusercontent.com/22424891/105216340-c1867000-5b95-11eb-9ab1-0008b67506d6.png" height="200px" />
+
+### Summary
+
+- Call Stack
+  - 단일 스레드이다. (한번에 한가지만 가능)
+  - 코드 실행이 동기적이다.
+  - Call Stack은 임시 메모리를 차지하는 Stack Frame을 만든다.
+  - LIFO 구조를 갖는다.
+
+- - -
+
 ## History
 
 ```# Activation Record```
@@ -70,6 +116,9 @@ POP EBP       ; EBP위치를 꺼내면서 원래 EBP 위치로 return 값을 불
 - https://www.cs.princeton.edu/courses/archive/spring03/cs320/notes/7-1.pdf
 - https://securely.tistory.com/entry/NO13-Stack-Frame%EA%B3%BC-%EB%B3%80%EC%88%98-%EA%B3%B5%EA%B0%84-%ED%99%95%EB%B3%B4%EC%97%90-%EB%8C%80%ED%95%B4
 - https://en.wikipedia.org/wiki/Call_stack
+
+```# call stack```
+- [The JavaScript Call Stack - What It Is and Why It's Necessary](https://www.freecodecamp.org/news/understanding-the-javascript-call-stack-861e41ae61d4/)  
 
 ```# caller vs callee```
 - http://cr3denza.blogspot.com/2015/03/caller-callee.html
