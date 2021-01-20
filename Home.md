@@ -69,6 +69,7 @@
 #### 참고
 [this](https://github.com/hochan222/Everything-in-JavaScript/wiki/this)  
 [Activation Record && Call Stack](https://github.com/hochan222/Everything-in-JavaScript/wiki/activation-record)  
+[Execute Stack](https://github.com/hochan222/Everything-in-JavaScript/wiki/execute-Stack)  
 
 ## Mentor
 
