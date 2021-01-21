@@ -24,7 +24,7 @@
 
 ## 호출자의 Activation Record에 대한 포인터(DynamicChain)
 
-- __About Activation Record(== Frame Pointer)__
+- __About 호출자의 Activation Record에 대한 포인터 (== Frame Pointer)__
   - 함수의 Stack Frame 시작위치를 가리키는 레지스터이다.
   - IA32에서는 주로 EBP를 이러한 용도로 사용한다.
   - Stack Frame을 오픈할때 설정 되며, Stack Frame이 닫힐때까지 변하지 않는다.
