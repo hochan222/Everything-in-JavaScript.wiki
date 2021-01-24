@@ -66,7 +66,7 @@
 #### You Don’t Know JS Yet: this & Object Prototypes - 1st Edition
 [Chapter 1: this Or That?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-this-Or-That%3F)  
 [Chapter 2: this All Makes Sense Now!](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-this-All-Makes-Sense-Now!)  
-[Chapter 3: Objects]()  
+[Chapter 3: Objects](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-Objects)  
 [Chapter 4: Mixing (Up) "Class" Objects]()  
 [Chapter 5: Prototypes]()  
 [Chapter 6: Behavior Delegation]()  
