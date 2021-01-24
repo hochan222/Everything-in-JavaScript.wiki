@@ -297,4 +297,171 @@ var obj = {
 [1, 2, 3].forEach( foo, obj ); // 1 awesome  2 awesome  3 awesome
 ```
 
-## new Binding
+### new Binding
+
+네번째이자 마지막 ```this``` 바인딩 규칙은 함수와 객체들의 대한 오해를 다시 생각하게 만든다.  
+전통적인 클래스 지향 언어에서 생성자는 클래스에 연결된 특수 메서드로, 클래스가 새 연산자로 인스턴스화 될 때 해당 클래스의 생성자가 호출된다.  
+
+```js
+something = new MyClass(..);
+```
+
+자바스크립트의 new를 같은 동작으로 오해하는데 자바스크립트에서 이에대한 class 지향적 기능은 없다.  
+
+자바스크립트에서 생성자는 new 연산자를 앞에두고 호출되는 함수일 뿐이다. 아무 역할도 없다.  
+
+예를들어 Number()의 생성자함수는 ES5.1 spec을 인용하면
+
+> 15.7.2 The Number Constructor  
+>
+> When Number is called as part of a new expression it is a 
+constructor: it initialises the newly created object.  
+
+자바스크립트에서 생성자는 그저 먼저 불려지는 함수일 뿐이다.  
+
+new 연산이 이뤄지면 다음 과정이 자동적으로 실행된다.
+
+1. 새로 구성된 객체가 생성된다.
+2. 새로 구성된 객체인 [[Prototype]]에 링크된다.
+3. 새로 구성된 객체가 함수 호출자의 ```this``` 바인딩을 설정한다.
+4. 반환될 다른 대체 객체가없으면 새로 구성된 객체가 반환된다.  
+
+2단계는 나중에 5 Chapter에서 다룰것이다.  
+
+```js
+function foo(a) {
+	this.a = a;
+}
+
+var bar = new foo( 2 );
+console.log( bar.a ); // 2
+```
+
+## Everything In Order
+
+이제 우선순위에 대해 알아보자. 차례대로 default binding의 우선순위가 가장 낮다.  
+
+먼저 명시적 바인딩이 암시적 바인딩보다 우선순위가 높다.  
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var obj1 = {
+	a: 2,
+	foo: foo
+};
+
+var obj2 = {
+	a: 3,
+	foo: foo
+};
+
+obj1.foo(); // 2
+obj2.foo(); // 3
+
+obj1.foo.call( obj2 ); // 3
+obj2.foo.call( obj1 ); // 2
+```
+
+전체를 비교해보자.
+
+```js
+function foo(something) {
+	this.a = something;
+}
+
+var obj1 = {
+	foo: foo
+};
+
+var obj2 = {};
+
+obj1.foo( 2 );
+console.log( obj1.a ); // 2
+
+obj1.foo.call( obj2, 3 );
+console.log( obj2.a ); // 3
+
+var bar = new obj1.foo( 4 );
+console.log( obj1.a ); // 2
+console.log( bar.a ); // 4
+```
+
+```js
+function foo(something) {
+	this.a = something;
+}
+
+var obj1 = {};
+
+var bar = foo.bind( obj1 );
+bar( 2 );
+console.log( obj1.a ); // 2
+
+var baz = new bar( 3 );
+console.log( obj1.a ); // 2
+console.log( baz.a ); // 3
+```
+
+우리가 아까 위에 만든 가짜 바인딩으로 돌아가면 놀라운 깨달음을 얻을 수 있다.  
+```js
+function bind(fn, obj) {
+	return function() {
+		fn.apply( obj, arguments );
+	};
+}
+```
+
+우리가 방금 위에서한것처럼 하드바인딩을 재정의할 방법이없다. 사실 ES5의 bind()는 생각보다 매우 복잡하다. 아래는 bind()의 pollyfill이다.  
+
+```js
+if (!Function.prototype.bind) {
+	Function.prototype.bind = function(oThis) {
+		if (typeof this !== "function") {
+			// closest thing possible to the ECMAScript 5
+			// internal IsCallable function
+			throw new TypeError( "Function.prototype.bind - what " +
+				"is trying to be bound is not callable"
+			);
+		}
+
+		var aArgs = Array.prototype.slice.call( arguments, 1 ),
+			fToBind = this,
+			fNOP = function(){},
+			fBound = function(){
+				return fToBind.apply(
+					(
+						this instanceof fNOP &&
+						oThis ? this : oThis
+					),
+					aArgs.concat( Array.prototype.slice.call( arguments ) )
+				);
+			}
+		;
+
+		fNOP.prototype = this.prototype;
+		fBound.prototype = new fNOP();
+
+		return fBound;
+	};
+}
+```
+
+```js
+function foo(p1,p2) {
+	this.val = p1 + p2;
+}
+
+// using `null` here because we don't care about
+// the `this` hard-binding in this scenario, and
+// it will be overridden by the `new` call anyway!
+var bar = foo.bind( null, "p1" );
+
+var baz = new bar( "p2" );
+
+baz.val; // p1p2
+```
+
+## Determining this
