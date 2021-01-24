@@ -105,3 +105,196 @@ obj1.obj2.foo(); // 42
 
 #### Implicitly Lost
 
+가장 혼란스러울 때는 implicitly 바인딩이 바인딩을 잃을 경우이다.
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var obj = {
+	a: 2,
+	foo: foo
+};
+
+var bar = obj.foo; // function reference/alias!
+
+var a = "oops, global"; // `a` also property on global object
+
+bar(); // "oops, global"
+```
+
+사실 ```bar```가 ```obj.foo```를 참조하는 것처럼 보이지만, 그저 ```foo```의 다른 참조일 뿐이다. 또한, call-site가 bar()이기 떄문에 기본 바인딩이 적용된다.  
+
+이런 예외는 콜백함수를 전달할때 또한 발생한다.
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+function doFoo(fn) {
+	// `fn` is just another reference to `foo`
+
+	fn(); // <-- call-site!
+}
+
+var obj = {
+	a: 2,
+	foo: foo
+};
+
+var a = "oops, global"; // `a` also property on global object
+
+doFoo( obj.foo ); // "oops, global"
+```
+
+콜백으로 전달하는 함수가 builtin 이라고해도 결과는 똑같다.
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var obj = {
+	a: 2,
+	foo: foo
+};
+
+var a = "oops, global"; // `a` also property on global object
+
+setTimeout( obj.foo, 100 ); // "oops, global"
+```
+
+보통 자바스크립트 라이브러리들은 이 콜백의 바인딩을 강제하는 것을 좋아하기 때문에 우리의 혼란은 가중된다.  
+
+## Explicit Binding
+
+우리는 또한 명시적으로 ```call()```과 ```apply()```등을 통해 바인딩 할 수 있다.  
+몇몇 자바스크립트 환경에서는 제공되지 않을 수 있는데 대부분 제공된다.  
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var obj = {
+	a: 2
+};
+
+foo.call( obj ); // 2
+```
+
+만약 call()안에 primitive value가 오면 그것의 object-form(new String(), new 
+Boolean() ...)등을 바인딩한다. 우리는 이걸 흔히 "boxing"이라고 한다.  
+
+아쉽게도 명시적 바인딩이 앞의 문제들을 해결해주지는 못한다.  
+
+## Hard Binding
+
+우리는 몇가지 트릭으로 앞의 문제들을 해결할 수 있다.  
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var obj = {
+	a: 2
+};
+
+var bar = function() {
+	foo.call( obj );
+};
+
+bar(); // 2
+setTimeout( bar, 100 ); // 2
+
+// `bar` hard binds `foo`'s `this` to `obj`
+// so that it cannot be overriden
+bar.call( window ); // 2
+```
+
+다른 예제
+
+```js
+function foo(something) {
+	console.log( this.a, something );
+	return this.a + something;
+}
+
+var obj = {
+	a: 2
+};
+
+var bar = function() {
+	return foo.apply( obj, arguments );
+};
+
+var b = bar( 3 ); // 2 3
+console.log( b ); // 5
+```
+
+재사용 가능 함수를 만들어서 조금 더 깔끔하게 짜보자.
+
+```js
+function foo(something) {
+	console.log( this.a, something );
+	return this.a + something;
+}
+
+// simple `bind` helper
+function bind(fn, obj) {
+	return function() {
+		return fn.apply( obj, arguments );
+	};
+}
+
+var obj = {
+	a: 2
+};
+
+var bar = bind( foo, obj );
+
+var b = bar( 3 ); // 2 3
+console.log( b ); // 5
+```
+
+하드바인딩은 매우 일반적인 패턴이므로 ES5에 ```Function.prototype.bind```로 제공된다.  
+
+```js
+function foo(something) {
+	console.log( this.a, something );
+	return this.a + something;
+}
+
+var obj = {
+	a: 2
+};
+
+var bar = foo.bind( obj );
+
+var b = bar( 3 ); // 2 3
+console.log( b ); // 5
+```
+
+단, ES6부터 bind()함수에 stack 추적을 위해 bar.name 속성을 추가로 갖는다.  
+
+## API Call "Contexts"
+
+많은 자바스크립트 내장 라이브러리들이 "context" 라는 선택적 매개변수를 제공한다.  
+
+```js
+function foo(el) {
+	console.log( el, this.id );
+}
+
+var obj = {
+	id: "awesome"
+};
+
+// use `obj` as `this` for `foo(..)` calls
+[1, 2, 3].forEach( foo, obj ); // 1 awesome  2 awesome  3 awesome
+```
+
+## new Binding
