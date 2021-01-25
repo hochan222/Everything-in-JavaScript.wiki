@@ -341,3 +341,161 @@ Object.defineProperty( myObject, "a", {
 } );
 
 myObject.a = 3; // TypeError
+```
+
+### Configurable
+
+```js
+var myObject = {
+	a: 2
+};
+
+myObject.a = 3;
+myObject.a;					// 3
+
+Object.defineProperty( myObject, "a", {
+	value: 4,
+	writable: true,
+	configurable: false,	// not configurable!
+	enumerable: true
+} );
+
+myObject.a;					// 4
+myObject.a = 5;
+myObject.a;					// 5
+
+Object.defineProperty( myObject, "a", {
+	value: 6,
+	writable: true,
+	configurable: true,
+	enumerable: true
+} ); // TypeError
+```
+
+한번 false면 true로 바꿀 수 없다.  
+또한 configurable은 객체가 delete 연산자에 의해 제거되는것을 방지한다.  
+
+```js
+var myObject = {
+	a: 2
+};
+
+myObject.a;				// 2
+delete myObject.a;
+myObject.a;				// undefined
+
+Object.defineProperty( myObject, "a", {
+	value: 2,
+	writable: true,
+	configurable: false,
+	enumerable: true
+} );
+
+myObject.a;				// 2
+delete myObject.a;
+myObject.a;				// 2
+```
+
+delete는 c,c++에서처럼 메모리 해제 역할보다는 객체 속성을 제거하는 역할로 생각하자.  
+
+### Immutability
+
+객체에 다른 참조가 있는경우 해당 객체의 내용은 영향을 받지않고 변경 가능 상태를 유지한다.  
+
+```js
+myImmutableObject.foo; // [1,2,3]
+myImmutableObject.foo.push( 4 );
+myImmutableObject.foo; // [1,2,3,4]
+```
+
+myImmutableObject가 불변으로 보호되어도 myImmutableObject.foo는 변할 수 있다.  
+
+### Object Constant
+
+writable : false 및 configurable : false를 결합하여 기본적으로 상수 객체 속성을 만들 수 있다.  
+
+```js
+var myObject = {};
+
+Object.defineProperty( myObject, "FAVORITE_NUMBER", {
+	value: 42,
+	writable: false,
+	configurable: false
+} );
+```
+
+### Prevent Extensions
+
+객체의 새 속성 추가를 예방하고 싶으면 ```Object.preventExtensions(..)```을 사용하자.  
+
+```js
+var myObject = {
+	a: 2
+};
+
+Object.preventExtensions( myObject );
+
+myObject.b = 3;
+myObject.b; // undefined
+```
+strict mode에서는 TypeError가 뜬다.  
+
+### Seal
+
+```Object.seal(..)```은 ```Object.preventExtensions(..)```와 ```configurable:false```이 적용된다.  
+
+### Freeze
+
+```Object.seal(..)```에 ```writable:false```까지 적용된다.  
+
+이게 객체에 적용할 수 있는 가장 높은 수준의 불변성이다.  
+
+## ```[[Get]]```
+
+```js
+var myObject = {
+	a: 2
+};
+
+myObject.a; // 2
+```
+
+myObject.a는 속성 액세스이지만, 보이는 것처럼 myObject에서 이름 a의 속성을 찾는 것은 아니다.  
+
+사양에 따르면 위의 코드는 myObject에서 [[Get]] 연산 (함수 호출과 유사 함 : [[Get]] ())을 실제로 수행한다. 객체에 대한 기본 내장 [[Get]] 작업은 먼저 요청 된 이름의 속성에 대해 객체를 검사하고,이를 찾으면 그에 따라 값을 반환한다.  
+
+[[Get]] 작업의 중요한 결과 중 하나는 요청 된 속성에 대한 값을 얻을 수없는 경우 대신 undefined 값을 반환한다.  
+
+```js
+var myObject = {
+	a: 2
+};
+
+myObject.b; // undefined
+```
+
+```js
+var myObject = {
+	a: undefined
+};
+
+myObject.a; // undefined
+myObject.b; // undefined
+```
+
+[[Get]] 작업은 미묘하지만 참조 myObject.a보다 참조 myObject.b에 대해 더 많은 작업을 수행한다.  
+
+## ```[[Put]]```
+
+속성에서 값을 가져 오기 위해 내부적으로 정의 된 [[Get]] 작업이 있으므로 기본 [[Put]] 작업도 필연적으로 존재한다.  
+
+다음은 [[Put]] 작동 방식이다.  
+
+1. Property가 accessor descriptor인지? 
+  - 만약에 맞으면 the setter를 호출한다.  
+2. Property의 data descriptor의 writable이 false로 설정돼있는지? 
+  - non-strict mode에서는 실패하고, strict mode에서는 TypeError가 발생한다.
+3. 다음 해당사항에 없으면 존재하는 property의 값을 정상으로 저장한다.  
+
+## Getters & Setters
+
