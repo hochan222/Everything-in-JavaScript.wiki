@@ -602,6 +602,6 @@ foo.call( obj ); // 2
 
 ## Review (TL;DR)
 
-바인딩 규칙 4가지.
+바인딩 규칙 4가지.  
 안전하게 this binding을하려면 ```ø = Object.create(null)```로 생성하자.  
 ES6의 화살표함수는 이전 레거시 코드의 확실한 대체물이다.  
