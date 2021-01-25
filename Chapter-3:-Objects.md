@@ -686,3 +686,61 @@ it.next(); // { value:3, done:false }
 it.next(); // { done:true }
 ```
 
+@@iterator는 반복기 객체 자체가 아니라 반복기 객체를 반환하는 함수이다.  
+
+반복기의 next() 호출에서 반환 값의 형태는 { value: _ , done: _ }이다. value는 현재 값이고 done은 bool 값이다.  
+
+for of 에서는 자동으로 반복되지만 일반 객체에는 @@iterator가 존재하지 않는다. 반복하려는 모든 개체에 대해 고유 한 기본 @@ iterator를 정의 할 수 있다.  
+
+```js
+var myObject = {
+	a: 2,
+	b: 3
+};
+
+Object.defineProperty( myObject, Symbol.iterator, {
+	enumerable: false,
+	writable: false,
+	configurable: true,
+	value: function() {
+		var o = this;
+		var idx = 0;
+		var ks = Object.keys( o );
+		return {
+			next: function() {
+				return {
+					value: o[ks[idx++]],
+					done: (idx > ks.length)
+				};
+			}
+		};
+	}
+} );
+
+// iterate `myObject` manually
+var it = myObject[Symbol.iterator]();
+it.next(); // { value:2, done:false }
+it.next(); // { value:3, done:false }
+it.next(); // { value:undefined, done:true }
+
+// iterate `myObject` with `for..of`
+for (var v of myObject) {
+	console.log( v );
+}
+// 2
+// 3
+```
+
+와... iterator 구현...
+
+for of는 ES6의 사용자 지정 iterator에 대응하기위한 문법이다!  
+
+## Review (TL;DR)
+
+1. 객체에는 많은 옵션이 있다.  
+2. 자바스크립트의 모든건 객체이다라는 생각은 틀렸다. 객체는 primitive value중 하나이다.  
+3. 객체에는 하위 유형이 있고 [object Array] 와 같이 특정 동작에 특화시킬 수 있다.  
+4. 객체에서 [[get]] [[push]]의 존재.
+5. 객체의 옵션을 지정할 수 있는 여러 메소드들..  
+  - ```Object.preventExtensions(..)```, ```Object.seal(..)```, ```Object.freeze(..)```
+6. 객체의 iterator
