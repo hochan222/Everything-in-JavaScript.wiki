@@ -143,3 +143,201 @@ myObject["[object Object]"];	// "baz"
 
 ### Computed Property Names
 
+다음과 같은 표현도 가능하다.
+
+```js
+var prefix = "foo";
+
+var myObject = {
+	[prefix + "bar"]: "hello",
+	[prefix + "baz"]: "world"
+};
+
+myObject["foobar"]; // hello
+myObject["foobaz"]; // world
+```
+
+computed property names의 보통 사용처는 ES6의 Symbol인데 엔진마다 Symbol의 값이 다를 수 있다. 그것은 기술적으로는 문자열인 추측할수 없는 값을 갖는 primitive value이다.  
+
+```js
+var myObject = {
+	[Symbol.Something]: "hello world"
+};
+```
+
+### Property vs. Method
+
+흔히 개발자들은 이 둘을 구분하길 원한다. 하지만 JS specification은 이 두 단어를 동일하게 만든다.  
+
+```js
+function foo() {
+	console.log( "foo" );
+}
+
+var someFoo = foo;	// variable reference to `foo`
+
+var myObject = {
+	someFoo: foo
+};
+
+foo;				// function foo(){..}
+
+someFoo;			// function foo(){..}
+
+myObject.someFoo;	// function foo(){..}
+```
+
+```js
+var myObject = {
+	foo: function foo() {
+		console.log( "foo" );
+	}
+};
+
+var someFoo = myObject.foo;
+
+someFoo;	// function foo(){..}
+
+myObject.foo;	// function foo(){..}
+```
+
+### Arrays
+
+배열도 [] 연산자로 접근을 하고 조금 더 복잡한 구조를 갖는다. 
+
+```js
+var myArray = [ "foo", 42, "bar" ];
+
+myArray.length;		// 3
+
+myArray[0];			// "foo"
+
+myArray[2];			// "bar"
+```
+
+```js
+var myArray = [ "foo", 42, "bar" ];
+
+myArray.baz = "baz";
+
+myArray.length;	// 3
+
+myArray.baz;	// "baz"
+```
+
+. 또는 [] 연산자 구문에 관계없이 명명된 속성을 추가해도 배열 길이는 변하지 않는다.  
+하지만 배열이는 배열을 만든 의도와 거리가 멀어서 사용을 자제하자.  
+
+```js
+var myArray = [ "foo", 42, "bar" ];
+
+myArray["3"] = "baz";
+
+myArray.length;	// 4
+
+myArray[3];		// "baz"
+```
+
+### Duplicating Objects
+
+자바스크립트에서 흔하게 사용되는 기능은 복사이다. 하지만 객체를 복제하는것은 생각보다 많이 복잡하다.  
+
+```js
+function anotherFunction() { /*..*/ }
+
+var anotherObject = {
+	c: true
+};
+
+var anotherArray = [];
+
+var myObject = {
+	a: 2,
+	b: anotherObject,	// reference, not a copy!
+	c: anotherArray,	// another reference!
+	d: anotherFunction
+};
+
+anotherArray.push( anotherObject, myObject );
+```
+
+우선 깊은복사와 얕은 복사중 어느것에 해당하는지 답해야한다. 모두 참조값을 갖고 있으므로 객체는 순환 참조의 위험성이있다.  
+
+복제에대한 표준은 정해져있지 않고, 각 JS 프레임워크들은 알아서 자기들만의 방식으로 구현했다. 하나의 솔루션은 JSON을 이용하는것이다.  
+
+```js
+var newObj = JSON.parse( JSON.stringify( someObj ) );
+```
+
+ES6는 얕은 복사를 Object.assign()으로 정의했다.  
+
+```js
+var newObj = Object.assign( {}, myObject );
+
+newObj.a;			// 2
+newObj.b === anotherObject;	// true
+newObj.c === anotherArray;	// true
+newObj.d === anotherFunction;	// true
+```
+
+### Property Descriptors
+
+```js
+var myObject = {
+	a: 2
+};
+
+Object.getOwnPropertyDescriptor( myObject, "a" );
+// {
+//    value: 2,
+//    writable: true,
+//    enumerable: true,
+//    configurable: true
+// }
+```
+
+```js
+var myObject = {};
+
+Object.defineProperty( myObject, "a", {
+	value: 2,
+	writable: true,
+	configurable: true,
+	enumerable: true
+} );
+
+myObject.a; // 2
+```
+
+### Writable
+
+```js
+var myObject = {};
+
+Object.defineProperty( myObject, "a", {
+	value: 2,
+	writable: false, // not writable!
+	configurable: true,
+	enumerable: true
+} );
+
+myObject.a = 3;
+
+myObject.a; // 2
+```
+
+strict mode에서는 오류가 발생한다.  
+
+```js
+"use strict";
+
+var myObject = {};
+
+Object.defineProperty( myObject, "a", {
+	value: 2,
+	writable: false, // not writable!
+	configurable: true,
+	enumerable: true
+} );
+
+myObject.a = 3; // TypeError
