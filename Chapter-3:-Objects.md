@@ -499,3 +499,190 @@ myObject.b; // undefined
 
 ## Getters & Setters
 
+ES5는 getter 및 setter를 사용하여 이러한 기본 작업의 일부를 객체 수준이 아니라 속성 별 수준에서 재정의하는 방법을 도입했다. getter는 실제로 숨겨진 함수를 호출하여 값을 검색하는 속성이다. setter 실제로 값을 설정하기 위해 숨겨진 함수를 호출하는 속성이다.  
+
+property에 getter, setter 둘다 갖게 설정하면 그것은 "data descriptor"가 아닌 "accessor descriptor"가 된다. accessor-descriptor는 ```value```와 ```writable``` 속성이 무시된다. 대신 ```configurable```와 ```enumerable```를 고려한다.  
+
+```js
+var myObject = {
+	// define a getter for `a`
+	get a() {
+		return 2;
+	}
+};
+
+Object.defineProperty(
+	myObject,	// target
+	"b",		// property name
+	{			// descriptor
+		// define a getter for `b`
+		get: function(){ return this.a * 2 },
+
+		// make sure `b` shows up as an object property
+		enumerable: true
+	}
+);
+
+myObject.a; // 2
+
+myObject.b; // 4
+```
+와... 이건 무엇이냐.. 객체에 getter를 설정할 수가 있어????
+
+```js
+var myObject = {
+	// define a getter for `a`
+	get a() {
+		return 2;
+	}
+};
+
+myObject.a = 3;
+
+myObject.a; // 2
+```
+
+항상 getter, setter는 같이 정의해주는게 좋다.  
+
+```js
+var myObject = {
+	// define a getter for `a`
+	get a() {
+		return this._a_;
+	},
+
+	// define a setter for `a`
+	set a(val) {
+		this._a_ = val * 2;
+	}
+};
+
+myObject.a = 2;
+
+myObject.a; // 4
+```
+
+### Existence
+
+우리는 다음 구문을 통해 속성의 존재를 확인 할 수 있다.
+
+```js
+var myObject = {
+	a: 2
+};
+
+("a" in myObject);				// true
+("b" in myObject);				// false
+
+myObject.hasOwnProperty( "a" );	// true
+myObject.hasOwnProperty( "b" );	// false
+```
+
+in 연산자는 객체에 속성이 있는지나 상위 [[Prototype]] 체인 객체가 존재하는지 확인한다. 반면 hasOwnProperty는 객체에 속성이 있는지만 확인한다.  
+
+<!-- 우리는 Object.create(null)를 통해 프로토타입이 존재하지 않는 객체를 만들 수 있고 이경우 -->
+
+### Enumeration
+
+```js
+var myObject = { };
+
+Object.defineProperty(
+	myObject,
+	"a",
+	// make `a` enumerable, as normal
+	{ enumerable: true, value: 2 }
+);
+
+Object.defineProperty(
+	myObject,
+	"b",
+	// make `b` NON-enumerable
+	{ enumerable: false, value: 3 }
+);
+
+myObject.b; // 3
+("b" in myObject); // true
+myObject.hasOwnProperty( "b" ); // true
+
+// .......
+
+for (var k in myObject) {
+	console.log( k, myObject[k] );
+}
+// "a" 2
+```
+
+그렇다 enumerable에 집중하라 false는 enumerable 할 수 없다.  
+
+열거를 확인할 수 있는 또다른 방법은 다음과 같다.
+
+```js
+var myObject = { };
+
+Object.defineProperty(
+	myObject,
+	"a",
+	// make `a` enumerable, as normal
+	{ enumerable: true, value: 2 }
+);
+
+Object.defineProperty(
+	myObject,
+	"b",
+	// make `b` non-enumerable
+	{ enumerable: false, value: 3 }
+);
+
+myObject.propertyIsEnumerable( "a" ); // true
+myObject.propertyIsEnumerable( "b" ); // false
+
+Object.keys( myObject ); // ["a"]
+Object.getOwnPropertyNames( myObject ); // ["a", "b"]
+```
+
+## Iteration
+
+보통 원소 출력할때 다음과 같이하는데 
+```js
+var myArray = [1, 2, 3];
+
+for (var i = 0; i < myArray.length; i++) {
+	console.log( myArray[i] );
+}
+// 1 2 3
+```
+이건 값을 반복하는게아니고 인덱스를 반복하는것이다.  
+
+이에 forEach(), every(), some()등은 값을 반복한다.  
+
+for in 은 값이 아닌 열거가능한 객체 속성을 반복하기 때문에 간접적으로만 값을 가져온다.  
+
+값을 반복하고 싶다. ES6은 of를 이용해 가능하게 한다.  
+
+```js
+var myArray = [ 1, 2, 3 ];
+
+for (var v of myArray) {
+	console.log( v );
+}
+// 1
+// 2
+// 3
+```
+
+
+for..of 루프는 반복 될 iterator 객체(spec-speak에서 @@iterator로 알려진 기본 내부 함수에서)를 요청하고, 루프는 해당 iterator 객체의 다음 호출에서 연속적인 반환 값을 반복한다.  
+
+배열에는 내장 @@iterator가 있다. 수동 반복 방법은 다음과 같다.  
+
+```js
+var myArray = [ 1, 2, 3 ];
+var it = myArray[Symbol.iterator]();
+
+it.next(); // { value:1, done:false }
+it.next(); // { value:2, done:false }
+it.next(); // { value:3, done:false }
+it.next(); // { done:true }
+```
+
