@@ -27,7 +27,8 @@ myObj.key = value;
 객체는 JS에서 6가지 primitive value중 하나다.  
 
 - ```string```
-- ```string```
-- ```string```
-- ```string```
-- ```string```
+- ```number```
+- ```boolean```
+- ```null```
+- ```undefined```
+- ```object```
