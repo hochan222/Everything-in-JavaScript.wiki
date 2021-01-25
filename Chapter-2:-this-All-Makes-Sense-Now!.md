@@ -465,3 +465,143 @@ baz.val; // p1p2
 ```
 
 ## Determining this
+
+1. new 로 새로운 객체가 생성됐는지?
+2. call, apply로 명시적 바인딩이 됐는지?
+3. 암시적 바인딩이 됐는지?
+4. default binding 고려 (strict mode)인지 아닌지.
+
+## Binding Exceptions
+
+### Ignored this
+
+apply, call, bind의 this 바인딩 매개변수에 null이나 undefined를 전달하면 default binding이 된다.  
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var a = 2;
+
+foo.call( null ); // 2
+```
+
+또한, curry를 사용하면 매우 유용할수있다.
+
+```js
+function foo(a,b) {
+	console.log( "a:" + a + ", b:" + b );
+}
+
+// spreading out array as parameters
+foo.apply( null, [2, 3] ); // a:2, b:3
+
+// currying with `bind(..)`
+var bar = foo.bind( null, 2 );
+bar( 3 ); // a:2, b:3
+```
+
+### Safer this
+
+```Object.create(null)```는 {}와 비슷하게 빈 객체를 생성하지만, ```Object.prototype```에 대한 위임(delegation)이 없으므로 더 비어있다고 할 수 있다.  
+
+```js
+function foo(a,b) {
+	console.log( "a:" + a + ", b:" + b );
+}
+
+// our DMZ empty object
+var ø = Object.create( null );
+
+// spreading out array as parameters
+foo.apply( ø, [2, 3] ); // a:2, b:3
+
+// currying with `bind(..)`
+var bar = foo.bind( ø, 2 );
+bar( 3 ); // a:2, b:3
+```
+
+### Indirection
+
+주의해야할 또 다른 사항은 함수에대한 간접참조를 만드는 경우이다. 이런 경우 함수가 호출되면 default binding이 적용된다.  
+
+간접 참조는 일반적으로 할당에서 빈번히 발생한다.  
+
+```js
+function foo() {
+	console.log( this.a );
+}
+
+var a = 2;
+var o = { a: 3, foo: foo };
+var p = { a: 4 };
+
+o.foo(); // 3
+(p.foo = o.foo)(); // 2
+```
+
+## Lexical this
+
+일반적인 함수는 위에서 언급한 4가지 규칙이 적용된다. 하지만 ES6에서 소개하는 화살표함수는 이런 규칙을 사용하지 않는다.  
+
+화살표함수는 둘러싸는 범위에서 this를 바인딩한다.  
+
+```js
+function foo() {
+	// return an arrow function
+	return (a) => {
+		// `this` here is lexically adopted from `foo()`
+		console.log( this.a );
+	};
+}
+
+var obj1 = {
+	a: 2
+};
+
+var obj2 = {
+	a: 3
+};
+
+var bar = foo.call( obj1 );
+bar.call( obj2 ); // 2, not 3!
+```
+
+일반적 사례는 이벤트 핸들러나 콜백을 사용하는 경우이다.  
+
+```js
+function foo() {
+	setTimeout(() => {
+		// `this` here is lexically adopted from `foo()`
+		console.log( this.a );
+	},100);
+}
+
+var obj = {
+	a: 2
+};
+
+foo.call( obj ); // 2
+```
+는 아래와 동치
+```js
+function foo() {
+	var self = this; // lexical capture of `this`
+	setTimeout( function(){
+		console.log( self.a );
+	}, 100 );
+}
+
+var obj = {
+	a: 2
+};
+
+foo.call( obj ); // 2
+```
+
+## Review (TL;DR)
+
+바인딩 규칙 4가지.
+안전하게 this binding을하려면 ```ø = Object.create(null)```로 생성하자.  
+ES6의 화살표함수는 이전 레거시 코드의 확실한 대체물이다.  
