@@ -67,7 +67,7 @@
 [Chapter 1: this Or That?](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-1:-this-Or-That%3F)  
 [Chapter 2: this All Makes Sense Now!](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-2:-this-All-Makes-Sense-Now!)  
 [Chapter 3: Objects](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-3:-Objects)  
-[Chapter 4: Mixing (Up) "Class" Objects]()  
+[Chapter 4: Mixing (Up) "Class" Objects](https://github.com/hochan222/Everything-in-JavaScript/wiki/Chapter-4:-Mixing-(Up)-%22Class%22-Objects)  
 [Chapter 5: Prototypes]()  
 [Chapter 6: Behavior Delegation]()  
 [Appendix A: ES6 class]()  
