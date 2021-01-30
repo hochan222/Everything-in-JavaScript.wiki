@@ -7,6 +7,9 @@
 - [DT](https://dev.to/iuliagroza/complete-introduction-to-the-30-most-essential-data-structures-algorithms-43kd)
 - [DT](https://www.geeksforgeeks.org/introduction-to-data-structures-10-most-commonly-used-data-structures/?ref=rp)
 
+```# Design Pattern```
+- [design-patterns](https://refactoring.guru/design-patterns)
+
 ## Web
 - [Client-side vs. Server-side vs. Pre-rendering for Web Apps](https://www.toptal.com/front-end/client-side-vs-server-side-pre-rendering)
 
