@@ -7,6 +7,9 @@
 - [DT](https://dev.to/iuliagroza/complete-introduction-to-the-30-most-essential-data-structures-algorithms-43kd)
 - [DT](https://www.geeksforgeeks.org/introduction-to-data-structures-10-most-commonly-used-data-structures/?ref=rp)
 
+## Web
+- [Client-side vs. Server-side vs. Pre-rendering for Web Apps](https://www.toptal.com/front-end/client-side-vs-server-side-pre-rendering)
+
 ## CSS
 
 ```# Rendering```
@@ -15,6 +18,9 @@
 - [크롬 브라우저 Rendering Path 이해하기](http://bit.ly/2SQXLzY)
 - [How the browser renders a web page? — DOM, CSSOM, and Rendering](https://medium.com/jspoint/how-the-browser-renders-a-web-page-dom-cssom-and-rendering-df10531c9969)
 - [MDN DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)  
+- Render Tree는 화면에 인쇄 될 항목의 저수준 표현이므로 픽셀 매트릭스의 영역을 보유하지 않는 노드를 포함하지 않는다.
+- [https://software.intel.com/content/www/us/en/develop/articles/software-vs-gpu-rasterization-in-chromium.html](Software vs. GPU Rasterization in Chromium*)
+- [Inside look at modern web browser (part 3)](https://developers.google.com/web/updates/2018/09/inside-browser-part3#inner_workings_of_a_renderer_process)
 
 ```# Layout, Paint의 비용을 줄이자```
 - 부드러운 애니매이션을 위해선 16.6ms 내에 처리되어야 한다.
