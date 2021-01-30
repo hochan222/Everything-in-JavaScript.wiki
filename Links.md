@@ -26,6 +26,7 @@
 - Render Tree는 화면에 인쇄 될 항목의 저수준 표현이므로 픽셀 매트릭스의 영역을 보유하지 않는 노드를 포함하지 않는다.
 - [Software vs. GPU Rasterization in Chromium](https://software.intel.com/content/www/us/en/develop/articles/software-vs-gpu-rasterization-in-chromium.html)
 - [Inside look at modern web browser (part 3)](https://developers.google.com/web/updates/2018/09/inside-browser-part3#inner_workings_of_a_renderer_process)
+- [How Does CSS Work?](https://elad.medium.com/how-does-css-work-92fe7116916d)
 
 ```# Layout, Paint의 비용을 줄이자```
 - 부드러운 애니매이션을 위해선 16.6ms 내에 처리되어야 한다.
