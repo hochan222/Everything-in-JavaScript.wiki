@@ -12,7 +12,8 @@
 ```# Rendering```
 - [브라우저 렌더링 과정 - Reflow Repaint, 그리고 성능 최적화](https://boxfoxs.tistory.com/408)  
 - [Constructing the Object Model](https://developers.google.com/web/fundamentals/performance/critical-rendering-path/constructing-the-object-model?hl=ko)
-- [https://sculove.github.io/slides/improveBrowserRendering/#/5](http://bit.ly/2SQXLzY)
+- [크롬 브라우저 Rendering Path 이해하기](http://bit.ly/2SQXLzY)
+- [How the browser renders a web page? — DOM, CSSOM, and Rendering](https://medium.com/jspoint/how-the-browser-renders-a-web-page-dom-cssom-and-rendering-df10531c9969)
 
 ```# Layout, Paint의 비용을 줄이자```
 - 부드러운 애니매이션을 위해선 16.6ms 내에 처리되어야 한다.
@@ -34,3 +35,7 @@
 - [React Bits](https://vasanthk.gitbooks.io/react-bits/content/)  
 > A compilation of React Patterns, techniques, tips and tricks.  
 
+## etc
+
+```# interview```
+- [dev-interview](https://dev-interview.com/interviews)
