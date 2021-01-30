@@ -14,6 +14,7 @@
 - [Constructing the Object Model](https://developers.google.com/web/fundamentals/performance/critical-rendering-path/constructing-the-object-model?hl=ko)
 - [크롬 브라우저 Rendering Path 이해하기](http://bit.ly/2SQXLzY)
 - [How the browser renders a web page? — DOM, CSSOM, and Rendering](https://medium.com/jspoint/how-the-browser-renders-a-web-page-dom-cssom-and-rendering-df10531c9969)
+- [MDN DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)  
 
 ```# Layout, Paint의 비용을 줄이자```
 - 부드러운 애니매이션을 위해선 16.6ms 내에 처리되어야 한다.
