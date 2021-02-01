@@ -22,3 +22,8 @@
 ## socket
 
 <img src="https://user-images.githubusercontent.com/22424891/106431859-353b4d80-64b1-11eb-8778-9a60391948ef.png" height="300px" /> 
+
+## 리틀엔디안과 빅엔디안
+
+<img src="https://user-images.githubusercontent.com/22424891/106468774-b90d2e00-64e1-11eb-98a8-a8f41c8413bc.png" height="300px" />
+
