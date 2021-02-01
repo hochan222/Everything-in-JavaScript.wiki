@@ -8,3 +8,8 @@
   - (호스트와 네트워크 상의 데이터처리를 효율적으로 하기 위한 기법)
   - slow start
   - fast recovery
+
+
+## TCP와 UDP
+
+<img src="https://user-images.githubusercontent.com/22424891/106431189-3ae46380-64b0-11eb-8d96-edc6d8d8799e.png" height="300px" />
