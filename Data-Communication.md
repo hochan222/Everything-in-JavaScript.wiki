@@ -13,3 +13,7 @@
 ## TCP와 UDP
 
 <img src="https://user-images.githubusercontent.com/22424891/106431189-3ae46380-64b0-11eb-8d96-edc6d8d8799e.png" height="300px" />
+
+## socket
+
+<img src="https://user-images.githubusercontent.com/22424891/106431859-353b4d80-64b1-11eb-8778-9a60391948ef.png" height="300px" /> 
