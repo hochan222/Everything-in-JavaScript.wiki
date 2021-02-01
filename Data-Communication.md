@@ -8,6 +8,8 @@
   - 슬라이딩 윈도우
 - 혼잡제어(Congestion control)
   - (호스트와 네트워크 상의 데이터처리를 효율적으로 하기 위한 기법)
+  - Congestion Window
+  - TCP Tahoe
   - slow start
   - fast recovery
 
