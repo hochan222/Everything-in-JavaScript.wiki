@@ -27,6 +27,8 @@
 
 <img src="https://user-images.githubusercontent.com/22424891/106616293-be857980-65b0-11eb-9168-1427f4af5cd6.png" height="300px" />
 
+<img src="https://user-images.githubusercontent.com/22424891/106619167-a105df00-65b3-11eb-9971-8506e96232c2.png" height="300px" />
+
 ## 리틀엔디안과 빅엔디안
 
 <img src="https://user-images.githubusercontent.com/22424891/106468774-b90d2e00-64e1-11eb-98a8-a8f41c8413bc.png" height="300px" />
