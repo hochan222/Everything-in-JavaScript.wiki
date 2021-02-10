@@ -351,3 +351,109 @@ $( document ).ready( function(){
 
 OLOO 스타일의 접근 방식에서는 위젯을 부모로, 버튼을 자식으로 생각하지 않는다. 오히려 위젯은 객체 일 뿐이며 특정 유형의 위젯이 위임 할 수있는 일종의 유틸리티 컬렉션이며 Button은 독립형 객체이다.  
 
+OLOO는 생성과 초기화가 반드시 동일한 작업으로 통합되지 않는 분리 원칙을 더 잘 지원한다.
+
+## Simpler Design
+
+### De-class-ified
+
+```js
+var LoginController = {
+	errors: [],
+	getUser: function() {
+		return document.getElementById( "login_username" ).value;
+	},
+	getPassword: function() {
+		return document.getElementById( "login_password" ).value;
+	},
+	validateEntry: function(user,pw) {
+		user = user || this.getUser();
+		pw = pw || this.getPassword();
+
+		if (!(user && pw)) {
+			return this.failure( "Please enter a username & password!" );
+		}
+		else if (pw.length < 5) {
+			return this.failure( "Password must be 5+ characters!" );
+		}
+
+		// got here? validated!
+		return true;
+	},
+	showDialog: function(title,msg) {
+		// display success message to user in dialog
+	},
+	failure: function(err) {
+		this.errors.push( err );
+		this.showDialog( "Error", "Login invalid: " + err );
+	}
+};
+```
+
+OLOO 스타일 코드의 힘과 행동 위임 디자인 패턴의 힘은 우리를 동일한 기능을 갖지만 (상당히) 더 단순한 설계로 이끈다.  
+
+## Nicer Syntax
+
+ES6부터는 객체내에서 약식 메서드 선언이 가능하다.
+
+```js
+var LoginController = {
+	errors: [],
+	getUser() { // Look ma, no `function`!
+		// ...
+	},
+	getPassword() {
+		// ...
+	}
+	// ...
+};
+```
+
+### Unlexical
+
+```js
+var Foo = {
+	bar: function(x) {
+		if (x < 10) {
+			return Foo.bar( x * 2 );
+		}
+		return x;
+	},
+	baz: function baz(x) {
+		if (x < 10) {
+			return baz( x * 2 );
+		}
+		return x;
+	}
+};
+```
+
+익명 함수를 만들지말자.  
+
+## Introspection
+
+```js
+var Foo = { /* .. */ };
+
+var Bar = Object.create( Foo );
+Bar...
+
+var b1 = Object.create( Bar );
+```
+
+```js
+// relating `Foo` and `Bar` to each other
+Foo.isPrototypeOf( Bar ); // true
+Object.getPrototypeOf( Bar ) === Foo; // true
+
+// relating `b1` to both `Foo` and `Bar`
+Foo.isPrototypeOf( b1 ); // true
+Bar.isPrototypeOf( b1 ); // true
+Object.getPrototypeOf( b1 ) === Bar; // true
+```
+
+## Review (TL;DR)
+
+클래스와 상속은 소프트웨어 아키텍처에서 선택하거나 선택하지 않을 수있는 디자인 패턴이다. 우리는 실제로 매우 강력한 패턴에 대해 덜 일반적으로 언급되는 또 다른 방법 인 행동 위임이 있다.  
+
+동작 위임은 개체를 부모 및 자식 클래스 관계가 아닌 서로간에 위임하는 서로의 피어로 제안한다. JavaScript의 [[Prototype]] 메커니즘은 매우 설계된 특성상 동작 위임 메커니즘이다. OLOO (objects-linked-to-other-objects)는 클래스의 추상화없이 직접 객체를 생성하고 관련시키는 코드 스타일이다. OLOO는 [[Prototype]] 기반 행동 위임을 아주 자연스럽게 구현한다.
