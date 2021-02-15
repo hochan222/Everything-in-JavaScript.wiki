@@ -55,3 +55,16 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 <img src="https://user-images.githubusercontent.com/22424891/102015901-85dfd580-3da1-11eb-9eb7-3aca35c17dd5.jpeg" height="300px" />
 <img src="https://user-images.githubusercontent.com/22424891/102015905-87110280-3da1-11eb-954b-d8bef2dd9bd1.PNG" height="300px" />
 
+## [Google Machine Learning Study Jam (중급) | 2019.05](http://ghcksdk.com/%EA%B5%AC%EA%B8%80-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EC%8A%A4%ED%84%B0%EB%94%94%EC%9E%BC-%EC%A4%91%EA%B8%89/)
+
+<img src="http://ghcksdk.com/wp-content/uploads/2019/05/dwd.png" height="300px" />
+
+## [HUFS Microsoft AI Gaming 해커톤](http://ghcksdk.com/hufs_ai%ea%b2%8c%ec%9d%b4%eb%b0%8d%ed%95%b4%ec%bb%a4%ed%86%a4/)
+
+<img src="http://ghcksdk.com/wp-content/uploads/2019/07/KakaoTalk_20190701_144610251.jpg" height="300px" />
+
+직접 ML을 구현하는 것은 아니고 Azure API를 사용해서 최적화 시켜나가서 상대보다 더 빨리 카드 짝을 찾으면 승리한다. 같은 동물이여도 그림이 다르기때문에 Azure API를 반드시 사용해야 했다. 뒷면 그림의 글씨, 주제단어, 전체 알고리즘 등을 최적화시키는것이 목표이다. 아쉽게 져서 2등 했당…! 핳 .. MS Azure를 사용해 볼 수 있는 좋은 기회였다. 코딩능력 외에도 무언가 새로운 것이 주어졌을 때 공식문서를 보며 빨리 습득해서 쓰는 능력 또한 중요하다는 것을 느꼈다.
+
+## Conference
+
+NDC (NEXON DEVELOPERS CONFERENCE), 
