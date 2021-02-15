@@ -50,6 +50,7 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 - [‘Advice’ 학회 Python언어 세미나 진행]()
 - [학과 홈페이지 정보 알림 사이트](https://github.com/hochan222/hufs-board-crawling/blob/master/backend/hufs_crawl.py)
 - [HTTP Server 만들기 Hands on Lab](https://festa.io/events/716)
+- [[MSP] 카카오 채널 챗봇 개발과 Azure App service로 배포하기](https://festa.io/my/tickets/event/698)
 - [외출(외대 솔로 탈출)](https://github.com/hufstory)
 
 <img src="https://user-images.githubusercontent.com/22424891/102015901-85dfd580-3da1-11eb-9eb7-3aca35c17dd5.jpeg" height="300px" />
