@@ -113,19 +113,19 @@ justify-content: center;"> <img src="https://upload.wikimedia.org/wikipedia/comm
 
 | Circle | Project | Language | Topics | Date of Completion |
 |:---:|:---|:---:|:---|:---:|
-| 1 | [__Libft__](./libft) | C | `library`, `Makefile`, `linked list` | 2020. 04. 17. |
-| 2 | [__get_next_line__](./get_next_line) | C | `static variable`, `file descriptor` | 2020. 05. 02. |
+| 1 | [__Libft__](https://github.com/hochan222/42cursus/tree/master/libft) | C | `library`, `Makefile`, `linked list` | 2020. 04. 17. |
+| 2 | [__get_next_line__](https://github.com/hochan222/42cursus/tree/master/get_next_line) | C | `static variable`, `file descriptor` | 2020. 05. 02. |
 |   | [__netwhat__](./netwhat) | - | `network`, `OSI protocols`, `TCP/IP` | 2020. 05. 01. |
-|   | [__ft_printf__](./ft_printf) | C | `variadic arguments`, `apple printf` | 2020. 08. 01. |
-| 3 | [__ft_server__](./ft_server) | go | `docker`, `immutable infrastructure`, `SSL`, `nginx`, `phpmyadmin`, `wordpress` | 2020. 08. 13. |
-|   | [__cub3d__](./cub3d) | C | `Raycasting` | 2020. 09. 05. |
-|   | [__exam rank 03__](./exam_rank_03) | C | _ | 2020. 10. 23. |
-| 4 | [__libasm__](./libasm) | Assembly | `Assembly`, `systemcall`, `register`, `memory` | 2020. 11. 02. |
-|   | [__ft_services__](./ft_services) | kubernetes | `metallb`, `nginx`(+ `proxy`, `ssh`, `ssl`), `ftps`, `telegraf`, `influxdb`, `grafana`, `wordpress`, `phpmyadmin`, `mysql`, `kuberenetes`(+ `livenessProbe`, `pvc`, `configMap`, `secret`, `other options`) | 2020.11.16 |
+|   | [__ft_printf__](https://github.com/hochan222/42cursus/tree/master/ft_printf) | C | `variadic arguments`, `apple printf` | 2020. 08. 01. |
+| 3 | [__ft_server__](https://github.com/hochan222/42cursus/tree/master/ft_server) | go | `docker`, `immutable infrastructure`, `SSL`, `nginx`, `phpmyadmin`, `wordpress` | 2020. 08. 13. |
+|   | [__cub3d__](https://github.com/hochan222/42cursus/tree/master/cub3d) | C | `Raycasting` | 2020. 09. 05. |
+|   | [__exam rank 03__](https://github.com/hochan222/42cursus/tree/master/exam_rank_03) | C | _ | 2020. 10. 23. |
+| 4 | [__libasm__](https://github.com/hochan222/42cursus/tree/master/libasm) | Assembly | `Assembly`, `systemcall`, `register`, `memory` | 2020. 11. 02. |
+|   | [__ft_services__](https://github.com/hochan222/42cursus/tree/master/ft_services) | kubernetes | `metallb`, `nginx`(+ `proxy`, `ssh`, `ssl`), `ftps`, `telegraf`, `influxdb`, `grafana`, `wordpress`, `phpmyadmin`, `mysql`, `kuberenetes`(+ `livenessProbe`, `pvc`, `configMap`, `secret`, `other options`) | 2020.11.16 |
 |   | [__minishell__](https://github.com/KyungKyuLee/minishell) | C | `process`, `bash shell` | 2021.01.03 |
-|   | [__exam rank 04__](./exam_rank_04) | C | `shell` | 2021.01.05 |
-| 5 | [__CPP Module 01-08__](./cpp) | C++ | `C++ basic syntax`, `OOP`, `polymorphism`, `canonical classes`, `Inheritance`, `Exception`, `Casts`, `Template`, `iterators`, `Templated containers`, `algorithm` | 2021.01.28 |
-|   | [__Philosophers__](./philosophers) | C | `thread`, `process`, `mutax`, `semaphore`, `CPU Scheduling` | 2021.01.06 |
+|   | [__exam rank 04__](https://github.com/hochan222/42cursus/tree/master/exam_rank_04) | C | `shell` | 2021.01.05 |
+| 5 | [__CPP Module 01-08__](https://github.com/hochan222/42cursus/tree/master/cpp) | C++ | `C++ basic syntax`, `OOP`, `polymorphism`, `canonical classes`, `Inheritance`, `Exception`, `Casts`, `Template`, `iterators`, `Templated containers`, `algorithm` | 2021.01.28 |
+|   | [__Philosophers__](https://github.com/hochan222/42cursus/tree/master/philosophers) | C | `thread`, `process`, `mutax`, `semaphore`, `CPU Scheduling` | 2021.01.06 |
 | 6 | ft_irc |  |  | closed |
 |   | webserv | c++ | `http/1.1`, `select` | closed |
 | 7 | ft_transcendence |  |  | closed |
