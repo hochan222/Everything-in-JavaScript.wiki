@@ -1,5 +1,4 @@
-[resume](https://github.com/hochan222/resume)  
-[42cursus](https://github.com/hochan222/42cursus)  
+[resume](https://github.com/hochan222/resume)    
 
 > 저의 살아온 이야기입니다..! 직무와 무관한 이야기도 있으므로 직무와 관련해서는 상단의 resume 링크를 봐주세요!
 
