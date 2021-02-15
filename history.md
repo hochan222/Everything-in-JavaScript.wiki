@@ -107,9 +107,9 @@ https://user-images.githubusercontent.com/22424891/107976433-e63aff80-6ffc-11eb-
 [논문·저서 보기](https://www.manuscriptlink.com/society/kips/conference/2019fall)
 
 ## 퍼시픽나인
-2020년 03월 ~ 2020년 06월
-Tech. Stack: React Hooks API, ExpressJS, MariaDB, Material-UI, Swagger, PM2
-관리자 페이지 개발
+2020년 03월 ~ 2020년 06월  
+Tech. Stack: React Hooks API, ExpressJS, MariaDB, Material-UI, Swagger, PM2  
+관리자 페이지 개발  
 
 ## 42 SEOUL
 
