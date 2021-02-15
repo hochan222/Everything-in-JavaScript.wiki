@@ -64,6 +64,8 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 
 <img src="https://user-images.githubusercontent.com/22424891/107968330-930f7f80-6ff1-11eb-852c-f2bae3843a71.png" height="250px" />
 
+<img src="https://user-images.githubusercontent.com/22424891/107978534-4a12f780-7000-11eb-99a6-1cf36fc6df7d.jpeg" height="300px" />
+
 ## [Google Machine Learning Study Jam (중급) | 2019.05](http://ghcksdk.com/%EA%B5%AC%EA%B8%80-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-%EC%8A%A4%ED%84%B0%EB%94%94%EC%9E%BC-%EC%A4%91%EA%B8%89/)
 
 <img src="http://ghcksdk.com/wp-content/uploads/2019/05/dwd.png" height="300px" />
@@ -84,6 +86,9 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
   - [인터넷 응용](http://mclab.hufs.ac.kr/wiki/Lectures/IA/2020)
 - 고등LAB퍼
   - 고등학교 대상 학과 설명회 발표
+
+<img src="https://user-images.githubusercontent.com/22424891/107978546-4ed7ab80-7000-11eb-9120-10d259bca1c3.jpeg" height="300px" />
+<img src="https://user-images.githubusercontent.com/22424891/107978553-526b3280-7000-11eb-8821-342b8bdb1ee1.jpeg" height="300px" />
 
 ## AR기반 화면 공유 회의 시스템
 ![arc1](https://user-images.githubusercontent.com/22424891/107976414-dcb19780-6ffc-11eb-84c8-6889953f7aaf.gif)
