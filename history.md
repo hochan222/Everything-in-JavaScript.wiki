@@ -45,7 +45,13 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 
 [창업아이디어경진대회 (교내) | 2016.05](http://ghcksdk.com/%EC%B0%BD%EC%97%85%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C%EA%B5%90%EB%82%B4/) 때는 아무런 기술적 지식없이 그냥 아이디어만 제출 했었다. 하지만, 아이디어 경진대회조차도 아이디어 구현까지는 아니더라도 아이디어를 실현 시킬 수 있는 방안을 설명 할 수 있어야 했다. 따라서, 도전! K-스타트업 2018에서는 흔히 창업 대회에서의 단골 주제인 __2-2. 아이템 특징 및 차별화나 3-1. (시장) 시장 규모 및 현황, 3-2. (자본) 제품개발 및 생산에 필요한 소요비용 규모, 3-3. (고객) 누구에게 어떤 가치를 전달할 것인가?, 3-4. (경쟁사) 경쟁사와의 차별점, 3-5. (실행) 사업화 계획 및 실행방안 외에 2-3. 적용 기술 및 구현 방법론__ 에 대해서도 생각을 많이하며 조사를 했다. 비록, 아무것도 알지 못했지만 지금와서 생각해보면 지금 내가 가지고 있는 웹에 대한 이해도가 이때 검색을 하면서 수직으로 상승 했다고 생각한다.
 
-## 외출(외대 솔로 탈출)
+## [한국외국어대학교 자치지구 ‘훕스토리’ 활동](https://www.facebook.com/storyhufs/) | ‘Advice’ 학회 활동 | 2019.03 ~
+
+- [‘Advice’ 학회 Python언어 세미나 진행]()
+- [학과 홈페이지 정보 알림 사이트](https://github.com/hochan222/hufs-board-crawling/blob/master/backend/hufs_crawl.py)
+- [HTTP Server 만들기 Hands on Lab](https://festa.io/events/716)
+- [외출(외대 솔로 탈출)](https://github.com/hufstory)
 
 <img src="https://user-images.githubusercontent.com/22424891/102015901-85dfd580-3da1-11eb-9eb7-3aca35c17dd5.jpeg" height="300px" />
 <img src="https://user-images.githubusercontent.com/22424891/102015905-87110280-3da1-11eb-954b-d8bef2dd9bd1.PNG" height="300px" />
+
