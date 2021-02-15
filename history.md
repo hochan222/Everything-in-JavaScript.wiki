@@ -73,6 +73,6 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 ## 그외 대학 생활
 
 - Conference
-NDC(NEXON DEVELOPERS CONFERENCE), I/O Extended 2019 Seoul, 삼성 오픈소스 컨퍼런스를 직접 가서 접하면서 컨퍼런스 문화와 여러 개발자들의 문제 해결 방식, 문제 접근 방법, 살아온 이야기를 들을 수 있었다. 언젠가는 나도 많은 사람들 앞에서 발표하고 싶다.  
+  - NDC(NEXON DEVELOPERS CONFERENCE), I/O Extended 2019 Seoul, 삼성 오픈소스 컨퍼런스를 직접 가서 접하면서 컨퍼런스 문화와 여러 개발자들의 문제 해결 방식, 문제 접근 방법, 살아온 이야기를 들을 수 있었다. 언젠가는 나도 많은 사람들 앞에서 발표하고 싶다.  
 - 조교
   - [인터넷 응용](http://mclab.hufs.ac.kr/wiki/Lectures/IA/2020)
