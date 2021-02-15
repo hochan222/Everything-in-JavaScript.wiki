@@ -62,6 +62,8 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 
 <img src="http://ghcksdk.com/wp-content/uploads/2019/05/dwd.png" height="300px" />
 
+수강을 끝까지 완료하는 구글에서 구글 가방과 우산을 준다고해서 5명을 모아 같이 한팀으로 수강했습니다. 구글 우산은 예뻤습니다 ㅎㅎ. 
+
 ## [HUFS Microsoft AI Gaming 해커톤](http://ghcksdk.com/hufs_ai%ea%b2%8c%ec%9d%b4%eb%b0%8d%ed%95%b4%ec%bb%a4%ed%86%a4/)
 
 <img src="http://ghcksdk.com/wp-content/uploads/2019/07/KakaoTalk_20190701_144610251.jpg" height="300px" />
