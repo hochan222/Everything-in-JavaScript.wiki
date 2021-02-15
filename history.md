@@ -32,10 +32,18 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 ## [bounce ball](http://ghcksdk.com/javascript-jump-game/) | [work-schedule](https://github.com/hochan222/work-schedule) | [Real Calendar](http://ghcksdk.com/real-calendar/) | 2018 ~ 2019
 
 <img src="https://user-images.githubusercontent.com/22424891/107963100-14afdf00-6feb-11eb-8394-ee06411f51fd.png" height="300px" />
-<img src="https://user-images.githubusercontent.com/22424891/102601761-f3a24d80-4163-11eb-8d67-81bd594c2420.png" height="300px" />
 <img src="http://ghcksdk.com/wp-content/uploads/2019/07/calendar.png" height="300px" />
 
-군대에 있으면서 메모장으로 브라우저를 이용해서 코딩을 했고, 바운스볼, 근무표, 테트리스, 오목, 무한타일들을 만들면서 Javascript를 접했습니다.
+<img src="https://user-images.githubusercontent.com/22424891/102601761-f3a24d80-4163-11eb-8d67-81bd594c2420.png" height="300px" />
+
+군대에 있으면서 메모장으로 브라우저를 이용해서 코딩을 했고, 바운스볼, 근무표, 테트리스, 오목, 무한타일게임 등 다양한 게임들을 만들면서 Javascript를 접했습니다. 또한, 4개월동안 연등시간내내 국방부 주최의 [Osam(open source academy)](http://ghcksdk.com/osam-open-source-academy/) 강의를 이수했습니다. 
+
+## [도전! K-스타트업 2018](http://ghcksdk.com/%eb%8f%84%ec%a0%84-k-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-2018/) | 2018.06
+
+<img src="http://ghcksdk.com/wp-content/uploads/2019/05/dawd-1.png" height="300px" />
+<img src="http://ghcksdk.com/wp-content/uploads/2019/05/dwddd.png" height="300px" />
+
+[창업아이디어경진대회 (교내) | 2016.05](http://ghcksdk.com/%EC%B0%BD%EC%97%85%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C%EA%B5%90%EB%82%B4/) 때는 아무런 기술적 지식없이 그냥 아이디어만 제출 했었다. 하지만, 아이디어 경진대회조차도 아이디어 구현까지는 아니더라도 아이디어를 실현 시킬 수 있는 방안을 설명 할 수 있어야 했다. 따라서, 도전! K-스타트업 2018에서는 흔히 창업 대회에서의 단골 주제인 __2-2. 아이템 특징 및 차별화나 3-1. (시장) 시장 규모 및 현황, 3-2. (자본) 제품개발 및 생산에 필요한 소요비용 규모, 3-3. (고객) 누구에게 어떤 가치를 전달할 것인가?, 3-4. (경쟁사) 경쟁사와의 차별점, 3-5. (실행) 사업화 계획 및 실행방안 외에 2-3. 적용 기술 및 구현 방법론__ 에 대해서도 생각을 많이하며 조사를 했다. 비록, 아무것도 알지 못했지만 지금와서 생각해보면 지금 내가 가지고 있는 웹에 대한 이해도가 이때 검색을 하면서 수직으로 상승 했다고 생각한다.
 
 ## 외출(외대 솔로 탈출)
 
