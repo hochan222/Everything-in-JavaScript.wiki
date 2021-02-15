@@ -1,7 +1,7 @@
 [resume](https://github.com/hochan222/resume)  
 [42cursus](https://github.com/hochan222/42cursus)  
 
-> 저의 살아온 기록입니다..! 직무와 무관한 이야기도 있으므로 직무와 관련해서는 상단의 resume링크를 봐주세요!
+> 저의 살아온 기록입니다..! 직무와 무관한 이야기도 있으므로 직무와 관련해서는 상단의 resume 링크를 봐주세요!
 
 ## 외출(외대 솔로 탈출)
 
