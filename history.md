@@ -27,9 +27,15 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
 - DIAT 정보통신상식 (고급) | 2017.03
 - 리눅스 마스터 2급 | 2017.03
 
-적어도 제가 현재 과와 관련해서 갈 수 있는 분야는 어떤 분야들이 있는지 모두 경험해보고 직무를 결정하고 싶었습니다. 우선 가장 기초 지식이 자격증이라고 생각해서 어떤 자격증이 있나 찾아보고 무작정 공부한 시기였습니다. 취득한 자격증 외에도 후니의 시스코 네트워킹, CCNA 책도 보고 DBA 
+적어도 제가 현재 과와 관련해서 갈 수 있는 분야는 어떤 분야들이 있는지 모두 경험해보고 직무를 결정하고 싶었습니다. 우선 가장 기초 지식이 자격증이라고 생각해서 어떤 자격증이 있나 찾아보고 무작정 넓게 공부한 시기였습니다. 취득한 자격증 외에도 후니의 시스코 네트워킹, CCNA 자격증, DBA 자격증을 공부했습니다. 어떤 분야가 있고 내가 원하는 분야는 어떤 분야인지 나중에 결정하는데 기반이 되었습니다.  
 
-## [bounce ball | 2018 ~ 2019](http://ghcksdk.com/javascript-jump-game/)
+## [bounce ball](http://ghcksdk.com/javascript-jump-game/) | [work-schedule](https://github.com/hochan222/work-schedule) | [Real Calendar](http://ghcksdk.com/real-calendar/) | 2018 ~ 2019
+
+<img src="https://user-images.githubusercontent.com/22424891/107963100-14afdf00-6feb-11eb-8394-ee06411f51fd.png" height="300px" />
+<img src="https://user-images.githubusercontent.com/22424891/102601761-f3a24d80-4163-11eb-8d67-81bd594c2420.png" height="300px" />
+<img src="http://ghcksdk.com/wp-content/uploads/2019/07/calendar.png" height="300px" />
+
+군대에 있으면서 메모장으로 브라우저를 이용해서 코딩을 했고, 바운스볼, 근무표, 테트리스, 오목, 무한타일들을 만들면서 Javascript를 접했습니다.
 
 ## 외출(외대 솔로 탈출)
 
