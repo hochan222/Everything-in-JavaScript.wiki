@@ -19,6 +19,13 @@
 Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 카메라는 파이캠을 이용했다. 처음으로 한 프로젝트이다. Git부터 ML까지 다양한 경험을 할 수 있어서 좋았다.
 특히, 이때는 머신러닝에 대한 책도 많이 없고 구글링 해도 사이트에 나오는게 거의 없어서 처음에 Tensorflow 환경을 세팅할 때 Cuda하고 Cudnn부터해서 Docker까지 시간이 일주일 넘게 걸렸다. 찾는 것도 힘들었지만 찾은 정보도 다 환경이 달라서 안돼서 새로 깔고 지우고 깔고 지우고 했었다… 그 때 그 기억들이 지금에 나에게 있어서 무언가 새로운 것을 시작할 때 엄청난 끈기와 인내를 준 것 같다.
 
+공모전을 하면서 특허 출원과 논문 투고 과정을 경험할 수 있어서 좋았다.
+
+[__신호등 제어 시스템 및 방법(Traffic Light Control System and Method)__](http://m.kipris.or.kr/mobile/remoteFile.do?method=patentFullText&applno=1020160170176&pub_reg=P&downloadYn=Y)  
+출원번호(일자)1020160170176 (2016.12.14)  
+
+[__논문·저서 보기__](http://m.kipris.or.kr/mobile/remoteFile.do?method=patentFullText&applno=1020160170176&pub_reg=P&downloadYn=Y)  
+
 ## 자격증
 
 - 정보처리산업기사 | 2018.05
@@ -78,3 +85,47 @@ Darknet의 yolo를 써서 자동차를 인식해 교통 흐름을 제어했고 �
   - [인터넷 응용](http://mclab.hufs.ac.kr/wiki/Lectures/IA/2020)
 - 고등LAB퍼
   - 고등학교 대상 학과 설명회 발표
+
+## AR기반 화면 공유 회의 시스템
+![arc1](https://user-images.githubusercontent.com/22424891/107976414-dcb19780-6ffc-11eb-84c8-6889953f7aaf.gif)
+![arc2](https://user-images.githubusercontent.com/22424891/107976418-dfac8800-6ffc-11eb-9588-efb9558079b2.gif)
+![arc3](https://user-images.githubusercontent.com/22424891/107976422-e1764b80-6ffc-11eb-806f-2c89103626ee.gif)
+![arc4](https://user-images.githubusercontent.com/22424891/107976427-e3d8a580-6ffc-11eb-9d3b-59089f38e9f0.gif)
+https://user-images.githubusercontent.com/22424891/107976433-e63aff80-6ffc-11eb-8fa7-11ffae45432c.mp4
+
+### - 논문/저서  
+[__AR기반 실시간 화면 공유 회의 시스템__](https://www.manuscriptlink.com/society/kips/conference/2019fall)  
+한국정보처리학회2019년 11월 1일  
+제 52회 2019 추계학술발표대회 논문집  
+멀티미디어처리 부문 수록(316번)  
+
+[논문·저서 보기](https://www.manuscriptlink.com/society/kips/conference/2019fall)
+
+## 퍼시픽나인
+2020년 03월 ~ 2020년 06월
+Tech. Stack: React Hooks API, ExpressJS, MariaDB, Material-UI, Swagger, PM2
+관리자 페이지 개발
+
+## 42 SEOUL
+
+<p style="display: flex; align-items: center;
+justify-content: center;"> <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/42_Logo.svg" alt="42 Logo.svg" width="30">  <span style="margin-left: 10px; font-size: 20px;"> cursus </span> </p>
+
+| Circle | Project | Language | Topics | Date of Completion |
+|:---:|:---|:---:|:---|:---:|
+| 1 | [__Libft__](./libft) | C | `library`, `Makefile`, `linked list` | 2020. 04. 17. |
+| 2 | [__get_next_line__](./get_next_line) | C | `static variable`, `file descriptor` | 2020. 05. 02. |
+|   | [__netwhat__](./netwhat) | - | `network`, `OSI protocols`, `TCP/IP` | 2020. 05. 01. |
+|   | [__ft_printf__](./ft_printf) | C | `variadic arguments`, `apple printf` | 2020. 08. 01. |
+| 3 | [__ft_server__](./ft_server) | go | `docker`, `immutable infrastructure`, `SSL`, `nginx`, `phpmyadmin`, `wordpress` | 2020. 08. 13. |
+|   | [__cub3d__](./cub3d) | C | `Raycasting` | 2020. 09. 05. |
+|   | [__exam rank 03__](./exam_rank_03) | C | _ | 2020. 10. 23. |
+| 4 | [__libasm__](./libasm) | Assembly | `Assembly`, `systemcall`, `register`, `memory` | 2020. 11. 02. |
+|   | [__ft_services__](./ft_services) | kubernetes | `metallb`, `nginx`(+ `proxy`, `ssh`, `ssl`), `ftps`, `telegraf`, `influxdb`, `grafana`, `wordpress`, `phpmyadmin`, `mysql`, `kuberenetes`(+ `livenessProbe`, `pvc`, `configMap`, `secret`, `other options`) | 2020.11.16 |
+|   | [__minishell__](https://github.com/KyungKyuLee/minishell) | C | `process`, `bash shell` | 2021.01.03 |
+|   | [__exam rank 04__](./exam_rank_04) | C | `shell` | 2021.01.05 |
+| 5 | [__CPP Module 01-08__](./cpp) | C++ | `C++ basic syntax`, `OOP`, `polymorphism`, `canonical classes`, `Inheritance`, `Exception`, `Casts`, `Template`, `iterators`, `Templated containers`, `algorithm` | 2021.01.28 |
+|   | [__Philosophers__](./philosophers) | C | `thread`, `process`, `mutax`, `semaphore`, `CPU Scheduling` | 2021.01.06 |
+| 6 | ft_irc |  |  | closed |
+|   | webserv | c++ | `http/1.1`, `select` | closed |
+| 7 | ft_transcendence |  |  | closed |
